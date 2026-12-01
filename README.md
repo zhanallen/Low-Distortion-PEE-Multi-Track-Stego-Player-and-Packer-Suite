@@ -3,6 +3,8 @@
 這個 `slides` 分支只放專題簡報，與 `main` 的程式碼完全分開，**不會合併進 main**。
 推送到本分支後，GitHub Actions 會自動打包並部署到 <https://de.qgaqua.com>。
 
+> 📘 完整的協作流程與風格規範請看 **[GUIDE.md](GUIDE.md)**（改簡報前請先讀過一次）。
+
 ## 第一次使用
 
 需要 Node.js 20 以上。
@@ -39,3 +41,4 @@ git push               # 推送後約 1～2 分鐘，de.qgaqua.com 自動更新
 | `public/` | 字型與 `CNAME`（自訂網域） |
 | `serve.mjs` | 本機靜態伺服器（`pnpm build` 後 `pnpm serve`），不用 Pages 時的備案 |
 | `.github/workflows/deploy.yml` | 自動部署設定 |
+| `GUIDE.md` | 協作操作說明與風格規範 |

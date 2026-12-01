@@ -1,0 +1,19 @@
+{
+  "name": "de-intro-slides",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "slidev --port 3031 --open",
+    "share": "slidev --port 3031 --remote",
+    "build": "slidev build",
+    "serve": "node serve.mjs",
+    "start": "slidev build && node serve.mjs",
+    "export": "slidev export"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^53.1.0",
+    "@slidev/theme-default": "^0.25.0",
+    "vue": "^3.5.46"
+  }
+}

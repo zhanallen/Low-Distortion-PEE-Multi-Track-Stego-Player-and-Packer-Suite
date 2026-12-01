@@ -1,0 +1,235 @@
+/* ==========================================================
+   Warm Retro Pixel Tactile — Slidev deck theme
+   對齊 UI_STYLE_GUIDE.md / src/player_ui_theme.py 色票
+   原則：0px 直角、2px 墨黑線框、零漸層、硬邊偏移陰影
+   ========================================================== */
+
+@font-face {
+  font-family: 'Cubic 11';
+  src: url('/fonts/Cubic_11.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('/fonts/PixelifySans.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --cream: #F5EFE2;
+  --sand: #EAE2D0;
+  --sand-hover: #DFD5BF;
+  --sand-pressed: #D4C8AE;
+  --video: #1A1715;
+  --console: #1F1B18;
+  --ink: #231E1A;
+  --ink-active: #26211D;
+  --ink-soft: #4A423A;
+  --ink-muted: #7C7367;
+  --ink-dash: #6E665C;
+  --terra: #A34E32;
+  --terra-hover: #B55A3C;
+  --terra-pressed: #8C4027;
+  --terra-shadow: #B96446;
+  --terra-buffer: #D1AE99;
+  --sage: #9BB58E;
+  --sage-hover: #A8C19B;
+  --sage-pressed: #8AA47D;
+  --on-dark: #F5EFE2;
+  --on-dark-muted: #CFC5B4;
+
+  --font-body: 'Cubic 11', 'Consolas', 'Microsoft JhengHei UI', monospace;
+  --font-display: 'Pixelify Sans', 'Cubic 11', 'Consolas', monospace;
+
+  --bw: 2px;
+  --shadow: 4px 4px 0 0 var(--ink);
+  --shadow-lg: 6px 6px 0 0 var(--ink);
+}
+
+/* ---------- 畫布 ---------- */
+.slidev-layout,
+#slide-content {
+  background: var(--cream) !important;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  -webkit-font-smoothing: none;
+}
+.slidev-layout {
+  padding: 56px 56px 32px !important;
+}
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3,
+.slidev-layout p {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.slidev-layout * { border-radius: 0 !important; }
+
+/* ---------- 頁首標題 ---------- */
+.px-title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.px-title .no {
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: 1.2px;
+  color: var(--cream);
+  background: var(--terra);
+  border: var(--bw) solid var(--ink);
+  padding: 2px 8px;
+  box-shadow: 3px 3px 0 0 var(--ink);
+  align-self: center;
+}
+.slidev-layout .px-title h1 {
+  font-size: 30px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+  font-family: var(--font-body);
+}
+.px-title .sub {
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+/* ---------- 卡片 / 標籤 ---------- */
+.card {
+  background: var(--cream);
+  border: var(--bw) solid var(--ink);
+  box-shadow: var(--shadow);
+}
+.card.sand { background: var(--sand); }
+.card.double {
+  outline: var(--bw) solid var(--ink);
+  outline-offset: 4px;
+}
+.card-head {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border-bottom: var(--bw) solid var(--ink);
+  padding: 4px 10px;
+  background: var(--sand);
+}
+.card.sand .card-head { background: var(--sand-pressed); }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.3;
+  padding: 3px 8px;
+  border: var(--bw) solid var(--ink);
+  background: var(--sand);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 0 var(--ink);
+  white-space: nowrap;
+}
+.tag.terra { background: var(--terra); color: var(--on-dark); }
+.tag.sage { background: var(--sage); color: var(--ink); }
+.tag.cream { background: var(--cream); }
+.tag.dark { background: var(--ink-active); color: var(--on-dark); box-shadow: 3px 3px 0 0 var(--terra-shadow); }
+.tag.lg { font-size: 17px; padding: 6px 12px; box-shadow: var(--shadow); }
+
+.muted { color: var(--ink-muted); }
+.soft { color: var(--ink-soft); }
+.terra-t { color: var(--terra); }
+.sage-t { color: var(--sage-pressed); }
+.display { font-family: var(--font-display); letter-spacing: 0.5px; }
+
+/* 終端 */
+.term {
+  background: var(--console);
+  color: var(--on-dark);
+  border: var(--bw) solid var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+.term .bar {
+  display: flex;
+  justify-content: space-between;
+  background: var(--terra);
+  color: var(--on-dark);
+  border-bottom: var(--bw) solid var(--ink);
+  padding: 3px 10px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 1.2px;
+}
+.term .bar i { font-style: normal; letter-spacing: 3px; }
+.term .body { padding: 12px 14px; line-height: 1.75; white-space: pre; }
+.term .ok { color: var(--sage); }
+.term .warn { color: var(--terra-buffer); }
+.term .dim { color: var(--on-dark-muted); }
+.caret::after {
+  content: '█';
+  animation: px-blink 1s steps(1) infinite;
+}
+
+/* ---------- 像素動畫 ---------- */
+@keyframes px-blink { 50% { opacity: 0; } }
+@keyframes px-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes px-rise {
+  from { transform: translateY(18px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes px-spin { to { transform: rotate(360deg); } }
+@keyframes px-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes px-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes px-flash {
+  0%, 100% { outline-color: var(--sage); box-shadow: 0 0 0 0 var(--sage); }
+  50% { outline-color: var(--ink); box-shadow: 0 0 0 4px var(--sage); }
+}
+
+/* 進場動畫只在該頁為目前頁時觸發（見 components/Stage.vue） */
+.live .in-pop { animation: px-pop 0.42s steps(5) both; }
+.live .in-rise { animation: px-rise 0.42s steps(5) both; }
+.in-pop, .in-rise { opacity: 0; }
+.live .in-pop, .live .in-rise { opacity: 1; }
+.d1 { animation-delay: 0.15s !important; }
+.d2 { animation-delay: 0.3s !important; }
+.d3 { animation-delay: 0.45s !important; }
+.d4 { animation-delay: 0.6s !important; }
+.d5 { animation-delay: 0.75s !important; }
+.d6 { animation-delay: 0.9s !important; }
+
+/* v-click：步進式像素淡入（無平滑補間） */
+.slidev-vclick-target {
+  transition: opacity 0.24s steps(3), transform 0.24s steps(3) !important;
+}
+.slidev-vclick-hidden {
+  opacity: 0 !important;
+  transform: translateY(10px);
+}
+
+/* 依 $clicks 切換狀態用的步進式過場 */
+.st { transition: all 0.45s steps(6); }
+.st-fast { transition: all 0.25s steps(4); }
+
+/* ---------- 投影片轉場：像素擦入 ---------- */
+.pixel-enter-active { animation: px-wipe-in 0.45s steps(8) both; }
+.pixel-leave-active { animation: px-wipe-out 0.3s steps(4) both; }
+@keyframes px-wipe-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes px-wipe-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

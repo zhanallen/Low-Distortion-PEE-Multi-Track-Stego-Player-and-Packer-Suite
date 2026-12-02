@@ -239,6 +239,13 @@ class MultiTrackPlayer(QMainWindow):
         self.current_volume = 0.8
         self._last_progress_ui_time = 0.0
         self._last_progress_pct = -1
+        self._is_chunked_manifest = False
+        self._chunk0_ready = False
+        self._extraction_done = False
+        self._chunk0_bits = 0
+        self._last_bit_idx = 0
+        self._last_target_bits = 0
+        self._last_frame_ratio = 0.0
         self._log_buffer = deque(maxlen=250)
         self._log_dirty = False
         self._in_fullscreen = False
@@ -975,6 +982,40 @@ class MultiTrackPlayer(QMainWindow):
         self.lbl_hud_fps.setText(text)
         _set_dynamic_prop(self.lbl_hud_fps, "state", state)
 
+    def _update_timeline_buffer(self):
+        """Update the YouTube-style pale buffered segments on the timeline (Option 1)."""
+        if self._extraction_done:
+            self.progress_slider.setBufferedRatio(1.0)
+            return
+
+        duration_ms = self.video_player.duration()
+        if duration_ms > 0:
+            r0 = max(0.0, min(1.0, (self.initial_chunk_sec * 1000.0) / duration_ms))
+        else:
+            r0 = 0.15
+
+        bit_ratio = (
+            max(0.0, min(1.0, self._last_bit_idx / self._last_target_bits))
+            if self._last_target_bits > 0
+            else self._last_frame_ratio
+        )
+
+        if self._chunk0_ready:
+            if self._last_target_bits > self._chunk0_bits:
+                rem_ratio = max(
+                    0.0,
+                    min(1.0, (self._last_bit_idx - self._chunk0_bits) / (self._last_target_bits - self._chunk0_bits)),
+                )
+            else:
+                rem_ratio = self._last_frame_ratio
+            ratio = r0 + (1.0 - r0) * rem_ratio
+        elif self._is_chunked_manifest:
+            ratio = min(r0, bit_ratio)
+        else:
+            ratio = bit_ratio
+
+        self.progress_slider.setBufferedRatio(ratio)
+
     def _sync_sidebar_buttons(self):
         is_open = not self.sidebar.isHidden()
         in_tracks = is_open and self.sidebar_stack.currentIndex() == self.SIDEBAR_TRACKS
@@ -1160,6 +1201,14 @@ class MultiTrackPlayer(QMainWindow):
         self.is_user_playing = False
         self._last_progress_ui_time = 0.0
         self._last_progress_pct = -1
+        self._is_chunked_manifest = False
+        self._chunk0_ready = False
+        self._extraction_done = False
+        self._chunk0_bits = 0
+        self._last_bit_idx = 0
+        self._last_target_bits = 0
+        self._last_frame_ratio = 0.0
+        self.progress_slider.setBufferedRatio(0.0)
         self._update_play_button_icon()
         self.video_audio_output.setVolume(self.current_volume)
 
@@ -1222,7 +1271,9 @@ class MultiTrackPlayer(QMainWindow):
     def on_manifest_received(self, manifest_info):
         tracks_meta = manifest_info.get("tracks", [])
         self.audio_tracks_manifest = tracks_meta
+        self._is_chunked_manifest = True
         self.initial_chunk_sec = float(manifest_info.get("initial_sec", 3.0))
+        self._update_timeline_buffer()
         self.append_log(
             f"[串流解碼] 第 0 幀已解析語系清冊 (Manifest)，共 {len(tracks_meta)} 國語系 (首塊切片: {self.initial_chunk_sec:.1f}s)",
             "SUCCESS",
@@ -1271,6 +1322,9 @@ class MultiTrackPlayer(QMainWindow):
             self.audio_tracks[lang] = path
 
         if chunk_idx == 0:
+            self._chunk0_ready = True
+            self._chunk0_bits = self._last_bit_idx
+            self._update_timeline_buffer()
             self.append_log(
                 f"[串流解碼] 首塊音訊 (Chunk 0, 前 {self.initial_chunk_sec:.1f} 秒) 就緒，立即同步開播。",
                 "SUCCESS",
@@ -1296,6 +1350,8 @@ class MultiTrackPlayer(QMainWindow):
             self._set_status_badge("背景解碼中", "decoding")
 
         elif chunk_idx == 1 or is_last:
+            self._extraction_done = True
+            self._update_timeline_buffer()
             self.append_log("完整音訊串流解碼完畢，多語音軌接續完成。", "SUCCESS")
             for lang, path in tracks_dict.items():
                 self.audio_tracks[lang] = path
@@ -1331,7 +1387,15 @@ class MultiTrackPlayer(QMainWindow):
 
     def on_extraction_progress(self, current_frame, total_frames, bit_idx, target_bits):
         now = time.monotonic()
-        val = int((current_frame / total_frames) * 100) if total_frames > 0 else 0
+        self._last_bit_idx = bit_idx
+        self._last_target_bits = target_bits
+        self._last_frame_ratio = (
+            max(0.0, min(1.0, current_frame / total_frames)) if total_frames > 0 else 0.0
+        )
+        if target_bits > 0:
+            val = max(0, min(100, int((bit_idx / target_bits) * 100)))
+        else:
+            val = int(self._last_frame_ratio * 100)
 
         if not self.metadata_parsed and target_bits > 0:
             self.metadata_parsed = True
@@ -1344,21 +1408,23 @@ class MultiTrackPlayer(QMainWindow):
             self.last_reported_frame = current_frame
             elapsed = max(1e-6, time.time() - self.extraction_start_time)
             fps = int(current_frame / elapsed)
-            percent_str = f" ({val}%)" if total_frames > 0 else ""
+            percent_str = f" ({val}%)" if (target_bits > 0 or total_frames > 0) else ""
             self.append_log(f"已掃描 {current_frame}/{total_frames} 幀{percent_str} | {bit_idx:,} bits | {fps} FPS", "INFO")
 
-        # Throttle GUI updates to <= 10 Hz unless percentage changes or finished
+        # Throttle GUI updates to <= 10 Hz unless percentage changes or reaches 100%
         if (
             val == self._last_progress_pct
             and (now - self._last_progress_ui_time) < 0.10
-            and current_frame < total_frames
+            and val < 100
         ):
             return
 
         self._last_progress_ui_time = now
         self._last_progress_pct = val
 
-        if total_frames > 0:
+        self._update_timeline_buffer()
+
+        if target_bits > 0 or total_frames > 0:
             if self.buffer_strip.isVisible():
                 self.buffer_progress_bar.setValue(val)
                 self.lbl_buffer_status.setText(f"{current_frame} / {total_frames} 幀 ({val}%)")
@@ -1383,6 +1449,8 @@ class MultiTrackPlayer(QMainWindow):
 
         self.append_log(f"解碼完成：全片 {len(audio_tracks)} 組多語音軌皆已解密就緒。", "SUCCESS")
 
+        self._extraction_done = True
+        self._update_timeline_buffer()
         self.buffer_progress_bar.setValue(100)
         self.buffer_strip.hide()
         self._set_status_badge("解碼完成", "ready")
@@ -1599,6 +1667,8 @@ class MultiTrackPlayer(QMainWindow):
 
         if not audio_tracks:
             self.append_log("影片未含隱寫音軌或外部語音檔，切換為原生載體音訊播放模式。", "INFO")
+            self._extraction_done = True
+            self._update_timeline_buffer()
             self.buffer_strip.hide()
             self._set_status_badge("原生音訊", "ready")
             self.lbl_info_decode.setText("原生載體音訊模式")
@@ -1618,6 +1688,8 @@ class MultiTrackPlayer(QMainWindow):
         self.repopulate_sidebar_items()
 
         def transition_fallback():
+            self._extraction_done = True
+            self._update_timeline_buffer()
             self.buffer_strip.hide()
             self._set_status_badge("外部音軌", "warning")
             self.lbl_info_decode.setText(f"降級模式 · {len(audio_tracks)} 組外部音軌")
@@ -1834,6 +1906,7 @@ class MultiTrackPlayer(QMainWindow):
     def on_duration_changed(self, duration):
         self.progress_slider.setRange(0, duration)
         self.update_time_label(self.video_player.position())
+        self._update_timeline_buffer()
 
     def update_time_label(self, pos):
         duration = self.video_player.duration()

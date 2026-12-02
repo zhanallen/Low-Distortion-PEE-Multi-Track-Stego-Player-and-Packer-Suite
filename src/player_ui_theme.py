@@ -27,6 +27,7 @@ RETRO_PIXEL = {
     "terracotta_hover": "#B55A3C",
     "terracotta_pressed": "#8C4027",
     "terracotta_shadow": "#B96446",
+    "terracotta_buffer": "#D1AE99",
 
     # Sage Olive Green (Play button, IP Lock ON, IP Matched badge)
     "sage": "#9BB58E",

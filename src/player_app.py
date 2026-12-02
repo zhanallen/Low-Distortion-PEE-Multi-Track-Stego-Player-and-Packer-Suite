@@ -198,7 +198,7 @@ class MultiTrackPlayer(QMainWindow):
         super().__init__()
         self.pixel_font_family = load_pixel_font()
         self.display_font_family = load_display_font()
-        self.setWindowTitle("DE_STEGO_PLAYER.EXE")
+        self.setWindowTitle("LDPEE_STEGO_PLAYER.EXE")
         self.resize(1120, 680)
         self.setMinimumSize(740, 480)
         self.setAcceptDrops(True)
@@ -335,7 +335,7 @@ class MultiTrackPlayer(QMainWindow):
         tb_layout.setSpacing(10)
 
         # Landing-only app title
-        self.lbl_app_name = QLabel("DE_STEGO_PLAYER.EXE")
+        self.lbl_app_name = QLabel("LDPEE_STEGO_PLAYER.EXE")
         self.lbl_app_name.setObjectName("TitleAppName")
         tb_layout.addWidget(self.lbl_app_name, alignment=Qt.AlignmentFlag.AlignVCenter)
 
@@ -415,7 +415,7 @@ class MultiTrackPlayer(QMainWindow):
         outer.setContentsMargins(52, 42, 52, 44)
         outer.setSpacing(0)
 
-        lbl_title = QLabel("DE Multi-Track Stego Player")
+        lbl_title = QLabel("LD-PEE Multi-Track Stego Player")
         lbl_title.setObjectName("WelcomeTitle")
         lbl_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         outer.addWidget(lbl_title)
@@ -808,7 +808,7 @@ class MultiTrackPlayer(QMainWindow):
 
         is_dev_mode = (
             not getattr(sys, "frozen", False)
-            and (os.environ.get("DE_DEV_MODE") == "1" or "--dev" in sys.argv or "--debug" in sys.argv)
+            and (os.environ.get("LDPEE_DEV_MODE") == "1" or "--dev" in sys.argv or "--debug" in sys.argv)
         )
         if not is_dev_mode:
             self.btn_web_sim.hide()
@@ -1202,7 +1202,7 @@ class MultiTrackPlayer(QMainWindow):
         self.last_reported_frame = 0
         self.metadata_parsed = False
 
-        self.append_log("初始化 DE 多軌藏密播放系統...", "INFO")
+        self.append_log("初始化 LD-PEE 多軌藏密播放系統...", "INFO")
         self.append_log(f"載入載體影片檔: {filename}", "INFO")
         self.append_log("啟動 FFmpeg YUV420p 原生像素讀取管線...", "PROCESS")
 

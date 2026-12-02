@@ -1,5 +1,5 @@
 # 系統測試案例規格書 (Test Cases Specification)
-## DE 多音軌可逆影音藏密核心系統
+## LD-PEE 多音軌可逆影音藏密核心系統
 
 | 版本 | 日期 | 依據 | 狀態 |
 | :--- | :--- | :--- | :--- |
@@ -29,7 +29,7 @@
 | **TC-PCK-006** | 容量超限阻擋 | 高 | T | 自動：`verify_pck006.py`（offscreen，攔截對話框與封裝執行緒）；GUI 目視：M-04 | ✅ DEF-007 修正後通過（`packer/pck006_log.txt`）；修正前重現 NameError |
 | TC-PCK-007 | 封裝輸入驗證 | 高 | T | GUI：依序缺載體／音軌／輸出時的警告文字 | ⏳ |
 | TC-PCK-008 | 演算法選擇 | 中 | D | GUI：下拉選單含 coltuc_pee、選取後說明更新；不可用演算法須明示（TBD-02） | ⏳（已觀察到 `hevc_rdh_core` 載入警告，見 TBD-02） |
-| TC-PCK-009 | 串流切片模式選項 | 高 | T | API：`encode_video_multi(chunked=True/False)` 分別產生 DE_CHUNK_V1 與 Legacy | ✅ `synthetic/zero_cap_log.txt`（兩種格式皆封裝成功並由解碼端正確辨識）、`pixel_jimmy/e2e_log.txt`（DE_CHUNK_V1） |
+| TC-PCK-009 | 串流切片模式選項 | 高 | T | API：`encode_video_multi(chunked=True/False)` 分別產生 LDPEE_CHUNK_V1 與 Legacy | ✅ `synthetic/zero_cap_log.txt`（兩種格式皆封裝成功並由解碼端正確辨識）、`pixel_jimmy/e2e_log.txt`（LDPEE_CHUNK_V1，log 中為舊稱 DE_CHUNK_V1） |
 | TC-PCK-010 | 背景封裝與進度回報 | 高 | D | GUI：封裝中拖曳視窗、進度文字格式 | ⏳ |
 | TC-PCK-011 | 封裝結果通知 | 高 | T | GUI：成功與失敗對話框文字 | ⏳ |
 | TC-PCK-012 | 自訂輸出路徑 | 低 | T | GUI：Save As | ⏳ |
@@ -54,7 +54,7 @@
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | TC-CNT-001 | 負載長度標頭 | 高 | T | 正常檔解出長度；不合法長度時拋出錯誤 | ◐ 正常路徑 ✅（`e2e_log.txt`）；不合法長度路徑 ⏳ |
 | TC-CNT-002 | Legacy 單體格式 | 高 | T | 單體模式封裝→擷取，SHA-256 比對 | ◐ 單體封裝已執行但受 DEF-006 載體影響未完成擷取（`synthetic/zero_cap_log.txt`）；需以一般載體重跑 |
-| TC-CNT-003 | DE_CHUNK_V1 標頭與 Manifest | 高 | T | 解析 Manifest 欄位 | ✅ `pixel_jimmy/e2e_log.txt`（第 1 幀解出 Manifest，14 軌） |
+| TC-CNT-003 | LDPEE_CHUNK_V1 標頭與 Manifest | 高 | T | 解析 Manifest 欄位 | ✅ `pixel_jimmy/e2e_log.txt`（第 1 幀解出 Manifest，14 軌） |
 | TC-CNT-004 | Chunk 區段結構 | 高 | T | Chunk 0／1 依序解出且 is_last 正確 | ✅ 同上（第 18、179 幀） |
 | TC-CNT-005 | 串流解碼狀態機 | 高 | T | 回呼次數與順序 | ✅ 同上；`pixel_jimmy/gui_probe/gui_probe_log.txt` |
 | TC-CNT-006 | 音訊切片 | 高 | T | `verify_mp3_split.py`（initial_sec 3.0／6.0）；`verify_packer_edges.py` PK-05 | ✅ 位元組切割（DEF-001 修正後）；**與 SRS 現行描述（libmp3lame 重新編碼）不同，SRS v1.1 需改寫** |

@@ -20,7 +20,8 @@ from numba import njit
 from audio_chunker import split_audio_into_chunks, concatenate_chunks, parse_track_lang
 
 # Protocol Constants
-CHUNK_MAGIC_STREAM = b'DECK'  # Magic header for Chunked Stego Stream
+# NOTE: b'DECK' is written into every packed video; keep it unchanged so existing stego files stay decodable.
+CHUNK_MAGIC_STREAM = b'DECK'  # Magic header for Chunked Stego Stream (LDPEE_CHUNK_V1)
 CHUNK_MAGIC_BLOCK  = b'CHNK'  # Magic header for each Chunk block
 
 # ==========================================
@@ -98,7 +99,7 @@ def files_to_chunked_bits(file_paths, initial_sec=6.0):
             
         # 1. Manifest Block
         manifest_dict = {
-            "protocol": "DE_CHUNK_V1",
+            "protocol": "LDPEE_CHUNK_V1",
             "version": 1,
             "initial_sec": float(initial_sec),
             "total_chunks": 2,
@@ -814,7 +815,7 @@ def decode_video_multi(video_path, output_dir, progress_callback=None, on_manife
                 if magic_bytes == CHUNK_MAGIC_STREAM:
                     is_chunked_stream = True
                     stream_state = "READ_MANIFEST_HDR"
-                    print("⚡ [串流解碼] 偵測到 DE_CHUNK_V1 切片串流隱寫格式！啟動即時串流管線...")
+                    print("⚡ [串流解碼] 偵測到 LDPEE_CHUNK_V1 切片串流隱寫格式！啟動即時串流管線...")
                 else:
                     is_chunked_stream = False
                     print("ℹ️ [串流解碼] 偵測到傳統單體封裝格式，切換至相容全幀解碼模式。")

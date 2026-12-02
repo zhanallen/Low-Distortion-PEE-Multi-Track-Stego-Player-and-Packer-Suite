@@ -1,5 +1,5 @@
 # 系統測試計畫書 (System Test Plan)
-## DE 多音軌可逆影音藏密核心系統
+## LD-PEE 多音軌可逆影音藏密核心系統
 ### StegoPacker / StegoPlayer / PEE 藏密核心
 
 ---
@@ -36,7 +36,7 @@
 | :--- | :--- | :--- |
 | StegoPacker | `src/embed_app.py` | 將多條音訊以可逆隱寫嵌入影片 Y 平面，輸出 libx265 lossless HEVC MP4 |
 | StegoPlayer | `src/player_app.py` | 背景串流解碼隱藏音軌，多音軌同步播放與即時切換 |
-| 藏密核心函式庫 | `src/pee_stego.py`、`src/audio_chunker.py`、`src/stego_facade.py` | Coltuc 低失真 PEE、負載容器（Legacy／DE_CHUNK_V1）、音訊切片與合併 |
+| 藏密核心函式庫 | `src/pee_stego.py`、`src/audio_chunker.py`、`src/stego_facade.py` | Coltuc 低失真 PEE、負載容器（Legacy／LDPEE_CHUNK_V1；SRS 與 2026-12 以前的 log 稱 DE_CHUNK_V1，串流魔術碼 `DECK` 不變）、音訊切片與合併 |
 
 系統**不提供**加密、金鑰或簽章（SRS 3.5.3：目標是隱蔽性而非機密性）。
 

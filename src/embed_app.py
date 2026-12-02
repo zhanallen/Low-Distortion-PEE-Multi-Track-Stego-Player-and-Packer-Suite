@@ -104,7 +104,7 @@ class StegoEmbedApp(QMainWindow):
         super().__init__()
         self.pixel_font_family = load_pixel_font()
         self.display_font_family = load_display_font()
-        self.setWindowTitle("DE_STEGO_PACKER.EXE")
+        self.setWindowTitle("LDPEE_STEGO_PACKER.EXE")
         self.resize(1000, 640)
         self.setMinimumSize(820, 540)
         self.setAcceptDrops(True)
@@ -161,7 +161,7 @@ class StegoEmbedApp(QMainWindow):
         tb.setContentsMargins(14, 0, 8, 0)
         tb.setSpacing(10)
 
-        lbl_app = QLabel("DE_STEGO_PACKER.EXE")
+        lbl_app = QLabel("LDPEE_STEGO_PACKER.EXE")
         lbl_app.setObjectName("TitleAppName")
         tb.addWidget(lbl_app, alignment=Qt.AlignmentFlag.AlignVCenter)
 

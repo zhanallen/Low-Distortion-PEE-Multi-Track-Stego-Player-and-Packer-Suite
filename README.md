@@ -1,4 +1,4 @@
-# DE Multi-Track Stego Player & Packer Suite
+# Low-Distortion PEE Multi-Track Stego Player & Packer Suite
 ## 無損預測誤差擴張多音軌封裝套件
 
 本專案是一套融合 **資訊安全 (Information Security)**、**數位取證 (Digital Forensics)** 與 **可逆資料隱寫 (Reversible Data Hiding, RDH)** 技術的影音藏密封裝與解碼播放軟體套件。
@@ -46,7 +46,7 @@
 為了保持版本控制代碼的潔淨，專案只保留核心功能程式碼與建置腳本。其餘本地測試所需的大型測試影片與暫存檔案皆已配置於 `.gitignore` 排除，不納入代碼庫中。
 
 ```
-DE/
+Low-Distortion-PEE-Multi-Track-Stego-Player-and-Packer-Suite/
 ├── src/                        # 核心功能程式碼 (GUI 應用程式與演算法庫)
 │   ├── download_app.py         # MultiAudioDownloader (多音軌多語系影片下載 GUI)
 │   ├── embed_app.py            # StegoPacker (多音軌 PEE 隱寫封裝 GUI)

@@ -1,6 +1,6 @@
 @echo off
 echo ==========================================
-echo 📦 Starting build process for DE Applications
+echo 📦 Starting build process for LD-PEE Stego Applications
 echo ==========================================
 
 set PYINSTALLER=.venv\Scripts\pyinstaller.exe

@@ -43,6 +43,8 @@ CONFIDENCE_WEIGHTS = {
     "DEFAULT_FALLBACK_FIRST_TRACK": 0.05,
     # FALLBACK: [未命中] 策略鏈皆未命中之終極保底
     "FALLBACK": 0.0,
+    # P0: [強制] IP 鎖定模式依公網 IP 地理位置強制決策
+    "IP_LOCK_ENFORCED": 1.0,
 }
 
 # Mapping of country codes to candidate language codes (preferred order)
@@ -357,7 +359,7 @@ class IpLockStrategy(I18nStrategy):
             return DetectionResult(
                 track_key=matched,
                 source="P0 IP_LOCK_ENFORCED",
-                confidence=1.0,
+                resolved_by="IP_LOCK_ENFORCED",
                 detail=detail,
                 candidates=cands,
                 metadata={

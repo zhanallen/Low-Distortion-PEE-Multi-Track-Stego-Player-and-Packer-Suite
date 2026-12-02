@@ -35,6 +35,7 @@ class RetroSegmentedSlider(QWidget):
         self._min = 0
         self._max = 0
         self._val = 0
+        self._buffered_ratio = 0.0
         self._dragging = False
         self.setFixedHeight(28)
         self.setMinimumWidth(140)
@@ -49,6 +50,17 @@ class RetroSegmentedSlider(QWidget):
 
     def value(self) -> int:
         return self._val
+
+    def bufferedRatio(self) -> float:
+        return self._buffered_ratio
+
+    def setBufferedRatio(self, ratio: float) -> None:
+        clamped = max(0.0, min(1.0, float(ratio)))
+        if clamped != self._buffered_ratio and (
+            abs(clamped - self._buffered_ratio) >= 0.002 or clamped in (0.0, 1.0)
+        ):
+            self._buffered_ratio = clamped
+            self.update()
 
     def setRange(self, lo: int, hi: int) -> None:
         self._min = int(lo)
@@ -123,20 +135,35 @@ class RetroSegmentedSlider(QWidget):
         ratio = max(0.0, min(1.0, ratio))
         fill_x = pad + int(round(ratio * track_w))
 
-        # 3. Terracotta segmented blocks up to playhead
+        # 3. Pixel block grid geometry (shared by buffered pale layer and played terracotta layer)
         inner_left = pad + 4
+        inner_right = pad + track_w - 4
         inner_top = track_y + 3
         inner_h = track_h - 6
         block_w = 6
         gap = 2
         step = block_w + gap
+
+        # 3a. Pale terracotta segmented blocks for buffered / decoded progress (Style B)
+        if self._buffered_ratio > 0.0 and inner_right > inner_left:
+            buf_col = QColor(RETRO_PIXEL["terracotta_buffer"])
+            buf_limit_x = inner_left + int(round((inner_right - inner_left) * self._buffered_ratio))
+            buf_limit_x = min(buf_limit_x, inner_right)
+            bx = inner_left
+            while bx + block_w <= buf_limit_x:
+                p.fillRect(bx, inner_top, block_w, inner_h, buf_col)
+                bx += step
+            rem_buf = buf_limit_x - bx
+            if rem_buf >= 3:
+                p.fillRect(bx, inner_top, rem_buf, inner_h, buf_col)
+
+        # 3b. Deep terracotta segmented blocks for current playback progress
         block_col = QColor(RETRO_PIXEL["terracotta"])
-        limit_x = min(fill_x - 3, pad + track_w - 4)
+        limit_x = min(fill_x - 3, inner_right)
         bx = inner_left
         while bx + block_w <= limit_x:
             p.fillRect(bx, inner_top, block_w, inner_h, block_col)
             bx += step
-        # Partial trailing sliver if there is room >= 3px before thumb
         rem = limit_x - bx
         if rem >= 3:
             p.fillRect(bx, inner_top, rem, inner_h, block_col)

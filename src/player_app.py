@@ -74,6 +74,21 @@ LANGUAGE_MAP = {
 }
 
 
+def pick_english_track(track_keys):
+    """Return the English track to start playback with before the IP/i18n result is known.
+
+    Prefers en-US, then en, then en-GB, then any other en-* variant; None if the video has no English track.
+    """
+    keys = list(track_keys)
+    for cand in ("en-US", "en", "en-GB"):
+        if cand in keys:
+            return cand
+    for k in keys:
+        if str(k).lower().replace("_", "-").split("-")[0] == "en":
+            return k
+    return None
+
+
 def is_same_path(p1, p2):
     if not p1 or not p2:
         return False
@@ -229,6 +244,9 @@ class MultiTrackPlayer(QMainWindow):
         self.ip_matched_track = None
         self.ip_allowed_tracks = []
         self.cached_i18n_result = None
+        # False until the background I18n/IP detection for the current video reports back;
+        # until then playback starts on the English track instead of a guessed region.
+        self._ip_resolved = False
 
         # Extraction telemetry & lazy log buffer (zero hidden DOM/QTextEdit churn)
         self.extraction_start_time = 0.0
@@ -1190,6 +1208,8 @@ class MultiTrackPlayer(QMainWindow):
         self.lbl_track_count.setText("AUDIO TRACKS · 0")
         self.current_lang = None
         self.pending_language = None
+        self.ip_matched_track = None
+        self._ip_resolved = False
         self.audio_pending_seek = None
         self.is_playing_chunk0 = False
         self.audio_player_next_ready = False
@@ -1292,30 +1312,41 @@ class MultiTrackPlayer(QMainWindow):
 
         self.lbl_track_count.setText(f"AUDIO TRACKS · {self.lang_list.count()}")
 
-        from i18n_detector import detect_best_locale
-        from pyinstaller_utils import get_resource_path
-        db_path = get_resource_path(os.path.join("for_ip", "i18n_security", "data", "dbip-country-lite.mmdb"))
-        if not os.path.exists(db_path):
-            db_path = get_resource_path(os.path.join("for_ip", "i18n_security", "data", "dbip-city-lite.mmdb"))
-
-        pre_res = detect_best_locale(
-            [t["id"] for t in tracks_meta],
-            db_path=db_path,
-            ip_lock_mode=self.ip_lock_enabled,
-        )
-        self.ip_matched_track = pre_res.track_key
-        self.detected_ip = pre_res.metadata.get("ip", "127.0.0.1")
-        self.detected_country = pre_res.metadata.get("country", "TW")
-        self.ip_allowed_tracks = pre_res.metadata.get("allowed_tracks", [pre_res.track_key])
-
+        # Do not guess the region here (a synchronous GeoIP lookup would block the UI and
+        # race the real result). Highlight the English default and resolve the IP in the background.
         self.refresh_track_list_badges()
         self.start_i18n_detection()
 
+        startup = pick_english_track(self.audio_tracks.keys())
         for i in range(self.lang_list.count()):
             it = self.lang_list.item(i)
-            if it.data(Qt.ItemDataRole.UserRole) == self.ip_matched_track:
+            if it.data(Qt.ItemDataRole.UserRole) == startup:
                 self.lang_list.setCurrentItem(it)
                 break
+
+    def _startup_track(self):
+        """Track to start playback with: the IP result if it is already known, otherwise English,
+        otherwise the first track whose audio is ready."""
+        def ready(k):
+            return bool(k) and k in self.audio_tracks and bool(self.audio_tracks[k])
+
+        if self._ip_resolved and ready(self.ip_matched_track):
+            return self.ip_matched_track
+        english = pick_english_track(self.audio_tracks.keys())
+        if ready(english):
+            return english
+        return next((k for k, v in self.audio_tracks.items() if v), None)
+
+    def _log_startup_choice(self, track):
+        if not track:
+            return
+        name = LANGUAGE_MAP.get(track, track)
+        if self._ip_resolved and track == self.ip_matched_track:
+            self.append_log(f"以 IP 決策音軌起播: [{name}]", "INFO")
+        elif track == pick_english_track(self.audio_tracks.keys()):
+            self.append_log(f"IP 尚未判定，先以預設英文音軌起播: [{name}]", "INFO")
+        else:
+            self.append_log(f"起播音軌: [{name}]", "INFO")
 
     def on_chunk_received(self, chunk_idx, tracks_dict, is_last):
         for lang, path in tracks_dict.items():
@@ -1334,10 +1365,9 @@ class MultiTrackPlayer(QMainWindow):
             chosen_track = (
                 self.pending_language
                 if (self.pending_language and self.pending_language in self.audio_tracks and self.audio_tracks[self.pending_language])
-                else self.ip_matched_track
+                else self._startup_track()
             )
-            if not chosen_track or chosen_track not in self.audio_tracks or not self.audio_tracks[chosen_track]:
-                chosen_track = next((k for k, v in self.audio_tracks.items() if v), None)
+            self._log_startup_choice(chosen_track)
 
             self.pending_language = None
             self.is_user_playing = True
@@ -1461,28 +1491,12 @@ class MultiTrackPlayer(QMainWindow):
         self.lbl_stego_checksum.setToolTip(f"完整檔案 MD5:\n{file_md5}")
 
         if not self.is_user_playing:
-            from i18n_detector import detect_best_locale
-            from pyinstaller_utils import get_resource_path
-            db_path = get_resource_path(os.path.join("for_ip", "i18n_security", "data", "dbip-country-lite.mmdb"))
-            if not os.path.exists(db_path):
-                db_path = get_resource_path(os.path.join("for_ip", "i18n_security", "data", "dbip-city-lite.mmdb"))
-
-            pre_res = detect_best_locale(
-                list(self.audio_tracks.keys()),
-                db_path=db_path,
-                ip_lock_mode=self.ip_lock_enabled,
-            )
-            best_track = pre_res.track_key
-            self.ip_matched_track = best_track
-            self.detected_ip = pre_res.metadata.get("ip", "127.0.0.1")
-            self.detected_country = pre_res.metadata.get("country", "TW")
-            self.ip_allowed_tracks = pre_res.metadata.get("allowed_tracks", [best_track])
-
             chosen_track = (
                 self.pending_language
                 if (self.pending_language and self.pending_language in self.audio_tracks and self.audio_tracks[self.pending_language])
-                else best_track
+                else self._startup_track()
             )
+            self._log_startup_choice(chosen_track)
             self.pending_language = None
             self.is_user_playing = True
             self._update_play_button_icon()
@@ -1541,13 +1555,24 @@ class MultiTrackPlayer(QMainWindow):
     def refresh_track_list_badges(self):
         from i18n_detector import is_track_allowed_by_ip
         all_keys = list(self.audio_tracks.keys())
+        english_default = pick_english_track(all_keys)
         for i in range(self.lang_list.count()):
             item = self.lang_list.item(i)
             lang_code = item.data(Qt.ItemDataRole.UserRole)
             display_name = LANGUAGE_MAP.get(lang_code, lang_code)
             item.setData(ROLE_DISPLAY_NAME, display_name)
 
-            if self.ip_lock_enabled:
+            if not self._ip_resolved:
+                # Region not known yet: no lock/match badges, just mark the English default
+                if lang_code == english_default:
+                    item.setData(ROLE_BADGE_TEXT, "預設")
+                    item.setData(ROLE_TRACK_STATE, "allowed")
+                    item.setToolTip("IP 判定完成前預設播放英文")
+                else:
+                    item.setData(ROLE_BADGE_TEXT, "")
+                    item.setData(ROLE_TRACK_STATE, "free")
+                    item.setToolTip("IP 偵測中…")
+            elif self.ip_lock_enabled:
                 if lang_code == self.ip_matched_track:
                     item.setData(ROLE_BADGE_TEXT, "IP 配對")
                     item.setData(ROLE_TRACK_STATE, "matched")
@@ -1602,6 +1627,7 @@ class MultiTrackPlayer(QMainWindow):
         if session_id != self.video_path:
             return
 
+        self._ip_resolved = True
         meta = result.metadata if result.metadata else {}
         client_ip = meta.get("ip", self.detected_ip)
         country = meta.get("country", self.detected_country)
@@ -1696,22 +1722,8 @@ class MultiTrackPlayer(QMainWindow):
             self.stacked_widget.setCurrentIndex(self.PAGE_PLAYER)
             self.load_video()
 
-            from i18n_detector import detect_best_locale
-            from pyinstaller_utils import get_resource_path
-            db_path = get_resource_path(os.path.join("for_ip", "i18n_security", "data", "dbip-country-lite.mmdb"))
-            if not os.path.exists(db_path):
-                db_path = get_resource_path(os.path.join("for_ip", "i18n_security", "data", "dbip-city-lite.mmdb"))
-
-            pre_res = detect_best_locale(
-                list(self.audio_tracks.keys()),
-                db_path=db_path,
-                ip_lock_mode=self.ip_lock_enabled,
-            )
-            best_track = pre_res.track_key
-            self.ip_matched_track = best_track
-            self.detected_ip = pre_res.metadata.get("ip", "127.0.0.1")
-            self.detected_country = pre_res.metadata.get("country", "TW")
-            self.ip_allowed_tracks = pre_res.metadata.get("allowed_tracks", [best_track])
+            best_track = self._startup_track()
+            self._log_startup_choice(best_track)
 
             self.is_user_playing = True
             self._update_play_button_icon()

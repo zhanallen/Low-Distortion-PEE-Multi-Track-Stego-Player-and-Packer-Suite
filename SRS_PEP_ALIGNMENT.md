@@ -74,7 +74,7 @@ SRS 附錄 D 的 8 部測試序列（Real_Nature、Urban_City、Conference、Sur
 | REQ-ALG-007 | 容量估算方法 | 中 | ◐ | 實作符合描述；估計值偏低（`packer_edges_log.txt`） |
 | REQ-ALG-008 | 輸出編碼 lossless | 高 | ✅ | `verify_log.txt`（SEI 含 lossless） |
 | REQ-ALG-009 | 管線化處理 | 中 | ⏳ | 未檢查 |
-| REQ-CNT-001～005 | 長度標頭、Legacy、DE_CHUNK_V1、Chunk、狀態機 | 高 | ✅ | `e2e_log.txt`、`audio_log.txt`、`synthetic/zero_cap_log.txt`（Legacy 與分塊皆有執行） |
+| REQ-CNT-001～005 | 長度標頭、Legacy、LDPEE_CHUNK_V1（SRS 稱 DE_CHUNK_V1）、Chunk、狀態機 | 高 | ✅ | `e2e_log.txt`、`audio_log.txt`、`synthetic/zero_cap_log.txt`（Legacy 與分塊皆有執行） |
 | REQ-CNT-006、007 | 音訊切片與合併 | 高 | ◐ | 已改為位元組切割（DEF-001 修正），**與 SRS 現行描述不同**；`mp3_split_log.txt` |
 | REQ-CNT-008 | 語系 ID 解析 | 中 | ◐ | 間接驗證（e2e 以 `*_audio_<lang>` 命名，14/14 正確） |
 | REQ-PLY-001 | 開啟藏密影片 | 高 | ◐ | 探針以 API 載入；命令列與對話框未測 |

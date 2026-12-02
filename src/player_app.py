@@ -1210,6 +1210,7 @@ class MultiTrackPlayer(QMainWindow):
         self.pending_language = None
         self.ip_matched_track = None
         self._ip_resolved = False
+        self.cached_i18n_result = None
         self.audio_pending_seek = None
         self.is_playing_chunk0 = False
         self.audio_player_next_ready = False
@@ -1342,7 +1343,8 @@ class MultiTrackPlayer(QMainWindow):
             return
         name = LANGUAGE_MAP.get(track, track)
         if self._ip_resolved and track == self.ip_matched_track:
-            self.append_log(f"以 IP 決策音軌起播: [{name}]", "INFO")
+            source = self.cached_i18n_result.source if self.cached_i18n_result else "?"
+            self.append_log(f"以語系/IP 決策音軌起播: [{name}] (決策源: {source})", "INFO")
         elif track == pick_english_track(self.audio_tracks.keys()):
             self.append_log(f"IP 尚未判定，先以預設英文音軌起播: [{name}]", "INFO")
         else:
@@ -1625,6 +1627,14 @@ class MultiTrackPlayer(QMainWindow):
 
     def on_i18n_detection_completed(self, session_id, result):
         if session_id != self.video_path:
+            return
+
+        if result.source == "THREAD_ERROR":
+            # Detection failed: its track_key is just the first track, not a decision.
+            # Stay unresolved so playback keeps (or starts on) the English default.
+            self.append_log(f"I18N/IP 偵測失敗，維持預設英文音軌：{result.detail}", "WARNING")
+            self.lbl_sec_decision.setText(result.source)
+            self.lbl_sec_trust.setText("執行緒異常")
             return
 
         self._ip_resolved = True

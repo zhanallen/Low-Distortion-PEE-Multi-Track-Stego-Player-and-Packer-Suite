@@ -166,6 +166,29 @@ def get_icon(name: str, size: int = 16, color: str = "#231E1A") -> QIcon:
         path.lineTo(10.5, 6.0)
         p.drawPath(path)
 
+    elif name == "plus":
+        p.setPen(QPen(col, 2.6, Qt.PenStyle.SolidLine, Qt.PenCapStyle.SquareCap))
+        p.drawLine(QPointF(12.0, 4.5), QPointF(12.0, 19.5))
+        p.drawLine(QPointF(4.5, 12.0), QPointF(19.5, 12.0))
+
+    elif name == "minus":
+        p.setPen(QPen(col, 2.6, Qt.PenStyle.SolidLine, Qt.PenCapStyle.SquareCap))
+        p.drawLine(QPointF(4.5, 12.0), QPointF(19.5, 12.0))
+
+    elif name == "trash":
+        p.drawLine(QPointF(3.5, 6.5), QPointF(20.5, 6.5))
+        p.drawPolyline(QPolygonF([QPointF(9.0, 6.5), QPointF(9.0, 3.5), QPointF(15.0, 3.5), QPointF(15.0, 6.5)]))
+        p.drawRect(QRectF(5.5, 6.5, 13.0, 14.0))
+        p.drawLine(QPointF(10.0, 10.5), QPointF(10.0, 16.5))
+        p.drawLine(QPointF(14.0, 10.5), QPointF(14.0, 16.5))
+
+    elif name == "save":
+        p.drawRect(QRectF(4.0, 4.0, 16.0, 16.0))
+        p.drawRect(QRectF(8.0, 4.0, 8.0, 5.0))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(col)
+        p.drawRect(QRectF(7.0, 13.0, 10.0, 7.0))
+
     elif name == "win_minimize":
         p.setPen(QPen(col, 2.2, Qt.PenStyle.SolidLine, Qt.PenCapStyle.SquareCap))
         p.drawLine(QPointF(4.5, 12.5), QPointF(19.5, 12.5))

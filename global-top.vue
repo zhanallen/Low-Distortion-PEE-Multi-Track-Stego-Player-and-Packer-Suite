@@ -13,7 +13,6 @@ const pad = (n: number) => String(n).padStart(2, '0')
 <template>
   <header v-if="!hidden" class="topbar">
     <span class="brand">LOW-DISTORTION PEE STEGO SUITE</span>
-    <span class="mid">MULTI-TRACK · REVERSIBLE · PIXEL</span>
     <span class="page">{{ pad(page) }} / {{ pad(count) }}</span>
   </header>
 </template>
@@ -36,7 +35,6 @@ const pad = (n: number) => String(n).padStart(2, '0')
   letter-spacing: 1.2px;
   z-index: 10;
 }
-.mid { color: var(--terra-buffer); font-size: 11px; }
 /* 頁碼用 Cubic 11：Pixelify Sans 小字級的「2」容易被看成「8」 */
 .page { background: var(--ink); padding: 1px 8px; font-family: var(--font-body); font-size: 14px; letter-spacing: 1px; }
 </style>

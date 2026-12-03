@@ -865,23 +865,23 @@ clicks: 2
     <div class="grp muted small">1080p 實拍片段藏入 14 條語音軌</div>
     <div class="r">
       <span class="lbl">嵌入部分</span>
-      <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 1 ? 384.7 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 1 }">54.96 dB</span></div>
+      <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 1 ? 439.7 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 1 }">54.96 dB</span></div>
     </div>
     <div class="r">
       <span class="lbl">整部平均</span>
-      <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 1 ? 427.1 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 1 }">61.01 dB</span></div>
+      <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 1 ? 488.1 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 1 }">61.01 dB</span></div>
     </div>
     <div class="grp muted small">多部測試影片在不同方法下滿載時的畫質</div>
     <div class="r">
       <span class="lbl">本系統方法</span>
-      <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 2 ? 361.3 : 0) + 'px' }"></div><div class="bar range g st" :style="{ width: ($clicks >= 2 ? 27.3 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 2 }">51.6～55.5 dB</span></div>
+      <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 2 ? 413.0 : 0) + 'px' }"></div><div class="bar range g st" :style="{ width: ($clicks >= 2 ? 31.1 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 2 }">51.6～55.5 dB</span></div>
     </div>
     <div class="r">
       <span class="lbl">傳統棋盤式 PEE</span>
-      <div class="track"><div class="bar buf-b st" :style="{ width: ($clicks >= 2 ? 301.4 : 0) + 'px' }"></div><div class="bar range b st" :style="{ width: ($clicks >= 2 ? 36.5 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 2 }">43.1～48.3 dB</span></div>
+      <div class="track"><div class="bar buf-b st" :style="{ width: ($clicks >= 2 ? 344.5 : 0) + 'px' }"></div><div class="bar range b st" :style="{ width: ($clicks >= 2 ? 41.7 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 2 }">43.1～48.3 dB</span></div>
     </div>
     <div class="ref st-fast" :class="{ on: $clicks >= 1 }"></div>
-    <div class="axis-x"><span v-for="t in [0, 10, 20, 30, 40, 50, 60, 70]" :key="t" :style="{ left: (t * 7) + 'px' }">{{ t }}</span></div>
+    <div class="axis-x"><span v-for="t in [0, 10, 20, 30, 40, 50, 60, 70]" :key="t" :style="{ left: (t * 8) + 'px' }">{{ t }}</span></div>
     <p class="axis-cap muted small">PSNR（dB）</p>
   </div>
   <div class="side">
@@ -892,33 +892,34 @@ clicks: 2
 </Stage>
 
 <style>
-.s9 { display: grid; grid-template-columns: 1fr 210px; gap: 26px; margin-top: 10px; }
+.s9 { display: grid; grid-template-columns: 1fr 250px; gap: 24px; margin-top: 72px; }
+/* 長條比例：1 dB = 8px */
 .s9 .chart { position: relative; }
-.s9 .grp { margin: 10px 0 4px 170px !important; }
-.s9 .r { display: flex; align-items: center; height: 48px; }
-.s9 .lbl { width: 170px; flex: none; font-size: 15px; text-align: right; padding-right: 14px; }
-.s9 .track { position: relative; display: flex; align-items: center; height: 30px; flex: 1; }
-.s9 .bar { height: 28px; border: 2px solid var(--ink); flex: none; }
+.s9 .grp { margin: 12px 0 6px 160px !important; font-size: 16px; }
+.s9 .r { display: flex; align-items: center; height: 58px; }
+.s9 .lbl { width: 160px; flex: none; font-size: 18px; text-align: right; padding-right: 16px; }
+.s9 .track { position: relative; display: flex; align-items: center; height: 38px; flex: 1; }
+.s9 .bar { height: 36px; border: 2px solid var(--ink); flex: none; }
 .s9 .bar.st { transition: width .6s steps(10); }
 .s9 .bar.range { border-left: 0; }
 .s9 .sage-b { background: var(--sage); }
 .s9 .buf-b { background: var(--terra-buffer); }
 .s9 .range.g { background: var(--sage-hover); border-style: dashed; }
 .s9 .range.b { background: var(--sand); border-style: dashed; }
-.s9 .val { margin-left: 10px; font-size: 15px; white-space: nowrap; }
+.s9 .val { margin-left: 10px; font-size: 17px; white-space: nowrap; }
 .s9 .val.st-fast { opacity: 0; } .s9 .val.on { opacity: 1; transition-delay: .5s; }
-.s9 .axis-x { position: relative; margin-left: 170px; height: 20px; border-top: 2px solid var(--ink); margin-top: 8px; font-size: 12px; color: var(--ink-muted); }
-.s9 .axis-x span { position: absolute; top: 4px; transform: translateX(-50%); }
+.s9 .axis-x { position: relative; margin-left: 160px; height: 24px; border-top: 2px solid var(--ink); margin-top: 10px; font-size: 14px; color: var(--ink-muted); }
+.s9 .axis-x span { position: absolute; top: 5px; transform: translateX(-50%); }
 /* 40 dB 參考線：超過即人眼幾乎看不出差異 */
-.s9 .ref { position: absolute; left: calc(170px + 280px); top: 40px; bottom: 52px; border-left: 2px dashed var(--terra); opacity: 0; }
+.s9 .ref { position: absolute; left: calc(160px + 320px); top: 46px; bottom: 64px; border-left: 2px dashed var(--terra); opacity: 0; }
 .s9 .ref.on { opacity: 1; }
-.s9 .axis-cap { margin: 4px 0 0 170px !important; }
-.s9 .side { display: flex; flex-direction: column; gap: 16px; padding-top: 30px; }
-.s9 .note .pad { padding: 12px; display: flex; flex-direction: column; gap: 4px; }
-.s9 .note b { font-family: var(--font-body); font-size: 26px; }
-.s9 .note, .s9 .badge { opacity: 0; transform: translateY(10px); }
-.s9 .note.on, .s9 .badge.on { opacity: 1; transform: none; }
-.s9 .badge { align-self: flex-start; }
+.s9 .axis-cap { margin: 6px 0 0 160px !important; font-size: 15px; }
+.s9 .side { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-bottom: 40px; }
+.s9 .note .pad { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.s9 .note .small { font-size: 15px; }
+.s9 .note b { font-family: var(--font-body); font-size: 30px; white-space: nowrap; }
+.s9 .note { opacity: 0; transform: translateY(10px); }
+.s9 .note.on { opacity: 1; transform: none; }
 </style>
 
 <!--
@@ -930,7 +931,7 @@ clicks: 3
 ---
 
 <Stage>
-<div class="px-title"><span class="no">10</span><h1>串流即播：不必等整部掃完</h1></div>
+<div class="px-title"><span class="no">10</span><h1>串流即播：不必等整部解密完</h1></div>
 <div class="s10">
   <div class="prog-wrap">
     <div class="ms ms1 st-fast" :class="{ on: $clicks >= 1 }"><span class="tag dark">Frame 1 → 231 B 語系清單</span><i></i></div>

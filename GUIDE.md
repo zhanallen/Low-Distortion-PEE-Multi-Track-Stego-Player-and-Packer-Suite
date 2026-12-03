@@ -157,7 +157,7 @@ pnpm dev
 ### 2.4 版面
 
 - 畫布 **1120 × 630（16:9）**，內距上 56 / 左右 56 / 下 32 px。
-- 頂部 30px 赤陶紅頂欄由 `global-top.vue` 自動顯示，內容是「DE STEGO SUITE」和頁碼。封面不顯示，其餘頁從 01 起算。
+- 頂部 30px 赤陶紅頂欄由 `global-top.vue` 自動顯示，內容是「LOW-DISTORTION PEE STEGO SUITE」和頁碼。封面不顯示，其餘頁從 01 起算。
 - 每頁標題固定用以下格式，編號兩位數，要和頂欄頁碼一致：
   ```html
   <div class="px-title"><span class="no">08</span><h1>驗證結果</h1></div>

@@ -588,7 +588,7 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 .s5 .chip.d { background: var(--sage); }
 .s5 .eqn.ok { font-size: 13px; color: var(--sage-pressed); gap: 6px; }
 /* 往上提，底部留給後製字幕 */
-.s5-foot { position: absolute; left: 0; right: 0; bottom: 76px; display: flex; gap: 16px; justify-content: center; opacity: 0; }
+.s5-foot { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; gap: 16px; justify-content: center; opacity: 0; }
 .s5-foot.on { opacity: 1; transition-delay: .3s; }
 </style>
 

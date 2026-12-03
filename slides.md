@@ -864,14 +864,14 @@ clicks: 2
   <div class="chart">
     <div class="grp muted small">1080p 實拍片段藏入 14 條語音軌</div>
     <div class="r">
-      <span class="lbl">嵌入幀</span>
+      <span class="lbl">嵌入部分</span>
       <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 1 ? 384.7 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 1 }">54.96 dB</span></div>
     </div>
     <div class="r">
-      <span class="lbl">全片</span>
+      <span class="lbl">整部平均</span>
       <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 1 ? 427.1 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 1 }">61.01 dB</span></div>
     </div>
-    <div class="grp muted small">Xiph 測試影片 · 各方法皆滿載時的嵌入幀</div>
+    <div class="grp muted small">多部測試影片在不同方法下滿載時的畫質</div>
     <div class="r">
       <span class="lbl">本系統方法</span>
       <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 2 ? 361.3 : 0) + 'px' }"></div><div class="bar range g st" :style="{ width: ($clicks >= 2 ? 27.3 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 2 }">51.6～55.5 dB</span></div>
@@ -882,12 +882,11 @@ clicks: 2
     </div>
     <div class="ref st-fast" :class="{ on: $clicks >= 1 }"></div>
     <div class="axis-x"><span v-for="t in [0, 10, 20, 30, 40, 50, 60, 70]" :key="t" :style="{ left: (t * 7) + 'px' }">{{ t }}</span></div>
-    <p class="axis-cap muted small">PSNR（dB）· 先平均 MSE 再換算</p>
+    <p class="axis-cap muted small">PSNR（dB）</p>
   </div>
   <div class="side">
     <div class="note card sand st-fast" :class="{ on: $clicks >= 1 }"><div class="pad"><span class="small muted">PSNR 參考標準</span><b class="display">&gt; 40 dB</b><span class="small muted">人眼幾乎看不出差異</span></div></div>
-    <div class="note card st-fast" :class="{ on: $clicks >= 2 }"><div class="pad"><span class="small muted">滿載時嵌入幀畫質</span><b class="display terra-t">+7.2～8.6 dB</b><span class="small muted">高於傳統棋盤式 PEE</span></div></div>
-    <span class="tag sage lg badge st-fast" :class="{ on: $clicks >= 2 }">每像素 max|Δ| = 1</span>
+    <div class="note card st-fast" :class="{ on: $clicks >= 2 }"><div class="pad"><span class="small muted">滿載時的畫質</span><b class="display terra-t">+7.2～8.6 dB</b><span class="small muted">高於傳統棋盤式 PEE</span></div></div>
   </div>
 </div>
 </Stage>
@@ -923,7 +922,7 @@ clicks: 2
 </style>
 
 <!--
-畫質部分，PSNR 一律先平均 MSE 再換算；一般而言 PSNR 超過 40 分貝，人眼就幾乎看不出差異。在 1080p 實拍影片中藏入 14 條語音軌、約 10 MB 時，嵌入幀 PSNR 為 54.96 分貝，全片達 61 分貝。在國際標準 Xiph 影片的滿載測試中，本系統的嵌入幀畫質落在 51.6 到 55.5 分貝，比傳統棋盤式 PEE 高出 7.2 到 8.6 分貝，而且每顆像素的最大變動嚴格控制在 1 以內。
+畫質部分，PSNR 一律先平均 MSE 再換算；一般而言 PSNR 超過 40 分貝，人眼就幾乎看不出差異。在 1080p 實拍影片中藏入 14 條語音軌、約 10 MB 時，藏有音訊的嵌入部分 PSNR 為 54.96 分貝，整部影片平均達 61 分貝。在國際標準 Xiph 影片的滿載測試中，本系統的嵌入幀畫質落在 51.6 到 55.5 分貝，比傳統棋盤式 PEE 高出 7.2 到 8.6 分貝，而且每顆像素的最大變動嚴格控制在 1 以內。
 -->
 
 ---

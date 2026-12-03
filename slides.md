@@ -1,6 +1,6 @@
 ---
 theme: default
-title: DE Multi-Track Stego Player & Packer Suite
+title: Low-Distortion PEE Multi-Track Stego Player & Packer Suite
 info: |
   多音軌影片可逆像素隱寫系統 — 系統亮點簡報（不含實機 Demo 段落）
 colorSchema: light
@@ -871,7 +871,7 @@ clicks: 2
       <span class="lbl">全片</span>
       <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 1 ? 427.1 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 1 }">61.01 dB</span></div>
     </div>
-    <div class="grp muted small"> 測試影片滿載嵌入幀</div>
+    <div class="grp muted small">Xiph 測試影片 · 各方法皆滿載時的嵌入幀</div>
     <div class="r">
       <span class="lbl">本系統方法</span>
       <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 2 ? 361.3 : 0) + 'px' }"></div><div class="bar range g st" :style="{ width: ($clicks >= 2 ? 27.3 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 2 }">51.6～55.5 dB</span></div>

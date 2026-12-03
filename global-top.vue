@@ -12,7 +12,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 
 <template>
   <header v-if="!hidden" class="topbar">
-    <span class="brand">DE STEGO SUITE</span>
+    <span class="brand">LOW-DISTORTION PEE STEGO SUITE</span>
     <span class="mid">MULTI-TRACK · REVERSIBLE · PIXEL</span>
     <span class="page">{{ pad(page) }} / {{ pad(count) }}</span>
   </header>

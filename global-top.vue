@@ -2,18 +2,20 @@
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
 
-const { currentPage, total, currentLayout } = useNav()
+const { currentPage, slides, currentLayout, currentFrontmatter } = useNav()
 // 封面算第 0 頁且不顯示頁碼；其餘頁（含片尾）從 01 起算，與標題編號一致
+// frontmatter 標 backup: true 的附錄頁放在片尾之後，不計入總頁數，頁碼改顯示「附錄」
 const hidden = computed(() => currentLayout.value === 'cover')
+const backup = computed(() => !!currentFrontmatter.value?.backup)
 const page = computed(() => currentPage.value - 1)
-const count = computed(() => total.value - 1)
+const count = computed(() => slides.value.filter(s => !s.meta?.slide?.frontmatter?.backup).length - 1)
 const pad = (n: number) => String(n).padStart(2, '0')
 </script>
 
 <template>
   <header v-if="!hidden" class="topbar">
     <span class="brand">LOW-DISTORTION PEE STEGO SUITE</span>
-    <span class="page">{{ pad(page) }} / {{ pad(count) }}</span>
+    <span class="page">{{ backup ? '附錄' : pad(page) + ' / ' + pad(count) }}</span>
   </header>
 </template>
 

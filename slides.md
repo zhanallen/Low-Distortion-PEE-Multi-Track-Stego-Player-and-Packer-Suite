@@ -625,7 +625,7 @@ const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102
 <div class="px-title"><span class="no">06</span><h1>逆向還原：所有像素都 100% 復原</h1></div>
 <div class="s7" :class="{ c1: $clicks >= 1, c2: $clicks >= 2, c3: $clicks >= 3, done: $clicks >= 4 }">
   <div class="steps">
-    <div class="st-card card" v-click="1"><span class="tag terra">1</span><b>掃描畫面</b><span class="small muted">（skip-map）</span></div>
+    <div class="st-card card" v-click="1"><span class="tag terra">1</span><b>掃描畫面</b><span class="small muted">（取出壓縮 skip-map）</span></div>
     <span class="ar" v-click="2"><PixelArt name="arrow" :size="4" /></span>
     <div class="st-card card" v-click="2"><span class="tag terra">2</span><b>取出藏的資料</b><span class="small muted">把藏入的計算倒過來</span></div>
     <span class="ar" v-click="3"><PixelArt name="arrow" :size="4" /></span>

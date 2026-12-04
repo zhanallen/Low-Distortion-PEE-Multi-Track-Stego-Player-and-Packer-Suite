@@ -461,7 +461,7 @@ transition: none
 -->
 
 ---
-clicks: 4
+clicks: 5
 ---
 
 <script setup>
@@ -470,8 +470,8 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 </script>
 
 <Stage>
-<div class="px-title"><span class="no">05</span><h1>核心：Coltuc 低失真預測誤差擴張</h1></div>
-<div class="s5" :class="{ pick: $clicks >= 1, pred: $clicks >= 2, emb: $clicks >= 3, dist: $clicks >= 4 }">
+<div class="px-title"><span class="no">05</span><h1>核心方法：Coltuc 低失真誤差擴張藏密法</h1></div>
+<div class="s5" :class="{ pick: $clicks >= 1, pred: $clicks >= 2, emb: $clicks >= 3, two: $clicks >= 4, dist: $clicks >= 5 }">
   <!-- 承接上一頁：同位置的 Y 亮度卡片，進場後放大到像素層級 -->
   <div class="ycard card">
     <div class="card-head">Y 亮度平面 · 灰階</div>
@@ -483,45 +483,43 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
   </div>
   <!-- 放大後：每格就是一顆像素的亮度值 -->
   <div class="grid">
-    <i v-for="i in 64" :key="i" :style="{ background: gray(val(Math.floor((i - 1) / 8), (i - 1) % 8, $clicks >= 4)) }">{{ val(Math.floor((i - 1) / 8), (i - 1) % 8, $clicks >= 4) }}</i>
+    <i v-for="i in 64" :key="i" :style="{ background: gray(val(Math.floor((i - 1) / 8), (i - 1) % 8, $clicks >= 5)) }">{{ val(Math.floor((i - 1) / 8), (i - 1) % 8, $clicks >= 5) }}</i>
     <b v-for="k in 3" :key="'v' + k" class="vl" :style="{ left: (3 + 68 * k - 1.5) + 'px' }" />
     <b v-for="k in 3" :key="'h' + k" class="hl" :style="{ top: (3 + 68 * k - 1.5) + 'px' }" />
     <b class="hit" />
   </div>
   <p class="grid-cap muted">放大後每一格 = 一顆像素的亮度值（0–255）</p>
   <!-- 取出的四顆像素 -->
+  <!-- 四格改用 A/B/C/D 標示（A 左上、B 上、C 左、D 右下＝要猜的格） -->
   <div class="big">
-    <div class="cell nw"><b>nw</b><span class="v">{{ $clicks >= 4 ? AFTER.nw : DEMO.nw }}</span><span class="du st-fast">+1</span></div>
-    <div class="cell n"><b>n</b><span class="v">{{ $clicks >= 4 ? AFTER.n : DEMO.n }}</span><span class="du st-fast">−1</span></div>
-    <div class="cell w"><b>w</b><span class="v">{{ DEMO.w }}</span><span class="du st-fast zero">±0</span></div>
-    <div class="cell x"><b>x</b><span class="v">{{ DEMO.x }}</span><span class="du st-fast zero">±0</span></div>
+    <div class="cell nw"><b>A</b><span class="v">{{ $clicks >= 5 ? AFTER.nw : DEMO.nw }}</span><span class="du hot st-fast">+1</span></div>
+    <div class="cell n"><b>B</b><span class="v">{{ $clicks >= 5 ? AFTER.n : DEMO.n }}</span><span class="du hot st-fast">−1</span></div>
+    <div class="cell w"><b>C</b><span class="v">{{ DEMO.w }}</span><span class="du st-fast zero">±0</span></div>
+    <div class="cell x"><b>D</b><span class="v">{{ DEMO.x }}</span><span class="du st-fast zero">±0</span></div>
   </div>
-  <!-- 用這四顆像素實際算一次 -->
+  <!-- 用這四格實際算一次 -->
   <div class="calc">
     <div class="step st-fast s-pred">
-      <span class="lbl">① 用鄰居猜 x</span>
-      <div class="eqn"><span class="chip n">158</span>+<span class="chip w">155</span>−<span class="chip nw">152</span>=<span class="chip res">161</span></div>
-      <span class="hint">預測值 x̂ = n + w − nw</span>
+      <span class="lbl">① 用旁邊三格猜 D</span>
+      <div class="eqn"><span class="chip n">B 158</span>+<span class="chip w">C 155</span>−<span class="chip nw">A 152</span>=<span class="chip res">猜 161</span></div>
     </div>
     <div class="step st-fast s-pred2">
-      <span class="lbl">② 算誤差多少</span>
-      <div class="eqn"><span class="chip x">162</span>−<span class="chip res">161</span>=<span class="chip err">p = 1</span></div>
+      <span class="lbl">② 猜錯多少</span>
+      <div class="eqn"><span class="chip x">D 162</span>−<span class="chip res">161</span>=<span class="chip err">差 1</span></div>
     </div>
     <div class="step st-fast s-emb">
-      <span class="lbl">③ 藏入位元</span>
-      <div class="eqn"><span class="note">p 在 −1~1 之間 → 可藏</span><span class="chip bit">b = 1</span></div>
-      <div class="eqn"><span class="chip err">P = 2×1 + 1 = 3</span><span class="note">需要的變化量</span><span class="chip d">d = 3 − 1 = 2</span></div>
+      <span class="lbl">③ 藏入 1 個位元「1」</span>
+      <div class="eqn"><span class="chip err">差 1 → 放大成 3</span><span class="chip d hot">要改 3 − 1 = 2</span></div>
     </div>
     <div class="step st-fast s-dist">
-      <span class="lbl">④ 把 d 分給四顆像素</span>
-      <div class="eqn"><span class="chip nw">nw +1</span><span class="chip n">n −1</span><span class="chip w">w ±0</span><span class="chip x">x ±0</span></div>
-      <div class="eqn ok"><PixelArt name="check" :size="2" :colors="{ k: '#8AA47D' }" /><span>新誤差 162 − (157 + 155 − 153) = 3 = P → 解碼可完整還原</span></div>
+      <span class="lbl">④ 把 2 分給四格</span>
+      <div class="eqn"><span class="chip nw hot">A +1</span><span class="chip n hot">B −1</span><span class="chip w">C ±0</span><span class="chip x">D ±0</span></div>
     </div>
   </div>
 </div>
-<div class="s5-foot st-fast" :class="{ on: $clicks >= 4 }">
-  <span class="tag sage lg">變動分散到四顆像素 → 平均失真大幅降低</span>
-  <span class="tag dark lg">每顆像素灰階變動小於 1</span>
+<div class="s5-foot st-fast" :class="{ on: $clicks >= 5 }">
+  <span class="tag sage">改動分給四格，不集中在一格</span>
+  <span class="tag dark">每個像素最多只變 1（範圍 0–255）</span>
 </div>
 </Stage>
 
@@ -560,7 +558,7 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 .s5 .cell { position: relative; border: 1px solid var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transform-origin: 0 0; }
 .s5 .cell.nw { background: rgb(152,152,152); } .s5 .cell.n { background: rgb(158,158,158); }
 .s5 .cell.w { background: rgb(155,155,155); } .s5 .cell.x { background: rgb(162,162,162); }
-.s5 .cell b { font-family: var(--font-display); font-size: 14px; color: var(--ink-soft); }
+.s5 .cell b { font-family: var(--font-display); font-size: 18px; color: var(--ink-soft); }
 .s5 .cell .v { font-size: 26px; line-height: 1; }
 .s5.pick .cell { animation: pop-out .6s steps(6) both; }
 .s5.pick .cell.nw { --fx: -195px; --fy: 67px; }
@@ -572,36 +570,343 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 .s5 .du.zero { background: var(--sand); color: var(--ink-muted); }
 .s5.dist .du { opacity: 1; transform: none; }
 /* ---- 實算步驟 ---- */
-.s5 .calc { position: absolute; left: 556px; top: 12px; width: 452px; display: flex; flex-direction: column; gap: 8px; }
-.s5 .step { display: flex; flex-direction: column; gap: 4px; padding: 5px 10px 6px; border: 2px solid var(--ink); background: var(--cream); box-shadow: 3px 3px 0 0 var(--ink); opacity: 0; transform: translateY(8px); }
+.s5 .calc { position: absolute; left: 538px; top: 4px; width: 464px; display: flex; flex-direction: column; gap: 10px; }
+.s5 .step { display: flex; flex-direction: column; gap: 6px; padding: 7px 12px 9px; border: 2px solid var(--ink); background: var(--cream); box-shadow: 3px 3px 0 0 var(--ink); opacity: 0; transform: translateY(8px); }
 .s5.pred .s-pred, .s5.pred .s-pred2, .s5.emb .s-emb, .s5.dist .s-dist { opacity: 1; transform: none; }
 .s5.pred .s-pred2 { transition-delay: .35s; }
-.s5 .lbl { font-size: 13px; color: var(--terra); }
-.s5 .eqn { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 16px; }
-.s5 .hint, .s5 .note { font-size: 12px; color: var(--ink-muted); }
-.s5 .chip { font-size: 14px; padding: 0 7px; border: 2px solid var(--ink); background: var(--sand); }
+.s5 .lbl { font-size: 17px; color: var(--terra); }
+.s5 .eqn { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 22px; }
+.s5 .chip { font-size: 21px; line-height: 1.3; padding: 0 9px; border: 2px solid var(--ink); background: var(--sand); }
+/* 吸引視線：要改 2、A +1、B −1 出現時閃爍 */
+/* 閃爍跟講稿 [click] 同步：第 4 下講「總共要改 2」、第 5 下講「A 加 1、B 減 1」 */
+.s5 .chip.d { visibility: hidden; }
+.s5.two .chip.d { visibility: visible; animation: hot-blink .5s steps(1) 4; }
+.s5.dist .s-dist .hot, .s5.dist .du.hot { animation: hot-blink .5s steps(1) 4; }
+@keyframes hot-blink { 50% { background: var(--ink); color: var(--on-dark); outline: 3px solid var(--terra); outline-offset: 2px; } }
 .s5 .chip.nw { background: rgb(152,152,152); } .s5 .chip.n { background: rgb(158,158,158); }
 .s5 .chip.w { background: rgb(155,155,155); } .s5 .chip.x { background: rgb(162,162,162); }
 .s5 .chip.res { background: var(--cream); }
 .s5 .chip.err { background: var(--terra-buffer); }
 .s5 .chip.bit { background: var(--terra); color: var(--on-dark); }
 .s5 .chip.d { background: var(--sage); }
-.s5 .eqn.ok { font-size: 13px; color: var(--sage-pressed); gap: 6px; }
-/* 往上提，底部留給後製字幕 */
-.s5-foot { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; gap: 16px; justify-content: center; opacity: 0; }
+/* 放在左下（像素格說明下方），底部 64px 留給後製字幕 */
+.s5-foot { position: absolute; left: 0; top: 392px; display: flex; gap: 10px; opacity: 0; }
 .s5-foot.on { opacity: 1; transition-delay: .3s; }
 </style>
 
 <!--
-核心演算法採用 Coltuc 低失真預測誤差擴張。我們把亮度面切成互不相交的 2×2 區塊，透過 JPEG4 預測器算出誤差 p；嵌入資料或平移避讓後，把變化量四等分散到區塊內四個像素。這讓均方失真大幅降低，並嚴格保證每個像素的灰階變動絕不超過正負一。
+（進場有約 1 秒放大動畫，等它跑完再開口）
+
+傳統把資料藏進畫面的做法，會把原本的畫面永久改掉，改不回去。我們的核心方法叫 Coltuc（扣爾圖克）低失真誤差擴張藏密法，它有兩個重點：把聲音藏進畫面時，每個像素最多只改 1；而且之後能完全改回原樣。畫面放大後，每一格就是一個像素，數字代表它有多亮，0 是全黑、255 是全白。我們每次拿四格一組來處理。
+
+[click] 以這組為例，我們把四格叫做 A、B、C、D。
+
+[click] 相鄰的像素通常很接近，所以可以用旁邊三格來猜 D：B 加 C 再減 A，猜出 161。D 實際是 162，只差 1。
+
+[click] 差距這麼小，代表這塊畫面很平滑，適合藏資料。要藏入一個「1」，就把差距乘 2 再加 1，從 1 變成 3。之後只要看到 3，就能反推出原本差 1、藏的是 1。
+
+[click] 從 1 變成 3，所以總共要改 2。
+
+[click] 重點來了：這 2 不會全改在 D 這一格，
+
+[click] 而是讓 A 加 1、B 減 1，猜出來的數字就少了 2，差距一樣變成 3。這樣每個像素最多只變 1，人眼完全看不出來。
 -->
 
 ---
 clicks: 4
 ---
 
+<script setup>
+// skip-map 標記的邊界區塊位置（畫面座標，px）
+const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102]]
+</script>
+
 <Stage>
-<div class="px-title"><span class="no">06</span><h1>防溢位：安全區間 × skip-map</h1></div>
+<div class="px-title"><span class="no">06</span><h1>逆向還原：所有像素都 100% 復原</h1></div>
+<div class="s7" :class="{ c1: $clicks >= 1, c2: $clicks >= 2, c3: $clicks >= 3, done: $clicks >= 4 }">
+  <div class="steps">
+    <div class="st-card card" v-click="1"><span class="tag terra">1</span><b>掃描畫面</b><span class="small muted">取出壓縮 skip-map</span></div>
+    <span class="ar" v-click="2"><PixelArt name="arrow" :size="4" /></span>
+    <div class="st-card card" v-click="2"><span class="tag terra">2</span><b>取出藏的資料</b><span class="small muted">把藏入的計算倒過來</span></div>
+    <span class="ar" v-click="3"><PixelArt name="arrow" :size="4" /></span>
+    <div class="st-card card" v-click="3"><span class="tag terra">3</span><b>拼回多國配音</b><span class="small muted">中、日、英、韓…</span></div>
+    <span class="ar" v-click="4"><PixelArt name="arrow" :size="4" /></span>
+    <div class="st-card card" v-click="4"><span class="tag terra">4</span><b>畫面變回原片</b><span class="small muted">一個像素都不差</span></div>
+  </div>
+  <!-- 還原畫面跟著四步驟同步變化 -->
+  <div class="view">
+    <div class="viewer">
+      <div class="frame card">
+        <div class="screen">
+          <PixelArt name="scene" :size="22" :refine="3" class="pic" />
+          <PixelArt :rows="Array(121).fill('x'.repeat(220))" :size="2" :noise="0.012" class="bits" />
+          <div class="band"></div>
+          <i v-for="(m, i) in MARKS" :key="i" class="mk" :style="{ left: m[0] + 'px', top: m[1] + 'px', animationDelay: i * 0.08 + 's' }" />
+        </div>
+        <span class="band-lbl tag terra">skip-map</span>
+      </div>
+      <div class="prog">
+        <span class="small">還原進度</span>
+        <div class="bar"><i v-for="k in 4" :key="k" :class="{ on: $clicks >= k }" /></div>
+        <b>{{ [0, 25, 50, 75, 100][Math.min($clicks, 4)] }}%</b>
+      </div>
+    </div>
+    <div class="out">
+      <p class="small muted out-cap">② 取出的資料</p>
+      <div class="chip t" style="--fx: -363px; --fy: 79px"><PixelArt name="note" :size="2" :colors="{ k: '#F5EFE2' }" />A1 · 中文</div>
+      <div class="chip g" style="--fx: -363px; --fy: 33px"><PixelArt name="note" :size="2" />A2 · 日本語</div>
+      <div class="chip t" style="--fx: -363px; --fy: -13px"><PixelArt name="note" :size="2" :colors="{ k: '#F5EFE2' }" />A3 · English</div>
+      <div class="chip g" style="--fx: -363px; --fy: -59px"><PixelArt name="note" :size="2" />A4 · 한국어</div>
+      <span class="merge-tag tag dark lg"><PixelArt name="check" :size="3" :colors="{ k: '#9BB58E' }" />配音拼回完成</span>
+      <span class="ok-tag tag sage lg"><PixelArt name="check" :size="3" />和原片完全相同</span>
+    </div>
+  </div>
+</div>
+</Stage>
+
+<style>
+.s7 .steps { display: flex; align-items: center; gap: 12px; }
+.s7 .st-card { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-height: 120px; align-self: stretch; }
+.s7 .st-card .small { white-space: nowrap; }
+.s7 .st-card b { font-size: 17px; }
+.s7 .ar { flex: none; display: flex; }
+/* 箭頭先從左側滑出，下一張步驟卡再接著出現 */
+.s7 .ar.slidev-vclick-hidden { transform: translateX(-12px); }
+.s7 .steps .st-card.slidev-vclick-target ~ .st-card.slidev-vclick-target { transition-delay: .25s !important; }
+.s7 .view { display: flex; justify-content: center; align-items: flex-start; gap: 48px; margin-top: 22px; }
+.s7 .viewer { display: flex; flex-direction: column; gap: 12px; }
+.s7 .frame { position: relative; padding: 8px; outline: 3px solid transparent; outline-offset: 4px; }
+.s7 .screen { position: relative; width: 440px; height: 242px; overflow: hidden; }
+.s7 .pic, .s7 .bits { position: absolute; left: 0; top: 0; display: block; }
+/* 藏密畫面：帶 LSB 雜訊；第 4 步由上往下掃掉 */
+.s7 .bits { opacity: .45; clip-path: inset(0 0 0 0); transition: clip-path .8s steps(8); }
+.s7.done .bits { clip-path: inset(100% 0 0 0); }
+/* ① 頂部保留列閃爍 */
+.s7 .band { position: absolute; left: 0; right: 0; top: 0; height: 12px; background: var(--terra); opacity: 0; }
+.s7.c1 .band { animation: band-blink .3s steps(1) 6 both; opacity: .9; }
+.s7.done .band { animation: none; background: var(--sage); opacity: 0; transition: opacity .3s steps(3) .9s; }
+@keyframes band-blink { 0% { opacity: .95; } 50% { opacity: .15; } }
+.s7 .band-lbl { position: absolute; right: calc(100% + 14px); top: 4px; white-space: nowrap; opacity: 0; transition: opacity .2s steps(2); }
+.s7.c1 .band-lbl { opacity: 1; }
+.s7.done .band-lbl { opacity: 0; }
+/* ② skip-map 紅點 */
+.s7 .mk { position: absolute; width: 14px; height: 14px; background: var(--terra); border: 2px solid var(--cream); outline: 2px solid var(--ink); opacity: 0; }
+.s7.c1 .mk { animation: px-pop .3s steps(3) .6s both; }
+.s7.done .mk { animation: mk-out .3s steps(3) .5s both; }
+@keyframes mk-out { from { opacity: 1; } to { opacity: 0; } }
+/* 還原進度 */
+.s7 .prog { display: flex; align-items: center; gap: 10px; }
+.s7 .prog .bar { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; height: 16px; padding: 2px; border: 2px solid var(--ink); background: var(--sand); }
+.s7 .prog .bar i { background: transparent; transition: background .2s steps(2); }
+.s7 .prog .bar i.on { background: var(--terra); }
+.s7.done .prog .bar i.on { background: var(--sage-pressed); }
+.s7 .prog b { width: 48px; text-align: right; font-size: 18px; }
+/* ③ 取出的音訊與舊 LSB */
+.s7 .out { position: relative; width: 260px; display: flex; flex-direction: column; gap: 10px; }
+.s7 .out-cap { margin: 0; opacity: 0; }
+.s7.c2 .out-cap { opacity: 1; }
+.s7 .chip { width: 170px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 15px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 0 var(--ink); opacity: 0; }
+.s7 .chip.t { background: var(--terra); color: var(--on-dark); }
+.s7 .chip.g { background: var(--sage); }
+.s7 .chip.c { background: var(--cream); }
+.s7.c2 .chip { animation: pop-from .5s steps(5) both; }
+.s7.c2 .chip:nth-of-type(2) { animation-delay: .1s; }
+.s7.c2 .chip:nth-of-type(3) { animation-delay: .2s; }
+.s7.c2 .chip:nth-of-type(4) { animation-delay: .3s; }
+@keyframes pop-from { from { opacity: 1; transform: translate(var(--fx), var(--fy)) scale(.3); } to { opacity: 1; transform: none; } }
+.s7 .merge-tag, .s7 .ok-tag { align-self: flex-start; white-space: nowrap; opacity: 0; transition: opacity .2s steps(2); }
+.s7.c3 .merge-tag { opacity: 1; }
+.s7.done .ok-tag { opacity: 1; transition-delay: .9s; }
+.s7.done .frame { animation: px-flash .5s steps(2) .9s 3; outline-color: var(--sage); }
+</style>
+
+<!--
+播放時要把聲音拿出來，就是把剛才的步驟倒過來。
+
+[click] 第一步，先掃描整個畫面。
+
+[click] 第二步，把藏入時的計算倒過來：看到差距是 3，就知道藏的是 1、原本差 1。這樣一組一組，把藏的資料取出來。
+
+[click] 第三步，取出的資料是一段一段的配音，把它們拼回完整的中文、日文、英文、韓文等配音。
+
+[click] 第四步，既然知道原本的差距，就能把 A 減回 1、B 加回 1，畫面變回原片，一個像素都不差。這就解決了傳統做法改不回去的問題。
+-->
+
+---
+clicks: 3
+---
+
+<!--
+數據來源（皆為 repo 內原始 log）：
+  src/test/video/pixel_jimmy/verify_log.txt      → 179/179 嵌入幀位元級相同、max|Δ| = 1
+  src/test/video/xiph/load_sweep/summary.md      → Coltuc 24/24 案例可逆（4 支 × 6 種負載）
+  src/test/video/pixel_jimmy/e2e_log.txt         → 14 條語音軌 SHA-256 相同
+-->
+
+<Stage>
+<div class="px-title"><span class="no">07</span><h1>驗證結果</h1></div>
+<div class="s8" :class="{ a: $clicks >= 1, b: $clicks >= 2, c: $clicks >= 3 }">
+  <div class="vc card v1">
+    <PixelArt name="check" :size="5" :colors="{ k: '#8AA47D' }" />
+    <span class="lbl">畫面還原</span>
+    <div class="big"><CountUp :to="179" :run="$clicks >= 1" :steps="12" /><small> / 179</small></div>
+    <p>藏了資料的畫面，還原後和原片相同</p>
+    <span class="tag sand-t">國際標準測試影片也全部還原</span>
+  </div>
+  <div class="vc card v2">
+    <PixelArt name="check" :size="5" :colors="{ k: '#8AA47D' }" />
+    <span class="lbl">音軌還原</span>
+    <div class="big"><CountUp :to="14" :run="$clicks >= 2" :steps="10" /><small> / 14</small></div>
+    <p>取出的 14 國配音和原始音檔相同</p>
+    <span class="tag sand-t">一個位元都沒差</span>
+  </div>
+  <div class="vc card v3">
+    <PixelArt name="check" :size="5" :colors="{ k: '#8AA47D' }" />
+    <span class="lbl">畫面改動</span>
+    <div class="big">≤ 1<small> / 255</small></div>
+    <p>藏資料時，每個像素最多只變 1</p>
+    <span class="tag sand-t">肉眼看不出差異</span>
+  </div>
+</div>
+</Stage>
+
+<style>
+.s8 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 70px; }
+.s8 .vc { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 18px 26px; text-align: center; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(14px); transition: opacity .3s steps(3), transform .3s steps(3); }
+.s8.a .v1, .s8.b .v2, .s8.c .v3 { opacity: 1; transform: none; }
+.s8 .lbl { font-size: 18px; color: var(--ink-soft); }
+.s8 .big { font-size: 56px; line-height: 1.1; color: var(--terra); }
+.s8 .big small { font-size: 24px; color: var(--ink-muted); }
+.s8 p { margin: 0; font-size: 17px; }
+.s8 .sand-t { margin-top: 8px; background: var(--sand); font-size: 14px; padding: 3px 10px; }
+</style>
+
+<!--
+實際測試，看看這兩個重點有沒有做到：改得回去、看不出來。
+
+[click] 影片是由一張張畫面組成的，每一張叫做一幀。我們在一段高畫質影片的 179 幀裡藏了資料，還原後每一幀都和原片完全相同；學術界常用的標準測試影片也全部通過。
+
+[click] 取出來的 14 國配音，和原本的音檔完全一樣，沒有任何差別。
+
+[click] 而且藏資料時，每個像素最多只變 1，肉眼看不出任何差異。
+-->
+
+---
+clicks: 3
+---
+
+<Stage>
+<div class="px-title"><span class="no">08</span><h1>串流即播：不必等整部解密完</h1></div>
+<div class="s10">
+  <div class="prog-wrap">
+    <div class="ms ms1 st-fast" :class="{ on: $clicks >= 1 }"><span class="tag dark">第 1 幀 → 讀出語言清單</span><i></i></div>
+    <div class="ms ms3 st-fast" :class="{ on: $clicks >= 3 }"><span class="tag sage">第 179 幀 → 配音全部取出</span><i></i></div>
+    <div class="prog">
+      <i v-for="n in 90" :key="n" :style="{ '--i': n }" :class="n <= [0, 1, 9, 90][$clicks] ? 'on' : (n <= [0, 4, 16, 90][$clicks] ? 'buf' : '')" />
+    </div>
+    <div class="ms ms2 down st-fast" :class="{ on: $clicks >= 2 }"><i></i><span class="tag terra"><PixelArt name="play" :size="2" :colors="{ k: '#F5EFE2' }" />第 18 幀（約 10%）→ 開始播放</span></div>
+    <div class="legend small muted">
+      <span><b class="sw sand"></b>未載入</span><span><b class="sw buf"></b>預載</span><span><b class="sw on"></b>已前進</span><span>1 格 ≈ 2 幀 · 共 179 幀</span>
+    </div>
+    <div class="stats">
+      <div class="stat card st-fast" :class="{ on: $clicks >= 1 }"><b class="display">第 1 幀</b><span class="small soft">就知道藏了哪些語言</span></div>
+      <div class="stat card st-fast" :class="{ on: $clicks >= 2 }"><b class="display terra-t">≈ 10%</b><span class="small soft">掃到第 18 幀就能開播</span></div>
+      <div class="stat card st-fast" :class="{ on: $clicks >= 3 }"><b class="display">背景續解</b><span class="small soft">讀到第 179 幀無縫接上</span></div>
+    </div>
+  </div>
+  <div class="langs card" :class="{ s1: $clicks >= 1, s2: $clicks >= 2, s3: $clicks >= 3 }">
+    <div class="card-head">影片裡藏的配音 · 14 國</div>
+    <div class="pad">
+      <div class="lg-grid"><i v-for="n in 14" :key="n" :style="{ '--i': n }" /></div>
+      <p class="small soft state">{{ ['等待讀取…', '找到 14 國配音', '可以開播、切換語言', '全部配音取出完成'][$clicks] }}</p>
+    </div>
+  </div>
+</div>
+</Stage>
+
+<style>
+.s10 { display: grid; grid-template-columns: 1fr 260px; gap: 34px; align-items: start; }
+.s10 .prog-wrap { position: relative; padding-top: 62px; }
+.s10 .prog { display: flex; gap: 2px; border: 2px solid var(--ink); padding: 4px; background: var(--cream); width: fit-content; box-shadow: var(--shadow); }
+.s10 .prog i { width: 6px; height: 30px; display: block; background: var(--sand); transition: background .1s steps(1); transition-delay: calc(var(--i) * 8ms); }
+.s10 .prog i.buf { background: var(--terra-buffer); }
+.s10 .prog i.on { background: var(--terra); }
+.s10 .ms { position: absolute; display: flex; flex-direction: column; align-items: flex-start; opacity: 0; transform: translateY(-6px); }
+.s10 .ms.on { opacity: 1; transform: none; }
+.s10 .ms i { width: 2px; height: 18px; background: var(--ink); margin-left: 3px; }
+.s10 .ms1 { top: 8px; left: 6px; }
+.s10 .ms3 { top: 8px; right: 0; align-items: flex-end; }
+.s10 .ms3 i { margin-right: 6px; }
+.s10 .ms2 { top: 104px; left: 70px; transform: translateY(6px); }
+.s10 .ms2.on { transform: none; }
+.s10 .legend { margin-top: 64px; display: flex; gap: 18px; align-items: center; }
+.s10 .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.s10 .sw { width: 12px; height: 12px; border: 2px solid var(--ink); display: inline-block; }
+.s10 .sw.sand { background: var(--sand); } .s10 .sw.buf { background: var(--terra-buffer); } .s10 .sw.on { background: var(--terra); }
+.s10 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; width: 732px; }
+.s10 .stat { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; opacity: 0; transform: translateY(10px); }
+.s10 .stat.on { opacity: 1; transform: none; }
+.s10 .stat b { font-family: var(--font-body); font-size: 30px; line-height: 1; }
+.s10 .pad { padding: 14px; }
+.s10 .lg-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.s10 .lg-grid i { height: 24px; border: 2px solid var(--ink-dash); border-style: dashed; background: var(--cream); display: block; transition: all .2s steps(2); transition-delay: calc(var(--i) * 40ms); }
+.s10 .langs.s1 .lg-grid i { border-style: solid; border-color: var(--ink); background: var(--sand); }
+.s10 .langs.s2 .lg-grid i { background: var(--terra-buffer); }
+.s10 .langs.s3 .lg-grid i { background: var(--sage); }
+.s10 .state { margin-top: 12px !important; min-height: 20px; }
+</style>
+
+<!--
+最後是播放體驗。藏在影片裡的資料，一般要整部取完才能使用。這部影片裡藏了 14 國語言的配音，但觀眾不必等整部影片都取完就聽得到。
+
+[click] 因為語言清單放在最前面，播放器讀到第 1 幀，就知道有哪些語言可以選。
+
+[click] 每種語言開頭的一小段配音也放在前面，所以讀到第 18 幀、大約一成時，就能開始播放，並隨時切換語言。
+
+[click] 剩下的配音在背景繼續取出，一路接到最後。接下來的示範，會展示同一部影片切換多國語言配音。
+-->
+
+---
+layout: end
+---
+
+<Stage>
+<div class="ending">
+  <div class="card double fin in-rise">
+    <h1 class="qa display in-rise d6">Q &amp; A</h1>
+    <p class="zh-title in-rise d6">感謝聆聽，歡迎提問<span class="cursor">_</span></p>
+    <div class="people in-rise d6">
+      <p><span class="role">指導教授</span>李哲瑋</p>
+      <p><span class="role">組員</span>李集雋 · 詹皓宇 · 陳宗佑</p>
+    </div>
+    <p class="thanks display in-rise d6">THANK YOU</p>
+  </div>
+</div>
+</Stage>
+
+<style>
+.ending { height: 100%; display: flex; align-items: center; justify-content: center; }
+.ending .fin { padding: 40px 56px; text-align: center; box-shadow: var(--shadow-lg); }
+.ending h1.qa { font-size: 96px !important; line-height: 1; color: var(--terra); letter-spacing: 6px; text-shadow: 5px 5px 0 var(--ink); }
+.ending .cursor { margin-left: 4px; color: var(--terra); animation: qa-blink 1s steps(1) infinite; }
+@keyframes qa-blink { 50% { opacity: 0; } }
+.ending .zh-title { margin-top: 22px !important; font-size: 24px; color: var(--ink); letter-spacing: 1px; }
+.ending .people { margin-top: 22px; display: inline-flex; flex-direction: column; gap: 8px; align-items: flex-start; text-align: left; font-size: 17px; color: var(--ink-soft); }
+.ending .role { display: inline-block; min-width: 84px; text-align: center; font-size: 13px; color: var(--on-dark); background: var(--ink-active); border: 2px solid var(--ink); padding: 1px 8px; margin-right: 10px; }
+.ending .thanks { margin-top: 18px !important; font-size: 15px; letter-spacing: 4px; color: var(--terra); }
+</style>
+
+<!--
+總結來說，這套系統結合了低失真可逆隱寫、無損音訊切片與即時解密播放，讓多音軌影音做到藏得隱密、畫質無感、還原一字不差、點擊即可流暢切換。以上是我們的系統介紹，謝謝大家，接下來是 Q&A 時間，歡迎提問。
+-->
+
+---
+clicks: 4
+backup: true
+---
+
+<Stage>
+<div class="px-title"><span class="no">附錄</span><h1>防溢位：安全區間 × skip-map</h1></div>
 <div class="s6" :class="{ safe: $clicks >= 1, skip: $clicks >= 2, top: $clicks >= 3, pack: $clicks >= 4 }">
   <div class="axis">
     <div class="ruler">
@@ -676,356 +981,15 @@ clicks: 4
 </style>
 
 <!--
-為了防止溢位又不使用會破壞可逆性的截斷，我們只在 2 到 253 的安全區間處理，並為跳過的邊界區塊建立 skip-map。為了解決解碼時要先看地圖的雞生蛋問題，我們將壓縮後的地圖放進頂部保留列的 LSB，同時把原本被蓋掉的舊 LSB 備份起來，跟著音軌一起透過 Coltuc 藏進下方像素。
--->
+（附錄頁：報告時不播，老師問到溢位再翻到這裡）
 
----
-clicks: 4
----
+亮度只能在 0 到 255 之間，加減 1 可能溢位；一般的截斷會讓資料無法還原，所以我們不用。
 
-<script setup>
-// skip-map 標記的邊界區塊位置（畫面座標，px）
-const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102]]
-</script>
+[click] 我們只處理四顆像素都在 2 到 253 之間的區塊，修改後一定不會超出範圍。
 
-<Stage>
-<div class="px-title"><span class="no">07</span><h1>逆向還原：所有像素都 100% 復原</h1></div>
-<div class="s7" :class="{ c1: $clicks >= 1, c2: $clicks >= 2, c3: $clicks >= 3, done: $clicks >= 4 }">
-  <div class="steps">
-    <div class="st-card card" v-click="1"><span class="tag terra">1</span><b>讀取頂部 LSB</b><span class="small muted">取出壓縮 skip-map</span></div>
-    <span class="ar" v-click="2"><PixelArt name="arrow" :size="4" /></span>
-    <div class="st-card card" v-click="2"><span class="tag terra">2</span><b>展開 skip-map</b><span class="small muted">確定哪些區塊被跳過</span></div>
-    <span class="ar" v-click="3"><PixelArt name="arrow" :size="4" /></span>
-    <div class="st-card card" v-click="3"><span class="tag terra">3</span><b>擴張值逆變換</b><span class="small muted">取出音訊及LSB原像素</span></div>
-    <span class="ar" v-click="4"><PixelArt name="arrow" :size="4" /></span>
-    <div class="st-card card" v-click="4"><span class="tag terra">4</span><b>填回頂部像素</b><span class="small muted">頂部 LSB像素復原</span></div>
-  </div>
-  <!-- 還原畫面跟著四步驟同步變化 -->
-  <div class="view">
-    <div class="viewer">
-      <div class="frame card">
-        <div class="screen">
-          <PixelArt name="scene" :size="22" :refine="3" class="pic" />
-          <PixelArt :rows="Array(121).fill('x'.repeat(220))" :size="2" :noise="0.012" class="bits" />
-          <div class="band"></div>
-          <i v-for="(m, i) in MARKS" :key="i" class="mk" :style="{ left: m[0] + 'px', top: m[1] + 'px', animationDelay: i * 0.08 + 's' }" />
-        </div>
-        <span class="band-lbl tag terra">頂部 2 列 LSB</span>
-      </div>
-      <div class="prog">
-        <span class="small">還原進度</span>
-        <div class="bar"><i v-for="k in 4" :key="k" :class="{ on: $clicks >= k }" /></div>
-        <b>{{ [0, 25, 50, 75, 100][Math.min($clicks, 4)] }}%</b>
-      </div>
-    </div>
-    <div class="out">
-      <p class="small muted out-cap">③ 取出的資料</p>
-      <div class="chip t" style="--fx: -363px; --fy: 79px"><PixelArt name="note" :size="2" :colors="{ k: '#F5EFE2' }" />A1 · 中文</div>
-      <div class="chip g" style="--fx: -363px; --fy: 33px"><PixelArt name="note" :size="2" />A2 · 日本語</div>
-      <div class="chip t" style="--fx: -363px; --fy: -13px"><PixelArt name="note" :size="2" :colors="{ k: '#F5EFE2' }" />A3 · English</div>
-      <div class="chip g" style="--fx: -363px; --fy: -59px"><PixelArt name="note" :size="2" />A4 · 한국어</div>
-      <div class="chip c lsb">saved_lsb</div>
-      <span class="ok-tag tag sage lg"><PixelArt name="check" :size="3" />100% 位元級復原</span>
-    </div>
-  </div>
-</div>
-</Stage>
+[click] 其餘的邊界區塊直接跳過，記錄在一張跳過地圖裡。
 
-<style>
-.s7 .steps { display: flex; align-items: center; gap: 12px; }
-.s7 .st-card { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-height: 120px; }
-.s7 .st-card b { font-size: 17px; }
-.s7 .ar { flex: none; display: flex; }
-/* 箭頭先從左側滑出，下一張步驟卡再接著出現 */
-.s7 .ar.slidev-vclick-hidden { transform: translateX(-12px); }
-.s7 .steps .st-card.slidev-vclick-target ~ .st-card.slidev-vclick-target { transition-delay: .25s !important; }
-.s7 .view { display: flex; justify-content: center; align-items: flex-start; gap: 48px; margin-top: 22px; }
-.s7 .viewer { display: flex; flex-direction: column; gap: 12px; }
-.s7 .frame { position: relative; padding: 8px; outline: 3px solid transparent; outline-offset: 4px; }
-.s7 .screen { position: relative; width: 440px; height: 242px; overflow: hidden; }
-.s7 .pic, .s7 .bits { position: absolute; left: 0; top: 0; display: block; }
-/* 藏密畫面：帶 LSB 雜訊；第 4 步由上往下掃掉 */
-.s7 .bits { opacity: .45; clip-path: inset(0 0 0 0); transition: clip-path .8s steps(8); }
-.s7.done .bits { clip-path: inset(100% 0 0 0); }
-/* ① 頂部保留列閃爍 */
-.s7 .band { position: absolute; left: 0; right: 0; top: 0; height: 12px; background: var(--terra); opacity: 0; }
-.s7.c1 .band { animation: band-blink .3s steps(1) 6 both; opacity: .9; }
-.s7.done .band { animation: none; background: var(--sage); opacity: 0; transition: opacity .3s steps(3) .9s; }
-@keyframes band-blink { 0% { opacity: .95; } 50% { opacity: .15; } }
-.s7 .band-lbl { position: absolute; right: calc(100% + 14px); top: 4px; white-space: nowrap; opacity: 0; transition: opacity .2s steps(2); }
-.s7.c1 .band-lbl { opacity: 1; }
-.s7.done .band-lbl { opacity: 0; }
-/* ② skip-map 紅點 */
-.s7 .mk { position: absolute; width: 14px; height: 14px; background: var(--terra); border: 2px solid var(--cream); outline: 2px solid var(--ink); opacity: 0; }
-.s7.c2 .mk { animation: px-pop .3s steps(3) both; }
-.s7.done .mk { animation: mk-out .3s steps(3) .5s both; }
-@keyframes mk-out { from { opacity: 1; } to { opacity: 0; } }
-/* 還原進度 */
-.s7 .prog { display: flex; align-items: center; gap: 10px; }
-.s7 .prog .bar { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; height: 16px; padding: 2px; border: 2px solid var(--ink); background: var(--sand); }
-.s7 .prog .bar i { background: transparent; transition: background .2s steps(2); }
-.s7 .prog .bar i.on { background: var(--terra); }
-.s7.done .prog .bar i.on { background: var(--sage-pressed); }
-.s7 .prog b { width: 48px; text-align: right; font-size: 18px; }
-/* ③ 取出的音訊與舊 LSB */
-.s7 .out { position: relative; width: 260px; display: flex; flex-direction: column; gap: 10px; }
-.s7 .out-cap { margin: 0; opacity: 0; }
-.s7.c3 .out-cap { opacity: 1; }
-.s7 .chip { width: 170px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 15px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 0 var(--ink); opacity: 0; }
-.s7 .chip.t { background: var(--terra); color: var(--on-dark); }
-.s7 .chip.g { background: var(--sage); }
-.s7 .chip.c { background: var(--cream); }
-.s7.c3 .chip { animation: pop-from .5s steps(5) both; }
-.s7.c3 .chip:nth-of-type(2) { animation-delay: .1s; }
-.s7.c3 .chip:nth-of-type(3) { animation-delay: .2s; }
-.s7.c3 .chip:nth-of-type(4) { animation-delay: .3s; }
-.s7.c3 .chip.lsb { --fx: -363px; --fy: -105px; --bx: -363px; --by: -220px; animation-delay: .45s; }
-@keyframes pop-from { from { opacity: 1; transform: translate(var(--fx), var(--fy)) scale(.3); } to { opacity: 1; transform: none; } }
-/* ④ saved_lsb 飛回頂部保留列 */
-.s7.done .chip.lsb { animation: lsb-back .6s steps(6) both; }
-@keyframes lsb-back { from { opacity: 1; transform: none; } 90% { opacity: 1; } to { opacity: 0; transform: translate(var(--bx, -360px), var(--by, -214px)) scale(.4); } }
-.s7 .ok-tag { position: absolute; left: 0; bottom: 0; white-space: nowrap; opacity: 0; transition: opacity .2s steps(2); }
-.s7.done .ok-tag { opacity: 1; transition-delay: .9s; }
-.s7.done .frame { animation: px-flash .5s steps(2) .9s 3; outline-color: var(--sage); }
-</style>
+[click] 解碼時要先看地圖，所以我們把地圖壓縮後，寫進畫面最上方兩列像素的最低位元，解碼時先讀這裡。
 
-<!--
-解碼時，只要先讀頂部 LSB 取得地圖，就能確定性地逆向還原下方像素，再把備份的舊 LSB 還回頂部，連保留列都做到 100% 位元級復原。
--->
-
----
-clicks: 3
----
-
-<!--
-數據來源（皆為 repo 內原始 log）：
-  src/test/video/pixel_jimmy/verify_log.txt      → 179/179 嵌入幀位元級相同、max|Δ| = 1
-  src/test/video/xiph/load_sweep/summary.md      → Coltuc 24/24 案例可逆（4 支 × 6 種負載）
-  src/test/video/pixel_jimmy/e2e_log.txt         → 14 條語音軌 SHA-256 相同
-  src/test/video/images/distortion_model_log.txt → 8,670,602 區塊、模型 PSNR 誤差 ≤ 0.01 dB
--->
-
-<Stage>
-<div class="px-title"><span class="no">08</span><h1>驗證結果</h1></div>
-<div class="s8" :class="{ a: $clicks >= 1, b: $clicks >= 2, c: $clicks >= 3 }">
-  <div class="vc card v1">
-    <PixelArt name="check" :size="5" :colors="{ k: '#8AA47D' }" />
-    <span class="lbl">畫面還原</span>
-    <div class="big"><CountUp :to="179" :run="$clicks >= 1" :steps="12" /><small> / 179</small></div>
-    <p>嵌入幀與原片逐位元相同</p>
-    <span class="tag sand-t">所有測試影片皆100%還原</span>
-  </div>
-  <div class="vc card v2">
-    <PixelArt name="check" :size="5" :colors="{ k: '#8AA47D' }" />
-    <span class="lbl">音軌還原</span>
-    <div class="big"><CountUp :to="14" :run="$clicks >= 2" :steps="10" /><small> / 14</small></div>
-    <p>多音軌 SHA-256 與原檔相同</p>
-    <span class="tag sand-t">位元組完全一致</span>
-  </div>
-  <div class="vc card v3">
-    <PixelArt name="check" :size="5" :colors="{ k: '#8AA47D' }" />
-    <span class="lbl">失真模型</span>
-    <div class="big">≤ 0.01<small> dB</small></div>
-    <p>理論預測與實測 PSNR 的差距</p>
-    <span class="tag sand-t">867 萬個區塊驗證，全部符合</span>
-  </div>
-</div>
-</Stage>
-
-<style>
-.s8 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 70px; }
-.s8 .vc { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 18px 26px; text-align: center; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(14px); transition: opacity .3s steps(3), transform .3s steps(3); }
-.s8.a .v1, .s8.b .v2, .s8.c .v3 { opacity: 1; transform: none; }
-.s8 .lbl { font-size: 18px; color: var(--ink-soft); }
-.s8 .big { font-size: 56px; line-height: 1.1; color: var(--terra); }
-.s8 .big small { font-size: 24px; color: var(--ink-muted); }
-.s8 p { margin: 0; font-size: 17px; }
-.s8 .sand-t { margin-top: 8px; background: var(--sand); font-size: 14px; padding: 3px 10px; }
-</style>
-
-<!--
-接著看實際驗證。第一，1080p 實拍影片的 179 個嵌入幀全數與原片逐位元相同，國際標準 Xiph 影片的 24 個測試案例也全部可逆。第二，藏進去的 14 條語音軌解出後，SHA-256 與原檔完全相同。第三，我們用 867 萬個 2×2 區塊檢驗失真模型，沒有任何一個不符，理論預測的 PSNR 與實測差距在 0.01 分貝以內。
--->
-
----
-clicks: 2
----
-
-<!--
-數據來源（皆為 repo 內原始 log，PSNR 一律 MSE-first）：
-  src/test/video/pixel_jimmy/verify_log.txt  → 嵌入幀 54.9640 dB、全片 61.0088 dB（720 幀，179 嵌入幀）
-  src/test/video/pixel_jimmy/e2e_log.txt     → 14 軌總長 10,077,275 bytes
-  src/test/video/xiph/load_sweep/summary.md  → load=100% 嵌入幀：Coltuc 51.62～55.51 dB、Checkerboard 43.06～48.27 dB
-    差距：crowd_run +8.50、park_joy +8.56、old_town_cross +8.54、sintel +7.24 dB
--->
-
-<Stage>
-<div class="px-title"><span class="no">09</span><h1>畫質評估：PSNR 實測結果</h1></div>
-<div class="s9" :class="{ real: $clicks >= 1, xiph: $clicks >= 2 }">
-  <div class="chart">
-    <div class="grp muted small">1080p 實拍片段藏入 14 條語音軌</div>
-    <div class="r">
-      <span class="lbl">嵌入部分</span>
-      <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 1 ? 439.7 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 1 }">54.96 dB</span></div>
-    </div>
-    <div class="r">
-      <span class="lbl">整部平均</span>
-      <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 1 ? 488.1 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 1 }">61.01 dB</span></div>
-    </div>
-    <div class="grp muted small">多部測試影片在不同方法下滿載時的畫質</div>
-    <div class="r">
-      <span class="lbl">本系統方法</span>
-      <div class="track"><div class="bar sage-b st" :style="{ width: ($clicks >= 2 ? 413.0 : 0) + 'px' }"></div><div class="bar range g st" :style="{ width: ($clicks >= 2 ? 31.1 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 2 }">51.6～55.5 dB</span></div>
-    </div>
-    <div class="r">
-      <span class="lbl">傳統棋盤式 PEE</span>
-      <div class="track"><div class="bar buf-b st" :style="{ width: ($clicks >= 2 ? 344.5 : 0) + 'px' }"></div><div class="bar range b st" :style="{ width: ($clicks >= 2 ? 41.7 : 0) + 'px' }"></div><span class="val st-fast" :class="{ on: $clicks >= 2 }">43.1～48.3 dB</span></div>
-    </div>
-    <div class="ref st-fast" :class="{ on: $clicks >= 1 }"></div>
-    <div class="axis-x"><span v-for="t in [0, 10, 20, 30, 40, 50, 60, 70]" :key="t" :style="{ left: (t * 8) + 'px' }">{{ t }}</span></div>
-    <p class="axis-cap muted small">PSNR（dB）</p>
-  </div>
-  <div class="side">
-    <div class="note card sand st-fast" :class="{ on: $clicks >= 1 }"><div class="pad"><span class="small muted">PSNR 參考標準</span><b class="display">&gt; 40 dB</b><span class="small muted">人眼幾乎看不出差異</span></div></div>
-    <div class="note card st-fast" :class="{ on: $clicks >= 2 }"><div class="pad"><span class="small muted">滿載時的畫質</span><b class="display terra-t">+7.2～8.6 dB</b><span class="small muted">高於傳統棋盤式 PEE</span></div></div>
-  </div>
-</div>
-</Stage>
-
-<style>
-.s9 { display: grid; grid-template-columns: 1fr 250px; gap: 24px; margin-top: 72px; }
-/* 長條比例：1 dB = 8px */
-.s9 .chart { position: relative; }
-.s9 .grp { margin: 12px 0 6px 160px !important; font-size: 16px; }
-.s9 .r { display: flex; align-items: center; height: 58px; }
-.s9 .lbl { width: 160px; flex: none; font-size: 18px; text-align: right; padding-right: 16px; }
-.s9 .track { position: relative; display: flex; align-items: center; height: 38px; flex: 1; }
-.s9 .bar { height: 36px; border: 2px solid var(--ink); flex: none; }
-.s9 .bar.st { transition: width .6s steps(10); }
-.s9 .bar.range { border-left: 0; }
-.s9 .sage-b { background: var(--sage); }
-.s9 .buf-b { background: var(--terra-buffer); }
-.s9 .range.g { background: var(--sage-hover); border-style: dashed; }
-.s9 .range.b { background: var(--sand); border-style: dashed; }
-.s9 .val { margin-left: 10px; font-size: 17px; white-space: nowrap; }
-.s9 .val.st-fast { opacity: 0; } .s9 .val.on { opacity: 1; transition-delay: .5s; }
-.s9 .axis-x { position: relative; margin-left: 160px; height: 24px; border-top: 2px solid var(--ink); margin-top: 10px; font-size: 14px; color: var(--ink-muted); }
-.s9 .axis-x span { position: absolute; top: 5px; transform: translateX(-50%); }
-/* 40 dB 參考線：超過即人眼幾乎看不出差異 */
-.s9 .ref { position: absolute; left: calc(160px + 320px); top: 46px; bottom: 64px; border-left: 2px dashed var(--terra); opacity: 0; }
-.s9 .ref.on { opacity: 1; }
-.s9 .axis-cap { margin: 6px 0 0 160px !important; font-size: 15px; }
-.s9 .side { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-bottom: 40px; }
-.s9 .note .pad { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
-.s9 .note .small { font-size: 15px; }
-.s9 .note b { font-family: var(--font-body); font-size: 30px; white-space: nowrap; }
-.s9 .note { opacity: 0; transform: translateY(10px); }
-.s9 .note.on { opacity: 1; transform: none; }
-</style>
-
-<!--
-畫質部分，PSNR 一律先平均 MSE 再換算；一般而言 PSNR 超過 40 分貝，人眼就幾乎看不出差異。在 1080p 實拍影片中藏入 14 條語音軌、約 10 MB 時，藏有音訊的嵌入部分 PSNR 為 54.96 分貝，整部影片平均達 61 分貝。在國際標準 Xiph 影片的滿載測試中，本系統的嵌入幀畫質落在 51.6 到 55.5 分貝，比傳統棋盤式 PEE 高出 7.2 到 8.6 分貝，而且每顆像素的最大變動嚴格控制在 1 以內。
--->
-
----
-clicks: 3
----
-
-<Stage>
-<div class="px-title"><span class="no">10</span><h1>串流即播：不必等整部解密完</h1></div>
-<div class="s10">
-  <div class="prog-wrap">
-    <div class="ms ms1 st-fast" :class="{ on: $clicks >= 1 }"><span class="tag dark">Frame 1 → 231 B 語系清單</span><i></i></div>
-    <div class="ms ms3 st-fast" :class="{ on: $clicks >= 3 }"><span class="tag sage">Frame 179 → 完整音軌無縫合體</span><i></i></div>
-    <div class="prog">
-      <i v-for="n in 90" :key="n" :style="{ '--i': n }" :class="n <= [0, 1, 9, 90][$clicks] ? 'on' : (n <= [0, 4, 16, 90][$clicks] ? 'buf' : '')" />
-    </div>
-    <div class="ms ms2 down st-fast" :class="{ on: $clicks >= 2 }"><i></i><span class="tag terra"><PixelArt name="play" :size="2" :colors="{ k: '#F5EFE2' }" />Frame 18（≈10%）→ 14 軌首塊開播</span></div>
-    <div class="legend small muted">
-      <span><b class="sw sand"></b>未載入</span><span><b class="sw buf"></b>預載</span><span><b class="sw on"></b>已前進</span><span>1 格 ≈ 2 幀 · 共 179 幀</span>
-    </div>
-    <div class="stats">
-      <div class="stat card st-fast" :class="{ on: $clicks >= 1 }"><b class="display">231 B</b><span class="small soft">第 1 幀即解出完整語系清單</span></div>
-      <div class="stat card st-fast" :class="{ on: $clicks >= 2 }"><b class="display terra-t">≈ 10%</b><span class="small soft">掃到第 18 幀就能開播</span></div>
-      <div class="stat card st-fast" :class="{ on: $clicks >= 3 }"><b class="display">179 幀</b><span class="small soft">背景續解，拼合完整音軌</span></div>
-    </div>
-  </div>
-  <div class="langs card" :class="{ s1: $clicks >= 1, s2: $clicks >= 2, s3: $clicks >= 3 }">
-    <div class="card-head">隱藏語系 · 14 tracks</div>
-    <div class="pad">
-      <div class="lg-grid"><i v-for="n in 14" :key="n" :style="{ '--i': n }" /></div>
-      <p class="small soft state">{{ ['等待掃描…', '清單已解出：14 個語系', '首塊就緒：可切換配音開播', '全部音軌拼合完成'][$clicks] }}</p>
-    </div>
-  </div>
-</div>
-</Stage>
-
-<style>
-.s10 { display: grid; grid-template-columns: 1fr 260px; gap: 34px; align-items: start; }
-.s10 .prog-wrap { position: relative; padding-top: 62px; }
-.s10 .prog { display: flex; gap: 2px; border: 2px solid var(--ink); padding: 4px; background: var(--cream); width: fit-content; box-shadow: var(--shadow); }
-.s10 .prog i { width: 6px; height: 30px; display: block; background: var(--sand); transition: background .1s steps(1); transition-delay: calc(var(--i) * 8ms); }
-.s10 .prog i.buf { background: var(--terra-buffer); }
-.s10 .prog i.on { background: var(--terra); }
-.s10 .ms { position: absolute; display: flex; flex-direction: column; align-items: flex-start; opacity: 0; transform: translateY(-6px); }
-.s10 .ms.on { opacity: 1; transform: none; }
-.s10 .ms i { width: 2px; height: 18px; background: var(--ink); margin-left: 3px; }
-.s10 .ms1 { top: 8px; left: 6px; }
-.s10 .ms3 { top: 8px; right: 0; align-items: flex-end; }
-.s10 .ms3 i { margin-right: 6px; }
-.s10 .ms2 { top: 104px; left: 70px; transform: translateY(6px); }
-.s10 .ms2.on { transform: none; }
-.s10 .legend { margin-top: 64px; display: flex; gap: 18px; align-items: center; }
-.s10 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.s10 .sw { width: 12px; height: 12px; border: 2px solid var(--ink); display: inline-block; }
-.s10 .sw.sand { background: var(--sand); } .s10 .sw.buf { background: var(--terra-buffer); } .s10 .sw.on { background: var(--terra); }
-.s10 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; width: 732px; }
-.s10 .stat { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; opacity: 0; transform: translateY(10px); }
-.s10 .stat.on { opacity: 1; transform: none; }
-.s10 .stat b { font-family: var(--font-body); font-size: 30px; line-height: 1; }
-.s10 .pad { padding: 14px; }
-.s10 .lg-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-.s10 .lg-grid i { height: 24px; border: 2px solid var(--ink-dash); border-style: dashed; background: var(--cream); display: block; transition: all .2s steps(2); transition-delay: calc(var(--i) * 40ms); }
-.s10 .langs.s1 .lg-grid i { border-style: solid; border-color: var(--ink); background: var(--sand); }
-.s10 .langs.s2 .lg-grid i { background: var(--terra-buffer); }
-.s10 .langs.s3 .lg-grid i { background: var(--sage); }
-.s10 .state { margin-top: 12px !important; min-height: 20px; }
-</style>
-
-<!--
-在串流即時性實測中，藏入 14 國音軌總計佔用 179 幀，但只要掃描第 1 幀就能解出 231 Bytes 的完整語系清單，掃到第 18 幀、也就是約十分之一進度時就能解出首塊音訊提早開播，大幅縮短等待時間。
--->
-
----
-layout: end
----
-
-<Stage>
-<div class="ending">
-  <div class="card double fin in-rise">
-    <h1 class="qa display in-rise d6">Q &amp; A</h1>
-    <p class="zh-title in-rise d6">感謝聆聽，歡迎提問<span class="cursor">_</span></p>
-    <div class="people in-rise d6">
-      <p><span class="role">指導教授</span>李哲瑋</p>
-      <p><span class="role">組員</span>李集雋 · 詹皓宇 · 陳宗佑</p>
-    </div>
-    <p class="thanks display in-rise d6">THANK YOU</p>
-  </div>
-</div>
-</Stage>
-
-<style>
-.ending { height: 100%; display: flex; align-items: center; justify-content: center; }
-.ending .fin { padding: 40px 56px; text-align: center; box-shadow: var(--shadow-lg); }
-.ending h1.qa { font-size: 96px !important; line-height: 1; color: var(--terra); letter-spacing: 6px; text-shadow: 5px 5px 0 var(--ink); }
-.ending .cursor { margin-left: 4px; color: var(--terra); animation: qa-blink 1s steps(1) infinite; }
-@keyframes qa-blink { 50% { opacity: 0; } }
-.ending .zh-title { margin-top: 22px !important; font-size: 24px; color: var(--ink); letter-spacing: 1px; }
-.ending .people { margin-top: 22px; display: inline-flex; flex-direction: column; gap: 8px; align-items: flex-start; text-align: left; font-size: 17px; color: var(--ink-soft); }
-.ending .role { display: inline-block; min-width: 84px; text-align: center; font-size: 13px; color: var(--on-dark); background: var(--ink-active); border: 2px solid var(--ink); padding: 1px 8px; margin-right: 10px; }
-.ending .thanks { margin-top: 18px !important; font-size: 15px; letter-spacing: 4px; color: var(--terra); }
-</style>
-
-<!--
-總結來說，這套系統結合了低失真可逆隱寫、無損音訊切片與即時解密播放，讓多音軌影音做到藏得隱密、畫質無感、還原一字不差、點擊即可流暢切換。以上是我們的系統介紹，謝謝大家，接下來是 Q&A 時間，歡迎提問。
+[click] 被蓋掉的舊值則先備份，跟音軌一起藏進下方區塊，之後連這兩列也能還原。
 -->

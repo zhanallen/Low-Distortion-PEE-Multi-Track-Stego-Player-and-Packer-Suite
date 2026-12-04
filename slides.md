@@ -625,13 +625,13 @@ const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102
 <div class="px-title"><span class="no">06</span><h1>逆向還原：所有像素都 100% 復原</h1></div>
 <div class="s7" :class="{ c1: $clicks >= 1, c2: $clicks >= 2, c3: $clicks >= 3, done: $clicks >= 4 }">
   <div class="steps">
-    <div class="st-card card" v-click="1"><span class="tag terra">1</span><b>讀出記錄表</b><span class="small muted">記錄表存在畫面最上方</span></div>
+    <div class="st-card card" v-click="1"><span class="tag terra">1</span><b>掃描畫面</b><span class="small muted">（skip-map）</span></div>
     <span class="ar" v-click="2"><PixelArt name="arrow" :size="4" /></span>
-    <div class="st-card card" v-click="2"><span class="tag terra">2</span><b>找出跳過的組</b><span class="small muted">太亮、太暗的組原本就沒動</span></div>
+    <div class="st-card card" v-click="2"><span class="tag terra">2</span><b>取出藏的資料</b><span class="small muted">把藏入的計算倒過來</span></div>
     <span class="ar" v-click="3"><PixelArt name="arrow" :size="4" /></span>
-    <div class="st-card card" v-click="3"><span class="tag terra">3</span><b>反向計算</b><span class="small muted">取出多國配音</span></div>
+    <div class="st-card card" v-click="3"><span class="tag terra">3</span><b>拼回多國配音</b><span class="small muted">中、日、英、韓…</span></div>
     <span class="ar" v-click="4"><PixelArt name="arrow" :size="4" /></span>
-    <div class="st-card card" v-click="4"><span class="tag terra">4</span><b>補回最上方</b><span class="small muted">整個畫面回到原樣</span></div>
+    <div class="st-card card" v-click="4"><span class="tag terra">4</span><b>畫面變回原片</b><span class="small muted">一個像素都不差</span></div>
   </div>
   <!-- 還原畫面跟著四步驟同步變化 -->
   <div class="view">
@@ -643,7 +643,7 @@ const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102
           <div class="band"></div>
           <i v-for="(m, i) in MARKS" :key="i" class="mk" :style="{ left: m[0] + 'px', top: m[1] + 'px', animationDelay: i * 0.08 + 's' }" />
         </div>
-        <span class="band-lbl tag terra">記錄表</span>
+        <span class="band-lbl tag terra">skip-map</span>
       </div>
       <div class="prog">
         <span class="small">還原進度</span>
@@ -652,12 +652,12 @@ const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102
       </div>
     </div>
     <div class="out">
-      <p class="small muted out-cap">③ 取出的配音</p>
+      <p class="small muted out-cap">② 取出的資料</p>
       <div class="chip t" style="--fx: -363px; --fy: 79px"><PixelArt name="note" :size="2" :colors="{ k: '#F5EFE2' }" />A1 · 中文</div>
       <div class="chip g" style="--fx: -363px; --fy: 33px"><PixelArt name="note" :size="2" />A2 · 日本語</div>
       <div class="chip t" style="--fx: -363px; --fy: -13px"><PixelArt name="note" :size="2" :colors="{ k: '#F5EFE2' }" />A3 · English</div>
       <div class="chip g" style="--fx: -363px; --fy: -59px"><PixelArt name="note" :size="2" />A4 · 한국어</div>
-      <div class="chip c lsb">最上方原值</div>
+      <span class="merge-tag tag dark"><PixelArt name="check" :size="2" :colors="{ k: '#9BB58E' }" />配音拼回完成</span>
       <span class="ok-tag tag sage lg"><PixelArt name="check" :size="3" />和原片完全相同</span>
     </div>
   </div>
@@ -690,7 +690,7 @@ const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102
 .s7.done .band-lbl { opacity: 0; }
 /* ② skip-map 紅點 */
 .s7 .mk { position: absolute; width: 14px; height: 14px; background: var(--terra); border: 2px solid var(--cream); outline: 2px solid var(--ink); opacity: 0; }
-.s7.c2 .mk { animation: px-pop .3s steps(3) both; }
+.s7.c1 .mk { animation: px-pop .3s steps(3) .6s both; }
 .s7.done .mk { animation: mk-out .3s steps(3) .5s both; }
 @keyframes mk-out { from { opacity: 1; } to { opacity: 0; } }
 /* 還原進度 */
@@ -703,35 +703,32 @@ const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102
 /* ③ 取出的音訊與舊 LSB */
 .s7 .out { position: relative; width: 260px; display: flex; flex-direction: column; gap: 10px; }
 .s7 .out-cap { margin: 0; opacity: 0; }
-.s7.c3 .out-cap { opacity: 1; }
+.s7.c2 .out-cap { opacity: 1; }
 .s7 .chip { width: 170px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 15px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 0 var(--ink); opacity: 0; }
 .s7 .chip.t { background: var(--terra); color: var(--on-dark); }
 .s7 .chip.g { background: var(--sage); }
 .s7 .chip.c { background: var(--cream); }
-.s7.c3 .chip { animation: pop-from .5s steps(5) both; }
-.s7.c3 .chip:nth-of-type(2) { animation-delay: .1s; }
-.s7.c3 .chip:nth-of-type(3) { animation-delay: .2s; }
-.s7.c3 .chip:nth-of-type(4) { animation-delay: .3s; }
-.s7.c3 .chip.lsb { --fx: -363px; --fy: -105px; --bx: -363px; --by: -220px; animation-delay: .45s; }
+.s7.c2 .chip { animation: pop-from .5s steps(5) both; }
+.s7.c2 .chip:nth-of-type(2) { animation-delay: .1s; }
+.s7.c2 .chip:nth-of-type(3) { animation-delay: .2s; }
+.s7.c2 .chip:nth-of-type(4) { animation-delay: .3s; }
 @keyframes pop-from { from { opacity: 1; transform: translate(var(--fx), var(--fy)) scale(.3); } to { opacity: 1; transform: none; } }
-/* ④ saved_lsb 飛回頂部保留列 */
-.s7.done .chip.lsb { animation: lsb-back .6s steps(6) both; }
-@keyframes lsb-back { from { opacity: 1; transform: none; } 90% { opacity: 1; } to { opacity: 0; transform: translate(var(--bx, -360px), var(--by, -214px)) scale(.4); } }
-.s7 .ok-tag { position: absolute; left: 0; bottom: 0; white-space: nowrap; opacity: 0; transition: opacity .2s steps(2); }
+.s7 .merge-tag, .s7 .ok-tag { align-self: flex-start; white-space: nowrap; opacity: 0; transition: opacity .2s steps(2); }
+.s7.c3 .merge-tag { opacity: 1; }
 .s7.done .ok-tag { opacity: 1; transition-delay: .9s; }
 .s7.done .frame { animation: px-flash .5s steps(2) .9s 3; outline-color: var(--sage); }
 </style>
 
 <!--
-解碼就是把步驟倒過來。另外，太亮或太暗的組我們會直接跳過，並把位置記在畫面最上方的記錄表裡。
+解碼就是把步驟倒過來。
 
-[click] 第一步，讀出這份記錄表。
+[click] 第一步，掃描畫面，找出當初跳過、沒藏資料的地方。
 
-[click] 第二步，找出哪些組被跳過。
+[click] 第二步，把藏入時的計算倒過來，取出藏的資料。
 
-[click] 第三步，反向計算，取出多國配音，例如中文、日文、英文、韓文的配音。
+[click] 第三步，拼回多國配音，例如中文、日文、英文、韓文的配音。
 
-[click] 第四步，把最上方也補回原樣。這時整個畫面和原片完全一樣，一個像素都不差。
+[click] 第四步，畫面也跟著變回原片，一個像素都不差。
 -->
 
 ---

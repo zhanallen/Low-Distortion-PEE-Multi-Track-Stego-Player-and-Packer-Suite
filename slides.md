@@ -625,7 +625,7 @@ const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102
 <div class="px-title"><span class="no">06</span><h1>逆向還原：所有像素都 100% 復原</h1></div>
 <div class="s7" :class="{ c1: $clicks >= 1, c2: $clicks >= 2, c3: $clicks >= 3, done: $clicks >= 4 }">
   <div class="steps">
-    <div class="st-card card" v-click="1"><span class="tag terra">1</span><b>掃描畫面</b><span class="small muted">（取出壓縮 skip-map）</span></div>
+    <div class="st-card card" v-click="1"><span class="tag terra">1</span><b>掃描畫面</b><span class="small muted">取出壓縮 skip-map</span></div>
     <span class="ar" v-click="2"><PixelArt name="arrow" :size="4" /></span>
     <div class="st-card card" v-click="2"><span class="tag terra">2</span><b>取出藏的資料</b><span class="small muted">把藏入的計算倒過來</span></div>
     <span class="ar" v-click="3"><PixelArt name="arrow" :size="4" /></span>
@@ -657,7 +657,7 @@ const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102
       <div class="chip g" style="--fx: -363px; --fy: 33px"><PixelArt name="note" :size="2" />A2 · 日本語</div>
       <div class="chip t" style="--fx: -363px; --fy: -13px"><PixelArt name="note" :size="2" :colors="{ k: '#F5EFE2' }" />A3 · English</div>
       <div class="chip g" style="--fx: -363px; --fy: -59px"><PixelArt name="note" :size="2" />A4 · 한국어</div>
-      <span class="merge-tag tag dark"><PixelArt name="check" :size="2" :colors="{ k: '#9BB58E' }" />配音拼回完成</span>
+      <span class="merge-tag tag dark lg"><PixelArt name="check" :size="3" :colors="{ k: '#9BB58E' }" />配音拼回完成</span>
       <span class="ok-tag tag sage lg"><PixelArt name="check" :size="3" />和原片完全相同</span>
     </div>
   </div>
@@ -666,7 +666,8 @@ const MARKS = [[316, 30], [344, 60], [28, 206], [162, 218], [404, 138], [88, 102
 
 <style>
 .s7 .steps { display: flex; align-items: center; gap: 12px; }
-.s7 .st-card { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-height: 120px; }
+.s7 .st-card { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-height: 120px; align-self: stretch; }
+.s7 .st-card .small { white-space: nowrap; }
 .s7 .st-card b { font-size: 17px; }
 .s7 .ar { flex: none; display: flex; }
 /* 箭頭先從左側滑出，下一張步驟卡再接著出現 */

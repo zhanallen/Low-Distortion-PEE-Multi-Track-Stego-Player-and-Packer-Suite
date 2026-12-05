@@ -470,7 +470,7 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 </script>
 
 <Stage>
-<div class="px-title"><span class="no">05</span><h1>核心方法：Coltuc 低失真誤差擴張藏密法</h1></div>
+<div class="px-title"><span class="no">05</span><h1>核心方法：Coltuc 低失真預測誤差擴張藏密法</h1></div>
 <div class="s5" :class="{ pick: $clicks >= 1, pred: $clicks >= 2, emb: $clicks >= 3, two: $clicks >= 4, dist: $clicks >= 6 }">
   <!-- 承接上一頁：同位置的 Y 亮度卡片，進場後放大到像素層級 -->
   <div class="ycard card">
@@ -597,7 +597,7 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 <!--
 （進場有約 1 秒放大動畫，等它跑完再開口）
 
-傳統把資料藏進畫面的做法，會把原本的畫面永久改掉，改不回去。我們的核心方法叫 Coltuc（扣爾圖克）低失真誤差擴張藏密法，它有兩個重點：把聲音藏進畫面時，每個像素最多只改 1；而且之後能完全改回原樣。畫面放大後，每一格就是一個像素，數字代表它有多亮，0 是全黑、255 是全白。我們每次拿四格一組來處理。
+傳統把資料藏進畫面的做法，會把原本的畫面永久改掉，改不回去。我們的核心方法叫 Coltuc（扣爾圖克）低失真預測誤差擴張藏密法，它有兩個重點：把聲音藏進畫面時，每個像素最多只改 1；而且之後能完全改回原樣。畫面放大後，每一格就是一個像素，數字代表它有多亮，0 是全黑、255 是全白。我們每次拿四格一組來處理。
 
 [click] 以這組為例，我們把四格叫做 A、B、C、D。
 

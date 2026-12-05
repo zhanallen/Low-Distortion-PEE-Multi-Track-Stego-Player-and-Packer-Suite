@@ -461,7 +461,7 @@ transition: none
 -->
 
 ---
-clicks: 5
+clicks: 6
 ---
 
 <script setup>
@@ -471,7 +471,7 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 
 <Stage>
 <div class="px-title"><span class="no">05</span><h1>核心方法：Coltuc 低失真誤差擴張藏密法</h1></div>
-<div class="s5" :class="{ pick: $clicks >= 1, pred: $clicks >= 2, emb: $clicks >= 3, two: $clicks >= 4, dist: $clicks >= 5 }">
+<div class="s5" :class="{ pick: $clicks >= 1, pred: $clicks >= 2, emb: $clicks >= 3, two: $clicks >= 4, dist: $clicks >= 6 }">
   <!-- 承接上一頁：同位置的 Y 亮度卡片，進場後放大到像素層級 -->
   <div class="ycard card">
     <div class="card-head">Y 亮度平面 · 灰階</div>
@@ -483,7 +483,7 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
   </div>
   <!-- 放大後：每格就是一顆像素的亮度值 -->
   <div class="grid">
-    <i v-for="i in 64" :key="i" :style="{ background: gray(val(Math.floor((i - 1) / 8), (i - 1) % 8, $clicks >= 5)) }">{{ val(Math.floor((i - 1) / 8), (i - 1) % 8, $clicks >= 5) }}</i>
+    <i v-for="i in 64" :key="i" :style="{ background: gray(val(Math.floor((i - 1) / 8), (i - 1) % 8, $clicks >= 6)) }">{{ val(Math.floor((i - 1) / 8), (i - 1) % 8, $clicks >= 6) }}</i>
     <b v-for="k in 3" :key="'v' + k" class="vl" :style="{ left: (3 + 68 * k - 1.5) + 'px' }" />
     <b v-for="k in 3" :key="'h' + k" class="hl" :style="{ top: (3 + 68 * k - 1.5) + 'px' }" />
     <b class="hit" />
@@ -492,8 +492,8 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
   <!-- 取出的四顆像素 -->
   <!-- 四格改用 A/B/C/D 標示（A 左上、B 上、C 左、D 右下＝要猜的格） -->
   <div class="big">
-    <div class="cell nw"><b>A</b><span class="v">{{ $clicks >= 5 ? AFTER.nw : DEMO.nw }}</span><span class="du hot st-fast">+1</span></div>
-    <div class="cell n"><b>B</b><span class="v">{{ $clicks >= 5 ? AFTER.n : DEMO.n }}</span><span class="du hot st-fast">−1</span></div>
+    <div class="cell nw"><b>A</b><span class="v">{{ $clicks >= 6 ? AFTER.nw : DEMO.nw }}</span><span class="du hot st-fast">+1</span></div>
+    <div class="cell n"><b>B</b><span class="v">{{ $clicks >= 6 ? AFTER.n : DEMO.n }}</span><span class="du hot st-fast">−1</span></div>
     <div class="cell w"><b>C</b><span class="v">{{ DEMO.w }}</span><span class="du st-fast zero">±0</span></div>
     <div class="cell x"><b>D</b><span class="v">{{ DEMO.x }}</span><span class="du st-fast zero">±0</span></div>
   </div>
@@ -519,7 +519,7 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 </div>
 <div class="s5-foot st-fast" :class="{ on: $clicks >= 5 }">
   <span class="tag sage">改動分給四格，不集中在一格</span>
-  <span class="tag dark">每個像素最多只變 1（範圍 0–255）</span>
+  <span class="tag dark st-fast" :style="{ opacity: $clicks >= 6 ? 1 : 0 }">每個像素最多只變 1（範圍 0–255）</span>
 </div>
 </Stage>
 

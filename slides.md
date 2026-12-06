@@ -347,8 +347,6 @@ clicks: 3
 
 ---
 clicks: 4
-# 往後翻到第 05 頁時不使用翻頁效果，改由第 05 頁的放大動畫轉場
-transition: none
 ---
 
 <Stage>
@@ -472,16 +470,7 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 <Stage>
 <div class="px-title"><span class="no">05</span><h1>核心方法：Coltuc 低失真預測誤差擴張藏密法</h1></div>
 <div class="s5" :class="{ pick: $clicks >= 1, pred: $clicks >= 2, emb: $clicks >= 3, two: $clicks >= 4, dist: $clicks >= 6 }">
-  <!-- 承接上一頁：同位置的 Y 亮度卡片，進場後放大到像素層級 -->
-  <div class="ycard card">
-    <div class="card-head">Y 亮度平面 · 灰階</div>
-    <div class="pad"><div class="pic-slot"></div></div>
-  </div>
-  <div class="zoomer">
-    <PixelArt name="scene" :size="16" :refine="3" :colors="{ c: '#EFEFEF', h: '#727272', g: '#A9A9A9', G: '#989898', p: '#C9C9C9', s: '#E2E2E2' }" />
-    <YPatch />
-  </div>
-  <!-- 放大後：每格就是一顆像素的亮度值 -->
+  <!-- 每格就是一顆像素的亮度值（進場直接顯示，不做放大過場） -->
   <div class="grid">
     <i v-for="i in 64" :key="i" :style="{ background: gray(val(Math.floor((i - 1) / 8), (i - 1) % 8, $clicks >= 6)) }">{{ val(Math.floor((i - 1) / 8), (i - 1) % 8, $clicks >= 6) }}</i>
     <b v-for="k in 3" :key="'v' + k" class="vl" :style="{ left: (3 + 68 * k - 1.5) + 'px' }" />
@@ -525,33 +514,15 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 
 <style>
 .s5 { position: relative; height: 436px; overflow: hidden; }
-/* ---- 承接上一頁的 Y 卡片（位置、尺寸與第 04 頁相同） ---- */
-.s5 .ycard { position: absolute; left: 0; top: 0; width: 360px; }
-.s5 .pad { padding: 10px; }
-.s5 .pic-slot { width: 320px; height: 176px; border: 2px solid var(--ink); box-sizing: content-box; }
-.s5 .zoomer { position: absolute; left: 14px; top: 43.5px; width: 320px; height: 176px; transform-origin: 72px 104px; }
-.s5 .zoomer svg { display: block; }
-.live .s5 .ycard { animation: chrome-out .3s steps(3) both; }
-.live .s5 .zoomer { animation: zoom-in 1.2s steps(12, jump-start) both; }
-@keyframes chrome-out { to { opacity: 0; } }
-@keyframes zoom-in {
-  0% { transform: none; opacity: 1; }
-  70% { opacity: 1; }
-  /* 原圖每顆像素 2px × 17 = 34px，且像素局部左上角移到數值格第一格 (3, 23) → 逐格對齊 */
-  100% { transform: translate(-83px, -124.5px) scale(17); opacity: 0; }
-}
 /* ---- 像素格 ---- */
-.s5 .grid { position: absolute; left: 0; top: 20px; display: grid; grid-template-columns: repeat(8, 34px); grid-auto-rows: 34px; background: var(--ink); padding: 3px; box-shadow: var(--shadow); opacity: 0; }
-.live .s5 .grid { animation: grid-in .4s steps(4) .85s both; }
-@keyframes grid-in { from { opacity: 0; } to { opacity: 1; } }
+.s5 .grid { position: absolute; left: 0; top: 20px; display: grid; grid-template-columns: repeat(8, 34px); grid-auto-rows: 34px; background: var(--ink); padding: 3px; box-shadow: var(--shadow); }
 .s5 .grid .vl, .s5 .grid .hl { position: absolute; background: var(--ink); }
 .s5 .grid .vl { top: 3px; bottom: 3px; width: 3px; }
 .s5 .grid .hl { left: 3px; right: 3px; height: 3px; }
 .s5 .grid .hit { position: absolute; left: 139px; top: 71px; width: 68px; height: 68px; border: 4px solid var(--terra); box-sizing: border-box; opacity: 0; transition: opacity .2s steps(2); }
 .s5.pick .grid .hit { opacity: 1; }
 .s5 .grid i { display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; color: var(--ink); }
-.s5 .grid-cap { position: absolute; left: 0; top: 308px; font-size: 13px; opacity: 0; }
-.live .s5 .grid-cap { animation: grid-in .3s steps(3) 1.1s both; }
+.s5 .grid-cap { position: absolute; left: 0; top: 308px; font-size: 13px; }
 /* ---- 取出的四顆像素 ---- */
 .s5 .big { position: absolute; left: 330px; top: 20px; display: grid; grid-template-columns: 92px 92px; grid-template-rows: 92px 92px; border: 4px solid var(--terra); box-shadow: var(--shadow); opacity: 0; }
 .s5.pick .big { opacity: 1; }
@@ -595,8 +566,6 @@ import { AFTER, DEMO, gray, val } from './components/ydata'
 </style>
 
 <!--
-（進場有約 1 秒放大動畫，等它跑完再開口）
-
 傳統藏法會把畫面永久改掉。我們用的是 Coltuc（扣爾圖克）低失真預測誤差擴張藏密法：每個像素最多改 1，之後還能完全改回來。我們把像素四格一組來處理。
 
 [click] 四格叫做 A、B、C、D。

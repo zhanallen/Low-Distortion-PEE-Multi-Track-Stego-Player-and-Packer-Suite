@@ -35,7 +35,8 @@ def print_header(script_file, argv):
     """每份 log 開頭：腳本路徑、HEAD commit、工作區是否有未提交修改、執行環境。"""
     rel =os.path.relpath(os.path.abspath(script_file), REPO).replace("\\", "/")
     # 只以已追蹤檔案的修改判定 dirty；未追蹤的 .py 另列（不影響受測程式碼，但留下紀錄）
-    dirty = _git("status", "--porcelain", "--untracked-files=no", "--", "src")
+    # src/test/video/ 只放 log 與測試資料（輸出，不是受測程式），重跑時覆寫已追蹤的 log 不應被判為 dirty
+    dirty = _git("status", "--porcelain", "--untracked-files=no", "--", "src", ":(exclude)src/test/video")
     untracked_py = [l[3:] for l in _git("status", "--porcelain", "--untracked-files=all", "--", "src").splitlines()
                     if l.startswith("??") and l.endswith(".py")]
     print(f"# script  : {rel}  (sha256 {sha256(script_file)[:16]})")

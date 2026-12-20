@@ -1,20 +1,19 @@
 # script  : src/test/verify/run_perf_probe.py  (sha256 f4ee2fa1456330a3)
 # args    : src/test/video/pixel_moving_on/e2e_stego.mp4 src/test/video/pixel_moving_on/perf_probe_prf009 --runs 5
-# commit  : 52eade37a8d192a9661a3809d549f6702e13d7c1  (src/ has uncommitted changes)
-# untracked .py in src/ (not part of commit): src/test/verify/run_perf_probe.py, src/test/verify/summarize_probe.py
-# run at  : 2026-12-20 17:54:31 +0800  host=DESKTOP-13ULE11
+# commit  : 3c53661d5fa7fe21d0e6432d2220a01e9fd5919e
+# run at  : 2026-12-20 18:02:25 +0800  host=DESKTOP-13ULE11
 # env     : python=3.13.2 numpy=2.4.2 ffmpeg=ffmpeg-win-x86_64-v7.1.exe
 # power   : 電源配置 GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (平衡)
 # stego   : src/test/video/pixel_moving_on/e2e_stego.mp4
 run | chunk0(ms) | PRF-007 首次發聲 | PRF-008 影音差 | PRF-009 阻塞 (at) | PRF-010 跳躍 / Δ(A−V) | 啟動停頓 | 影片等待 chunk1 | log
-  1 |        937 |            1040 |            44 |     22 (2017) |      0 / -20    | startup  250 |        0 | src/test/video/pixel_moving_on/perf_probe_prf009/run_1/gui_probe_log.txt
-  2 |        916 |            1014 |            91 |     23 (1988) |      0 / -62    | startup  251 |        0 | src/test/video/pixel_moving_on/perf_probe_prf009/run_2/gui_probe_log.txt
-  3 |        925 |            1013 |           130 |     23 (1985) |      0 / -56    | startup  234 |        0 | src/test/video/pixel_moving_on/perf_probe_prf009/run_3/gui_probe_log.txt
-  4 |        919 |            1020 |            49 |     20 (10098) |      0 / -18    | startup  257 |        0 | src/test/video/pixel_moving_on/perf_probe_prf009/run_4/gui_probe_log.txt
-  5 |        924 |            1013 |           122 |     26 (1986) |      0 / -50    | startup  249 |        0 | src/test/video/pixel_moving_on/perf_probe_prf009/run_5/gui_probe_log.txt
+  1 |        920 |            1019 |            83 |     20 (10210) |      0 / -56    | startup  257 |        0 | src/test/video/pixel_moving_on/perf_probe_prf009\run_1\gui_probe_log.txt
+  2 |        914 |            1018 |            92 |     23 (1994) |      0 / -63    | startup  252 |        0 | src/test/video/pixel_moving_on/perf_probe_prf009\run_2\gui_probe_log.txt
+  3 |        934 |            1030 |            69 |     22 (1964) |      0 / -38    | startup  241 |        0 | src/test/video/pixel_moving_on/perf_probe_prf009\run_3\gui_probe_log.txt
+  4 |        947 |            1040 |            53 |     23 (1993) |      0 / -26    | startup  251 |        0 | src/test/video/pixel_moving_on/perf_probe_prf009\run_4\gui_probe_log.txt
+  5 |        958 |            1049 |            33 |     20 (10121) |      0 / 1      | startup  238 |        0 | src/test/video/pixel_moving_on/perf_probe_prf009\run_5\gui_probe_log.txt
 
 項目 | 門檻 | 中位數 | 判定（中位數） | 未取得數值的次數
-PRF-007 | ≤ 5000 ms | 1014 ms | PASS | 0
-PRF-008 | ≤ 450 ms | 91 ms | PASS | 0
-PRF-009 | ≤ 200 ms | 23 ms | PASS | 0
-PRF-010 | ≤ 100 ms | 50 ms | PASS | 0
+PRF-007 | ≤ 5000 ms | 1030 ms | PASS | 0
+PRF-008 | ≤ 450 ms | 69 ms | PASS | 0
+PRF-009 | ≤ 200 ms | 22 ms | PASS | 0
+PRF-010 | ≤ 100 ms | 38 ms | PASS | 0

@@ -1690,6 +1690,10 @@ class MultiTrackPlayer(QMainWindow):
                     lang_display = LANGUAGE_MAP.get(lang, lang)
                     self.append_log(f"偵測到外部音軌: {filename} -> {lang_display}", "METADATA")
 
+        # DEF-009：擷取可能在 chunk0 已開播後才失敗。先拆掉分塊播放狀態，
+        # 否則 sync_check 仍以為在播 chunk0，會暫停影片等永遠不會來的 chunk1；
+        # 也要先釋放 chunk0 檔案，cleanup_temp_dir 才刪得掉。
+        self._abort_chunked_playback()
         self.cleanup_temp_dir()
 
         if not audio_tracks:
@@ -1702,7 +1706,7 @@ class MultiTrackPlayer(QMainWindow):
             self.lbl_track_count.setText("AUDIO TRACKS · 0")
             self.video_audio_output.setVolume(self.current_volume)
             self.stacked_widget.setCurrentIndex(self.PAGE_PLAYER)
-            self.load_video()
+            self._ensure_video_loaded(video_file)
             self.is_user_playing = True
             self._update_play_button_icon()
             self.video_player.play()
@@ -1721,7 +1725,7 @@ class MultiTrackPlayer(QMainWindow):
             self._set_status_badge("外部音軌", "warning")
             self.lbl_info_decode.setText(f"降級模式 · {len(audio_tracks)} 組外部音軌")
             self.stacked_widget.setCurrentIndex(self.PAGE_PLAYER)
-            self.load_video()
+            self._ensure_video_loaded(video_file)
 
             from i18n_detector import detect_best_locale
             from pyinstaller_utils import get_resource_path
@@ -1749,6 +1753,33 @@ class MultiTrackPlayer(QMainWindow):
             self.audio_player.play()
 
         QTimer.singleShot(1200, transition_fallback)
+
+    def _abort_chunked_playback(self):
+        """DEF-009：降級前停止並清空隱寫音訊播放器，重設所有分塊播放狀態。"""
+        self.audio_player.stop()
+        self.audio_player_next.stop()
+        self.audio_player.setSource(QUrl())
+        self.audio_player_next.setSource(QUrl())
+        self.audio_tracks = {}
+        self.lang_list.clear()
+        self.current_lang = None
+        self.pending_language = None
+        self.audio_pending_seek = None
+        self.is_playing_chunk0 = False
+        self.is_buffering_chunk1 = False
+        self.audio_player_next_ready = False
+        self.audio_player_next_loading = False
+        self.audio_player_next_seeked = False
+        self.handoff_pending_resume = False
+        self._chunk0_ready = False
+        self.buffer_strip.hide()
+
+    def _ensure_video_loaded(self, video_file):
+        """載體已載入就沿用（保留 chunk0 期間的播放位置），否則重新載入。"""
+        self.video_path = video_file
+        loaded = self.video_player.source().toLocalFile()
+        if not (loaded and is_same_path(loaded, video_file)):
+            self.load_video()
 
     def repopulate_sidebar_items(self):
         self.lang_list.clear()

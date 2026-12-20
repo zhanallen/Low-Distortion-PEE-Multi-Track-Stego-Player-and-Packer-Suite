@@ -865,6 +865,21 @@ class MultiTrackPlayer(QMainWindow):
         if not self._titlebar_styled:
             self._titlebar_styled = True
             enable_windows_integrated_chrome(self)
+            self._warm_up_video_surface()
+
+    def _warm_up_video_surface(self):
+        """PRF-009：QVideoWidget 第一次顯示時初始化原生 GPU 繪圖表面，主執行緒約卡 250 ms。
+        若等到使用者選檔、切到播放頁才發生，就成了載入後的 GUI 阻塞；改在視窗第一次顯示時
+        以播放頁顯示一次，下一輪事件迴圈再切回首頁，把這段一次性成本併入啟動。"""
+        if self.video_path or self.stacked_widget.currentIndex() != self.PAGE_LANDING:
+            return  # 啟動即載入檔案時已在播放頁，不需預熱
+        self.stacked_widget.setCurrentIndex(self.PAGE_PLAYER)
+
+        def back_to_landing():
+            if not self.video_path:
+                self.stacked_widget.setCurrentIndex(self.PAGE_LANDING)
+
+        QTimer.singleShot(0, back_to_landing)
 
     def nativeEvent(self, eventType, message):
         handled, result = handle_windows_native_event(
@@ -1137,10 +1152,22 @@ class MultiTrackPlayer(QMainWindow):
         self.audio_player_next_seeked = False
         self.is_buffering_chunk1 = False
 
+        old_player = self.audio_player
+        # 接力位置（PRF-010）：sync_check 在 a_pos ≥ boundary−150 ms 就觸發接力，但新播放器預先定位在
+        # max(boundary, video_pos)，直接起播會跳過中間約 100 ms 音訊。舊播放器仍在正常播放時，改接在它目前的位置。
+        # chunk0 已播完（EndOfMedia 後 position() 不可信）或已暫停等待 chunk1 時，維持預先定位。
+        if (
+            old_player.playbackState() == QMediaPlayer.PlaybackState.PlayingState
+            and old_player.mediaStatus() != QMediaPlayer.MediaStatus.EndOfMedia
+        ):
+            boundary_ms = int(getattr(self, "initial_chunk_sec", 3.0) * 1000)
+            old_pos = old_player.position()
+            if 0 < old_pos <= boundary_ms + 500:
+                self.audio_player_next.setPosition(old_pos)
+
         if self.is_user_playing:
             self.audio_player_next.play()
 
-        old_player = self.audio_player
         QTimer.singleShot(35, old_player.stop)
 
         self.audio_player, self.audio_player_next = self.audio_player_next, self.audio_player

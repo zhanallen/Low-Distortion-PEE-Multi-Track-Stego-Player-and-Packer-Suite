@@ -1,0 +1,1163 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'D:/Code/python/DE/src/test/video/player_fallback/def009_long/ext/zero_cap_long_stego.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:10.00, start: 0.000000, bitrate: 3572 kb/s
+  Stream #0:0[0x1](und): Video: hevc (Main) (hvc1 / 0x31637668), yuv420p(tv, progressive), 1920x1080, 3567 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.100 libx265
+[mp3 @ 000002CACD800BC0] filesize and duration do not match (growing file?)
+Input #0, mp3, from 'C:/Users/allen/AppData/Local/Temp/temp_extracted_tracks/xx_chunk0.mp3':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:30.17, start: 0.025057, bitrate: 19 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19
+[mp3float @ 000002CA57C4CE40] Could not update timestamps for skipped samples.
+Input #0, mp3, from 'D:/Code/python/DE/src/test/video/player_fallback/def009_long/ext/zero_cap_long_stego_audio_xx.mp3':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:30.17, start: 0.025057, bitrate: 192 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19
+# script  : src/test/verify/gui_handoff_probe.py  (sha256 73968bab2287c64f)
+# args    : D:/Code/python/DE/src/test/video/player_fallback/def009_long/ext/zero_cap_long_stego.mp4 src/test/video/player_fallback/def009_long/probe_after/ext --timeout 20
+# commit  : d123da9b19d763059bb1a3f1b428e3bfeb0ec45e
+# run at  : 2026-12-21 00:50:41 +0800  host=DESKTOP-13ULE11
+# env     : python=3.13.2 numpy=2.4.2 ffmpeg=ffmpeg-win-x86_64-v7.1.exe
+🚀 [StegoFacade] Starting decoding using method: 'auto'...
+  🔍 Auto-detecting algorithm: Trying Coltuc 2x2 PEE extraction...
+🔓 啟動 PEE 多檔案解碼還原 (支援串流切片): D:\Code\python\DE\src\test\video\player_fallback\def009_long\ext\zero_cap_long_stego.mp4
+⚡ [串流解碼] 偵測到 DE_CHUNK_V1 切片串流隱寫格式！啟動即時串流管線...
+🎉 [串流解碼] 第 1 幀即時解出語系清冊 Manifest！共 1 軌
+🎉 [串流解碼] 第 2 幀解出 Chunk 0 (共 1 軌, is_last=False)！
+  ℹ️ Coltuc 2x2 PEE extraction attempt info: 💥 致命失敗：Error -5 while decompressing data: incomplete or truncated stream 影片可能無嵌入資訊或已被壓縮失真！
+  🔍 Auto-detecting algorithm: Trying Zhang-Zeng-Ou 2D HS extraction...
+🔓 [1/3] 從 mp4 取出 HEVC 位元流 ...
+🔧 [2/3] HM 解碼 + QTC 萃取 ...
+📂 [3/3] 還原多檔 ...
+  ❌ Zhang-Zeng-Ou 2D HS extraction failed: 💥 未萃取到嵌入資料。影片可能未經本套件藏密或已失真。
+🔓 啟動 PEE 多檔案解碼還原 (支援串流切片): D:\Code\python\DE\src\test\video\player_fallback\def009_long\ext\zero_cap_long_stego.mp4
+⚡ [串流解碼] 偵測到 DE_CHUNK_V1 切片串流隱寫格式！啟動即時串流管線...
+🎉 [串流解碼] 第 1 幀即時解出語系清冊 Manifest！共 1 軌
+🎉 [串流解碼] 第 2 幀解出 Chunk 0 (共 1 軌, is_last=False)！
+[N] events (t_ms since launch):
+       1987.3 load_start {}
+       1999.6 log[INFO] 初始化 DE 多軌藏密播放系統...
+       1999.6 log[INFO] 載入載體影片檔: zero_cap_long_stego.mp4
+       1999.7 log[PROCESS] 啟動 FFmpeg YUV420p 原生像素讀取管線...
+       2440.3 log[SUCCESS] [串流解碼] 第 0 幀已解析語系清冊 (Manifest)，共 1 國語系 (首塊切片: 3.0s)
+       2459.0 log[METADATA] I18N 決策完成：無任何匹配，降級採用影片預設首軌 -> 匹配音軌 [xx] | 決策源: P5 SYSTEM_DEFAULT (置信度: 0.05)
+       2470.2 chunk0_received {'n_tracks': 1, 'video_pos': 0}
+       2470.2 log[SUCCESS] [串流解碼] 首塊音訊 (Chunk 0, 前 3.0 秒) 就緒，立即同步開播。
+       4432.1 log[INFO] 已掃描 33/240 幀 (13%) | 0 bits | 13 FPS
+       5453.0 log[PROCESS] 正在等待音訊串流後續切片解碼完成 (平滑緩衝中)...
+       5775.7 log[INFO] 已掃描 65/240 幀 (27%) | 0 bits | 17 FPS
+       5794.3 log[INFO] 已掃描 97/240 幀 (40%) | 0 bits | 25 FPS
+       7174.2 log[INFO] 已掃描 129/240 幀 (53%) | 0 bits | 24 FPS
+       7203.3 log[INFO] 已掃描 161/240 幀 (67%) | 0 bits | 30 FPS
+       8585.7 log[INFO] 已掃描 193/240 幀 (80%) | 0 bits | 29 FPS
+       9338.1 log[INFO] 已掃描 225/240 幀 (93%) | 0 bits | 30 FPS
+       9495.8 log[WARNING] 影像解密提示/異常: 💥 致命失敗：Error -5 while decompressing data: incomplete or truncated stream 影片可能無嵌入資訊或已被壓縮失真！
+       9495.9 log[WARNING] 無法從影像像素中讀取有效 PEE 藏密標頭，進入降級處理...
+       9495.9 log[PROCESS] 搜尋同目錄外部音軌檔案...
+       9496.1 log[METADATA] 偵測到外部音軌: zero_cap_long_stego_audio_xx.mp3 -> xx
+       9497.0 log[SUCCESS] 已載入本地 1 組外部配音，準備啟動播放...
+      10706.1 log[METADATA] I18N 決策完成：無任何匹配，降級採用影片預設首軌 -> 匹配音軌 [xx] | 決策源: P5 SYSTEM_DEFAULT (置信度: 0.05)
+[O] timeline samples every 20 ms: t video_pos video_state audio_pos audio_state audio_dur src chunk0 buffering next_ready
+        484.1      0 Stop       0 Stop       0  0 0 0
+        750.1      0 Stop       0 Stop       0  0 0 0
+        755.4      0 Stop       0 Stop       0  0 0 0
+        774.7      0 Stop       0 Stop       0  0 0 0
+        795.0      0 Stop       0 Stop       0  0 0 0
+        815.1      0 Stop       0 Stop       0  0 0 0
+        835.9      0 Stop       0 Stop       0  0 0 0
+        854.6      0 Stop       0 Stop       0  0 0 0
+        874.7      0 Stop       0 Stop       0  0 0 0
+        895.3      0 Stop       0 Stop       0  0 0 0
+        915.3      0 Stop       0 Stop       0  0 0 0
+        935.3      0 Stop       0 Stop       0  0 0 0
+        955.7      0 Stop       0 Stop       0  0 0 0
+        975.2      0 Stop       0 Stop       0  0 0 0
+        995.3      0 Stop       0 Stop       0  0 0 0
+       1014.5      0 Stop       0 Stop       0  0 0 0
+       1034.9      0 Stop       0 Stop       0  0 0 0
+       1055.5      0 Stop       0 Stop       0  0 0 0
+       1074.5      0 Stop       0 Stop       0  0 0 0
+       1094.7      0 Stop       0 Stop       0  0 0 0
+       1114.8      0 Stop       0 Stop       0  0 0 0
+       1135.3      0 Stop       0 Stop       0  0 0 0
+       1155.3      0 Stop       0 Stop       0  0 0 0
+       1174.7      0 Stop       0 Stop       0  0 0 0
+       1195.0      0 Stop       0 Stop       0  0 0 0
+       1214.5      0 Stop       0 Stop       0  0 0 0
+       1234.8      0 Stop       0 Stop       0  0 0 0
+       1255.4      0 Stop       0 Stop       0  0 0 0
+       1274.6      0 Stop       0 Stop       0  0 0 0
+       1294.9      0 Stop       0 Stop       0  0 0 0
+       1314.6      0 Stop       0 Stop       0  0 0 0
+       1334.8      0 Stop       0 Stop       0  0 0 0
+       1355.1      0 Stop       0 Stop       0  0 0 0
+       1375.6      0 Stop       0 Stop       0  0 0 0
+       1395.7      0 Stop       0 Stop       0  0 0 0
+       1414.7      0 Stop       0 Stop       0  0 0 0
+       1435.1      0 Stop       0 Stop       0  0 0 0
+       1454.8      0 Stop       0 Stop       0  0 0 0
+       1475.1      0 Stop       0 Stop       0  0 0 0
+       1494.7      0 Stop       0 Stop       0  0 0 0
+       1514.7      0 Stop       0 Stop       0  0 0 0
+       1534.7      0 Stop       0 Stop       0  0 0 0
+       1555.0      0 Stop       0 Stop       0  0 0 0
+       1575.4      0 Stop       0 Stop       0  0 0 0
+       1595.3      0 Stop       0 Stop       0  0 0 0
+       1615.8      0 Stop       0 Stop       0  0 0 0
+       1634.6      0 Stop       0 Stop       0  0 0 0
+       1654.7      0 Stop       0 Stop       0  0 0 0
+       1675.0      0 Stop       0 Stop       0  0 0 0
+       1694.9      0 Stop       0 Stop       0  0 0 0
+       1714.6      0 Stop       0 Stop       0  0 0 0
+       1735.2      0 Stop       0 Stop       0  0 0 0
+       1754.7      0 Stop       0 Stop       0  0 0 0
+       1774.8      0 Stop       0 Stop       0  0 0 0
+       1795.3      0 Stop       0 Stop       0  0 0 0
+       1815.3      0 Stop       0 Stop       0  0 0 0
+       1835.1      0 Stop       0 Stop       0  0 0 0
+       1854.7      0 Stop       0 Stop       0  0 0 0
+       1875.0      0 Stop       0 Stop       0  0 0 0
+       1895.3      0 Stop       0 Stop       0  0 0 0
+       1915.7      0 Stop       0 Stop       0  0 0 0
+       1934.8      0 Stop       0 Stop       0  0 0 0
+       1954.8      0 Stop       0 Stop       0  0 0 0
+       1974.8      0 Stop       0 Stop       0  0 0 0
+       2020.6      0 Stop       0 Stop       0  0 0 0
+       2066.8      0 Pause      0 Stop       0  0 0 0
+       2079.7      0 Pause      0 Stop       0  0 0 0
+       2109.9      0 Pause      0 Stop       0  0 0 0
+       2124.9      0 Pause      0 Stop       0  0 0 0
+       2142.7      0 Pause      0 Stop       0  0 0 0
+       2155.7      0 Pause      0 Stop       0  0 0 0
+       2186.1      0 Pause      0 Stop       0  0 0 0
+       2201.5      0 Pause      0 Stop       0  0 0 0
+       2219.1      0 Pause      0 Stop       0  0 0 0
+       2248.6      0 Pause      0 Stop       0  0 0 0
+       2264.0      0 Pause      0 Stop       0  0 0 0
+       2279.3      0 Pause      0 Stop       0  0 0 0
+       2310.4      0 Pause      0 Stop       0  0 0 0
+       2325.2      0 Pause      0 Stop       0  0 0 0
+       2341.1      0 Pause      0 Stop       0  0 0 0
+       2357.2      0 Pause      0 Stop       0  0 0 0
+       2402.0      0 Pause      0 Stop       0  0 0 0
+       2426.3      0 Pause      0 Stop       0  0 0 0
+       2458.7      0 Pause      0 Stop       0  0 0 0
+       2470.9      0 Play       0 Stop       0 xx_chunk0.mp3 1 0 0
+       2480.3      0 Play       0 Play   30171 xx_chunk0.mp3 1 0 0
+       2509.2      0 Play       0 Play   30171 xx_chunk0.mp3 1 0 0
+       2515.0      0 Play       0 Play   30171 xx_chunk0.mp3 1 0 0
+       2534.9      0 Play       0 Play   30171 xx_chunk0.mp3 1 0 0
+       2555.5     41 Play      53 Play   30171 xx_chunk0.mp3 1 0 0
+       2574.5     41 Play      53 Play   30171 xx_chunk0.mp3 1 0 0
+       2595.3     41 Play      53 Play   30171 xx_chunk0.mp3 1 0 0
+       2615.9    125 Play     105 Play   30171 xx_chunk0.mp3 1 0 0
+       2635.0    125 Play     105 Play   30171 xx_chunk0.mp3 1 0 0
+       2654.7    166 Play     157 Play   30171 xx_chunk0.mp3 1 0 0
+       2675.3    166 Play     157 Play   30171 xx_chunk0.mp3 1 0 0
+       2695.1    166 Play     157 Play   30171 xx_chunk0.mp3 1 0 0
+       2714.4    208 Play     210 Play   30171 xx_chunk0.mp3 1 0 0
+       2734.9    208 Play     210 Play   30171 xx_chunk0.mp3 1 0 0
+       2754.7    250 Play     262 Play   30171 xx_chunk0.mp3 1 0 0
+       2774.9    250 Play     262 Play   30171 xx_chunk0.mp3 1 0 0
+       2794.8    250 Play     262 Play   30171 xx_chunk0.mp3 1 0 0
+       2815.4    291 Play     314 Play   30171 xx_chunk0.mp3 1 0 0
+       2835.2    291 Play     314 Play   30171 xx_chunk0.mp3 1 0 0
+       2854.6    375 Play     366 Play   30171 xx_chunk0.mp3 1 0 0
+       2875.0    375 Play     366 Play   30171 xx_chunk0.mp3 1 0 0
+       2894.5    375 Play     366 Play   30171 xx_chunk0.mp3 1 0 0
+       2914.6    416 Play     392 Play   30171 xx_chunk0.mp3 1 0 0
+       2935.2    416 Play     392 Play   30171 xx_chunk0.mp3 1 0 0
+       2955.0    458 Play     471 Play   30171 xx_chunk0.mp3 1 0 0
+       3002.8    458 Play     471 Play   30171 xx_chunk0.mp3 1 0 0
+       3014.8    500 Play     523 Play   30171 xx_chunk0.mp3 1 0 0
+       3035.5    500 Play     523 Play   30171 xx_chunk0.mp3 1 0 0
+       3054.7    541 Play     575 Play   30171 xx_chunk0.mp3 1 0 0
+       3074.9    541 Play     575 Play   30171 xx_chunk0.mp3 1 0 0
+       3094.7    541 Play     575 Play   30171 xx_chunk0.mp3 1 0 0
+       3115.8    625 Play     601 Play   30171 xx_chunk0.mp3 1 0 0
+       3135.0    625 Play     601 Play   30171 xx_chunk0.mp3 1 0 0
+       3154.8    666 Play     654 Play   30171 xx_chunk0.mp3 1 0 0
+       3174.8    666 Play     654 Play   30171 xx_chunk0.mp3 1 0 0
+       3194.5    666 Play     654 Play   30171 xx_chunk0.mp3 1 0 0
+       3214.6    708 Play     706 Play   30171 xx_chunk0.mp3 1 0 0
+       3234.8    708 Play     706 Play   30171 xx_chunk0.mp3 1 0 0
+       3255.1    750 Play     758 Play   30171 xx_chunk0.mp3 1 0 0
+       3275.6    750 Play     758 Play   30171 xx_chunk0.mp3 1 0 0
+       3294.8    750 Play     758 Play   30171 xx_chunk0.mp3 1 0 0
+       3315.4    791 Play     810 Play   30171 xx_chunk0.mp3 1 0 0
+       3335.2    791 Play     810 Play   30171 xx_chunk0.mp3 1 0 0
+       3354.6    875 Play     863 Play   30171 xx_chunk0.mp3 1 0 0
+       3374.9    875 Play     863 Play   30171 xx_chunk0.mp3 1 0 0
+       3394.7    875 Play     863 Play   30171 xx_chunk0.mp3 1 0 0
+       3414.6    916 Play     915 Play   30171 xx_chunk0.mp3 1 0 0
+       3434.5    916 Play     915 Play   30171 xx_chunk0.mp3 1 0 0
+       3454.6    958 Play     967 Play   30171 xx_chunk0.mp3 1 0 0
+       3475.1    958 Play     967 Play   30171 xx_chunk0.mp3 1 0 0
+       3495.2    958 Play     967 Play   30171 xx_chunk0.mp3 1 0 0
+       3515.4   1000 Play    1019 Play   30171 xx_chunk0.mp3 1 0 0
+       3535.3   1000 Play    1019 Play   30171 xx_chunk0.mp3 1 0 0
+       3555.3   1041 Play    1072 Play   30171 xx_chunk0.mp3 1 0 0
+       3575.0   1041 Play    1072 Play   30171 xx_chunk0.mp3 1 0 0
+       3594.7   1041 Play    1072 Play   30171 xx_chunk0.mp3 1 0 0
+       3615.3   1125 Play    1124 Play   30171 xx_chunk0.mp3 1 0 0
+       3635.1   1125 Play    1124 Play   30171 xx_chunk0.mp3 1 0 0
+       3654.8   1166 Play    1176 Play   30171 xx_chunk0.mp3 1 0 0
+       3674.4   1166 Play    1176 Play   30171 xx_chunk0.mp3 1 0 0
+       3695.2   1166 Play    1176 Play   30171 xx_chunk0.mp3 1 0 0
+       3714.8   1208 Play    1202 Play   30171 xx_chunk0.mp3 1 0 0
+       3735.1   1208 Play    1202 Play   30171 xx_chunk0.mp3 1 0 0
+       3754.9   1250 Play    1254 Play   30171 xx_chunk0.mp3 1 0 0
+       3774.7   1250 Play    1254 Play   30171 xx_chunk0.mp3 1 0 0
+       3795.5   1250 Play    1254 Play   30171 xx_chunk0.mp3 1 0 0
+       3814.6   1291 Play    1307 Play   30171 xx_chunk0.mp3 1 0 0
+       3834.4   1291 Play    1307 Play   30171 xx_chunk0.mp3 1 0 0
+       3854.8   1375 Play    1359 Play   30171 xx_chunk0.mp3 1 0 0
+       3874.8   1375 Play    1359 Play   30171 xx_chunk0.mp3 1 0 0
+       3894.7   1375 Play    1359 Play   30171 xx_chunk0.mp3 1 0 0
+       3914.9   1416 Play    1411 Play   30171 xx_chunk0.mp3 1 0 0
+       3934.6   1416 Play    1411 Play   30171 xx_chunk0.mp3 1 0 0
+       3954.7   1458 Play    1463 Play   30171 xx_chunk0.mp3 1 0 0
+       3974.8   1458 Play    1463 Play   30171 xx_chunk0.mp3 1 0 0
+       3995.1   1458 Play    1463 Play   30171 xx_chunk0.mp3 1 0 0
+       4014.8   1500 Play    1516 Play   30171 xx_chunk0.mp3 1 0 0
+       4034.7   1500 Play    1516 Play   30171 xx_chunk0.mp3 1 0 0
+       4054.9   1541 Play    1568 Play   30171 xx_chunk0.mp3 1 0 0
+       4074.7   1541 Play    1568 Play   30171 xx_chunk0.mp3 1 0 0
+       4095.7   1541 Play    1568 Play   30171 xx_chunk0.mp3 1 0 0
+       4114.7   1625 Play    1620 Play   30171 xx_chunk0.mp3 1 0 0
+       4135.9   1625 Play    1620 Play   30171 xx_chunk0.mp3 1 0 0
+       4155.0   1666 Play    1672 Play   30171 xx_chunk0.mp3 1 0 0
+       4174.6   1666 Play    1672 Play   30171 xx_chunk0.mp3 1 0 0
+       4195.8   1666 Play    1672 Play   30171 xx_chunk0.mp3 1 0 0
+       4214.4   1708 Play    1725 Play   30171 xx_chunk0.mp3 1 0 0
+       4234.6   1708 Play    1725 Play   30171 xx_chunk0.mp3 1 0 0
+       4254.4   1750 Play    1751 Play   30171 xx_chunk0.mp3 1 0 0
+       4274.6   1750 Play    1751 Play   30171 xx_chunk0.mp3 1 0 0
+       4295.1   1750 Play    1751 Play   30171 xx_chunk0.mp3 1 0 0
+       4314.6   1791 Play    1803 Play   30171 xx_chunk0.mp3 1 0 0
+       4335.3   1791 Play    1803 Play   30171 xx_chunk0.mp3 1 0 0
+       4355.1   1875 Play    1855 Play   30171 xx_chunk0.mp3 1 0 0
+       4375.0   1875 Play    1855 Play   30171 xx_chunk0.mp3 1 0 0
+       4394.8   1875 Play    1855 Play   30171 xx_chunk0.mp3 1 0 0
+       4415.2   1916 Play    1908 Play   30171 xx_chunk0.mp3 1 0 0
+       4434.9   1916 Play    1908 Play   30171 xx_chunk0.mp3 1 0 0
+       4455.3   1958 Play    1960 Play   30171 xx_chunk0.mp3 1 0 0
+       4475.8   1958 Play    1960 Play   30171 xx_chunk0.mp3 1 0 0
+       4495.1   1958 Play    1960 Play   30171 xx_chunk0.mp3 1 0 0
+       4514.5   2000 Play    2012 Play   30171 xx_chunk0.mp3 1 0 0
+       4535.0   2000 Play    2012 Play   30171 xx_chunk0.mp3 1 0 0
+       4555.6   2041 Play    2064 Play   30171 xx_chunk0.mp3 1 0 0
+       4574.9   2041 Play    2064 Play   30171 xx_chunk0.mp3 1 0 0
+       4595.4   2041 Play    2064 Play   30171 xx_chunk0.mp3 1 0 0
+       4615.1   2125 Play    2116 Play   30171 xx_chunk0.mp3 1 0 0
+       4635.3   2125 Play    2116 Play   30171 xx_chunk0.mp3 1 0 0
+       4655.3   2166 Play    2169 Play   30171 xx_chunk0.mp3 1 0 0
+       4674.9   2166 Play    2169 Play   30171 xx_chunk0.mp3 1 0 0
+       4695.4   2166 Play    2169 Play   30171 xx_chunk0.mp3 1 0 0
+       4715.2   2208 Play    2221 Play   30171 xx_chunk0.mp3 1 0 0
+       4735.3   2208 Play    2221 Play   30171 xx_chunk0.mp3 1 0 0
+       4754.7   2250 Play    2273 Play   30171 xx_chunk0.mp3 1 0 0
+       4775.3   2250 Play    2273 Play   30171 xx_chunk0.mp3 1 0 0
+       4794.5   2250 Play    2273 Play   30171 xx_chunk0.mp3 1 0 0
+       4814.6   2291 Play    2325 Play   30171 xx_chunk0.mp3 1 0 0
+       4834.5   2291 Play    2325 Play   30171 xx_chunk0.mp3 1 0 0
+       4854.7   2375 Play    2352 Play   30171 xx_chunk0.mp3 1 0 0
+       4875.1   2375 Play    2352 Play   30171 xx_chunk0.mp3 1 0 0
+       4895.3   2375 Play    2352 Play   30171 xx_chunk0.mp3 1 0 0
+       4914.5   2416 Play    2404 Play   30171 xx_chunk0.mp3 1 0 0
+       4934.8   2416 Play    2404 Play   30171 xx_chunk0.mp3 1 0 0
+       4954.7   2458 Play    2456 Play   30171 xx_chunk0.mp3 1 0 0
+       4974.7   2458 Play    2456 Play   30171 xx_chunk0.mp3 1 0 0
+       4994.5   2458 Play    2456 Play   30171 xx_chunk0.mp3 1 0 0
+       5015.4   2500 Play    2508 Play   30171 xx_chunk0.mp3 1 0 0
+       5035.2   2500 Play    2508 Play   30171 xx_chunk0.mp3 1 0 0
+       5055.5   2541 Play    2561 Play   30171 xx_chunk0.mp3 1 0 0
+       5075.3   2541 Play    2561 Play   30171 xx_chunk0.mp3 1 0 0
+       5095.3   2541 Play    2561 Play   30171 xx_chunk0.mp3 1 0 0
+       5115.3   2625 Play    2613 Play   30171 xx_chunk0.mp3 1 0 0
+       5135.4   2625 Play    2613 Play   30171 xx_chunk0.mp3 1 0 0
+       5154.6   2666 Play    2665 Play   30171 xx_chunk0.mp3 1 0 0
+       5175.2   2666 Play    2665 Play   30171 xx_chunk0.mp3 1 0 0
+       5194.7   2666 Play    2665 Play   30171 xx_chunk0.mp3 1 0 0
+       5215.4   2708 Play    2717 Play   30171 xx_chunk0.mp3 1 0 0
+       5234.8   2708 Play    2717 Play   30171 xx_chunk0.mp3 1 0 0
+       5255.3   2750 Play    2770 Play   30171 xx_chunk0.mp3 1 0 0
+       5274.4   2750 Play    2770 Play   30171 xx_chunk0.mp3 1 0 0
+       5294.7   2750 Play    2770 Play   30171 xx_chunk0.mp3 1 0 0
+       5315.4   2791 Play    2822 Play   30171 xx_chunk0.mp3 1 0 0
+       5335.0   2791 Play    2822 Play   30171 xx_chunk0.mp3 1 0 0
+       5354.4   2875 Play    2874 Play   30171 xx_chunk0.mp3 1 0 0
+       5375.3   2875 Play    2874 Play   30171 xx_chunk0.mp3 1 0 0
+       5395.4   2875 Play    2874 Play   30171 xx_chunk0.mp3 1 0 0
+       5414.9   2916 Play    2926 Play   30171 xx_chunk0.mp3 1 0 0
+       5434.6   2916 Play    2926 Play   30171 xx_chunk0.mp3 1 0 0
+       5456.4   2958 Pause   2952 Play   30171 xx_chunk0.mp3 1 1 0
+       5474.5   2958 Pause   2952 Play   30171 xx_chunk0.mp3 1 1 0
+       5494.7   2958 Pause   2952 Play   30171 xx_chunk0.mp3 1 1 0
+       5515.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5535.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5555.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5574.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5594.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5615.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5635.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5654.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5682.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5695.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5715.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5734.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5755.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5802.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5845.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5855.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5875.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5895.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5915.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5935.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5955.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5975.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       5994.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6014.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6034.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6055.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6074.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6094.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6114.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6135.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6155.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6174.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6194.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6215.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6234.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6254.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6274.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6295.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6315.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6334.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6354.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6374.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6394.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6414.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6435.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6455.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6475.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6495.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6515.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6534.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6554.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6576.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6595.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6614.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6635.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6655.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6674.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6695.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6714.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6734.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6754.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6774.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6795.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6815.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6835.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6854.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6874.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6894.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6914.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6934.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6955.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6974.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       6995.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7014.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7035.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7055.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7075.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7094.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7115.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7135.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7154.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7210.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7249.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7254.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7275.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7294.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7314.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7334.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7355.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7374.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7394.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7415.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7434.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7455.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7475.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7495.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7514.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7534.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7555.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7575.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7595.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7615.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7635.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7654.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7675.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7695.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7715.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7734.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7754.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7774.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7795.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7815.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7834.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7854.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7875.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7894.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7914.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7934.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7954.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7974.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       7995.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8015.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8035.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8054.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8075.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8094.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8115.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8135.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8155.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8175.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8194.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8214.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8236.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8255.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8274.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8294.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8315.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8334.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8354.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8375.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8394.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8414.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8434.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8455.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8475.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8495.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8515.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8534.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8554.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8610.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8647.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8655.4   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8675.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8694.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8714.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8734.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8754.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8775.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8795.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8815.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8834.8   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8855.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8875.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8894.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8914.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8935.3   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8954.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8975.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       8994.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9014.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9034.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9055.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9074.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9094.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9115.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9134.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9155.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9175.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9194.7   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9215.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9234.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9255.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9275.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9294.9   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9315.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9380.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9395.2   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9415.6   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9434.5   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9455.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9475.1   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9495.0   2958 Pause  30171 Stop   30171 xx_chunk0.mp3 1 1 0
+       9514.9   2958 Pause      0 Stop       0  0 0 0
+       9534.5   2958 Pause      0 Stop       0  0 0 0
+       9555.5   2958 Pause      0 Stop       0  0 0 0
+       9574.5   2958 Pause      0 Stop       0  0 0 0
+       9595.2   2958 Pause      0 Stop       0  0 0 0
+       9614.8   2958 Pause      0 Stop       0  0 0 0
+       9635.0   2958 Pause      0 Stop       0  0 0 0
+       9654.9   2958 Pause      0 Stop       0  0 0 0
+       9674.6   2958 Pause      0 Stop       0  0 0 0
+       9694.7   2958 Pause      0 Stop       0  0 0 0
+       9715.8   2958 Pause      0 Stop       0  0 0 0
+       9735.4   2958 Pause      0 Stop       0  0 0 0
+       9754.9   2958 Pause      0 Stop       0  0 0 0
+       9774.5   2958 Pause      0 Stop       0  0 0 0
+       9795.4   2958 Pause      0 Stop       0  0 0 0
+       9815.2   2958 Pause      0 Stop       0  0 0 0
+       9836.4   2958 Pause      0 Stop       0  0 0 0
+       9855.3   2958 Pause      0 Stop       0  0 0 0
+       9875.8   2958 Pause      0 Stop       0  0 0 0
+       9895.2   2958 Pause      0 Stop       0  0 0 0
+       9915.3   2958 Pause      0 Stop       0  0 0 0
+       9934.6   2958 Pause      0 Stop       0  0 0 0
+       9955.3   2958 Pause      0 Stop       0  0 0 0
+       9975.4   2958 Pause      0 Stop       0  0 0 0
+       9994.6   2958 Pause      0 Stop       0  0 0 0
+      10014.7   2958 Pause      0 Stop       0  0 0 0
+      10034.8   2958 Pause      0 Stop       0  0 0 0
+      10054.7   2958 Pause      0 Stop       0  0 0 0
+      10074.7   2958 Pause      0 Stop       0  0 0 0
+      10094.9   2958 Pause      0 Stop       0  0 0 0
+      10114.8   2958 Pause      0 Stop       0  0 0 0
+      10134.5   2958 Pause      0 Stop       0  0 0 0
+      10154.7   2958 Pause      0 Stop       0  0 0 0
+      10175.3   2958 Pause      0 Stop       0  0 0 0
+      10195.0   2958 Pause      0 Stop       0  0 0 0
+      10215.1   2958 Pause      0 Stop       0  0 0 0
+      10234.7   2958 Pause      0 Stop       0  0 0 0
+      10255.3   2958 Pause      0 Stop       0  0 0 0
+      10274.7   2958 Pause      0 Stop       0  0 0 0
+      10294.6   2958 Pause      0 Stop       0  0 0 0
+      10315.2   2958 Pause      0 Stop       0  0 0 0
+      10334.7   2958 Pause      0 Stop       0  0 0 0
+      10355.0   2958 Pause      0 Stop       0  0 0 0
+      10375.3   2958 Pause      0 Stop       0  0 0 0
+      10394.9   2958 Pause      0 Stop       0  0 0 0
+      10415.4   2958 Pause      0 Stop       0  0 0 0
+      10435.0   2958 Pause      0 Stop       0  0 0 0
+      10454.6   2958 Pause      0 Stop       0  0 0 0
+      10475.2   2958 Pause      0 Stop       0  0 0 0
+      10495.1   2958 Pause      0 Stop       0  0 0 0
+      10515.3   2958 Pause      0 Stop       0  0 0 0
+      10534.5   2958 Pause      0 Stop       0  0 0 0
+      10554.7   2958 Pause      0 Stop       0  0 0 0
+      10574.8   2958 Pause      0 Stop       0  0 0 0
+      10595.6   2958 Pause      0 Stop       0  0 0 0
+      10615.2   2958 Pause      0 Stop       0  0 0 0
+      10634.8   2958 Pause      0 Stop       0  0 0 0
+      10655.8   2958 Pause      0 Stop       0  0 0 0
+      10675.2   2958 Pause      0 Stop       0  0 0 0
+      10694.5   2958 Pause      0 Stop       0  0 0 0
+      10714.6   2958 Play    2958 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10734.6   2958 Play    2958 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10754.6   2958 Play    2958 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10774.9   3041 Play    3031 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10795.3   3041 Play    3031 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10815.4   3041 Play    3031 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10834.8   3083 Play    3057 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10854.6   3083 Play    3057 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10874.7   3125 Play    3109 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10894.5   3125 Play    3109 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10915.4   3125 Play    3109 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10934.7   3166 Play    3161 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10955.2   3166 Play    3161 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10975.4   3208 Play    3214 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      10995.4   3208 Play    3214 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11015.5   3208 Play    3214 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11034.5   3291 Play    3266 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11054.9   3291 Play    3266 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11075.3   3333 Play    3318 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11095.1   3333 Play    3318 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11115.3   3333 Play    3318 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11135.3   3375 Play    3370 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11154.7   3375 Play    3370 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11175.0   3416 Play    3423 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11195.4   3416 Play    3423 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11216.0   3416 Play    3423 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11234.9   3458 Play    3475 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11254.8   3458 Play    3475 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11275.1   3541 Play    3527 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11295.3   3541 Play    3527 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11315.2   3541 Play    3527 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11335.1   3583 Play    3579 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11355.5   3583 Play    3579 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11374.7   3625 Play    3632 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11395.3   3625 Play    3632 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11415.1   3625 Play    3632 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11435.2   3666 Play    3684 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11455.1   3666 Play    3684 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11475.1   3708 Play    3710 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11495.4   3708 Play    3710 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11515.5   3708 Play    3710 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11535.5   3791 Play    3762 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11555.0   3791 Play    3762 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11574.8   3833 Play    3814 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11595.3   3833 Play    3814 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11615.1   3833 Play    3814 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11635.3   3875 Play    3867 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11654.8   3875 Play    3867 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11675.2   3916 Play    3919 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11695.1   3916 Play    3919 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11715.1   3916 Play    3919 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11734.9   3958 Play    3971 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11755.0   3958 Play    3971 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11775.2   4041 Play    4023 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11795.3   4041 Play    4023 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11815.1   4041 Play    4023 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11834.9   4083 Play    4076 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11854.9   4083 Play    4076 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11875.1   4125 Play    4128 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11894.5   4125 Play    4128 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11914.9   4125 Play    4128 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11935.1   4166 Play    4180 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11955.2   4166 Play    4180 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11974.9   4208 Play    4232 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      11995.1   4208 Play    4232 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12015.4   4208 Play    4232 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12035.1   4291 Play    4259 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12054.8   4291 Play    4259 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12074.8   4333 Play    4311 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12094.6   4333 Play    4311 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12115.0   4333 Play    4311 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12135.0   4375 Play    4363 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12154.6   4375 Play    4363 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12174.9   4416 Play    4415 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12195.1   4416 Play    4415 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12214.9   4416 Play    4415 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12235.2   4458 Play    4468 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12254.9   4458 Play    4468 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12275.0   4541 Play    4520 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12295.1   4541 Play    4520 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12314.9   4541 Play    4520 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12334.9   4583 Play    4572 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12354.9   4583 Play    4572 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12374.8   4625 Play    4624 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12394.7   4625 Play    4624 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12415.1   4625 Play    4624 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12434.6   4666 Play    4676 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12455.1   4666 Play    4676 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12474.5   4708 Play    4729 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12494.4   4708 Play    4729 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12515.3   4708 Play    4729 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12534.7   4791 Play    4781 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12554.7   4791 Play    4781 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12574.6   4833 Play    4833 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12595.0   4833 Play    4833 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12614.6   4833 Play    4833 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12634.7   4875 Play    4859 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12654.7   4875 Play    4859 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12675.0   4916 Play    4912 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12695.1   4916 Play    4912 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12714.8   4916 Play    4912 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12735.1   4958 Play    4964 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12755.0   4958 Play    4964 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12774.7   5041 Play    5016 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12795.2   5041 Play    5016 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12814.9   5041 Play    5016 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12834.6   5083 Play    5068 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12854.7   5083 Play    5068 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12874.7   5125 Play    5121 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12894.7   5125 Play    5121 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12914.7   5125 Play    5121 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12934.8   5166 Play    5173 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12955.2   5166 Play    5173 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12974.7   5208 Play    5225 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      12994.8   5208 Play    5225 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13015.2   5208 Play    5225 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13034.7   5291 Play    5277 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13054.7   5291 Play    5277 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13074.8   5333 Play    5330 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13094.6   5333 Play    5330 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13115.0   5333 Play    5330 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13134.8   5375 Play    5382 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13154.6   5375 Play    5382 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13174.6   5416 Play    5408 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13194.5   5416 Play    5408 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13215.0   5416 Play    5408 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13234.9   5458 Play    5460 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13254.9   5458 Play    5460 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13274.7   5541 Play    5512 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13294.8   5541 Play    5512 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13314.5   5541 Play    5512 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13334.9   5583 Play    5565 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13354.7   5583 Play    5565 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13374.7   5625 Play    5617 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13394.4   5625 Play    5617 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13415.3   5625 Play    5617 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13434.5   5666 Play    5669 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13454.8   5666 Play    5669 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13474.7   5708 Play    5721 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13494.8   5708 Play    5721 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13514.9   5708 Play    5721 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13534.7   5791 Play    5774 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13554.6   5791 Play    5774 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13574.8   5833 Play    5826 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13594.6   5833 Play    5826 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13615.0   5833 Play    5826 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13634.6   5875 Play    5878 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13654.6   5875 Play    5878 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13674.6   5916 Play    5930 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13694.6   5916 Play    5930 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13714.7   5916 Play    5930 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13734.5   5958 Play    5983 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13754.8   5958 Play    5983 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13774.8   6041 Play    6009 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13795.4   6041 Play    6009 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13814.6   6041 Play    6009 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13834.6   6083 Play    6061 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13854.6   6083 Play    6061 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13874.6   6125 Play    6113 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13894.6   6125 Play    6113 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13914.7   6125 Play    6113 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13935.4   6166 Play    6165 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13955.0   6166 Play    6165 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13974.7   6208 Play    6218 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      13994.7   6208 Play    6218 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14015.6   6208 Play    6218 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14034.5   6291 Play    6270 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14054.6   6291 Play    6270 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14074.5   6333 Play    6322 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14094.5   6333 Play    6322 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14114.8   6333 Play    6322 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14134.5   6375 Play    6374 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14154.4   6375 Play    6374 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14174.7   6416 Play    6427 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14194.5   6416 Play    6427 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14214.7   6416 Play    6427 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14234.8   6458 Play    6479 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14254.5   6458 Play    6479 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14274.5   6541 Play    6531 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14294.8   6541 Play    6531 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14314.9   6541 Play    6531 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14334.6   6583 Play    6583 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14354.4   6583 Play    6583 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14375.4   6625 Play    6610 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14394.9   6625 Play    6610 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14415.0   6625 Play    6610 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14434.7   6666 Play    6662 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14454.6   6666 Play    6662 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14474.7   6708 Play    6714 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14494.5   6708 Play    6714 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14515.1   6708 Play    6714 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14534.9   6791 Play    6766 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14554.7   6791 Play    6766 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14574.5   6833 Play    6819 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14595.5   6833 Play    6819 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14615.0   6833 Play    6819 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14635.4   6875 Play    6871 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14654.6   6875 Play    6871 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14674.7   6916 Play    6923 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14694.7   6916 Play    6923 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14714.6   6916 Play    6923 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14734.7   6958 Play    6975 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14755.1   6958 Play    6975 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14774.7   7041 Play    7028 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14794.4   7041 Play    7028 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14814.9   7041 Play    7028 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14834.6   7083 Play    7080 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14854.5   7083 Play    7080 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14874.7   7125 Play    7132 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14895.0   7125 Play    7132 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14914.8   7125 Play    7132 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14935.3   7166 Play    7184 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14954.7   7166 Play    7184 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14974.8   7208 Play    7210 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      14994.5   7208 Play    7210 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15015.0   7208 Play    7210 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15035.1   7291 Play    7263 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15054.9   7291 Play    7263 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15074.6   7333 Play    7315 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15094.7   7333 Play    7315 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15114.6   7333 Play    7315 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15134.5   7375 Play    7367 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15154.5   7375 Play    7367 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15174.6   7416 Play    7419 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15194.7   7416 Play    7419 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15214.5   7416 Play    7419 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15234.7   7458 Play    7472 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15254.5   7458 Play    7472 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15274.4   7541 Play    7524 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15294.7   7541 Play    7524 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15314.5   7541 Play    7524 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15334.7   7583 Play    7576 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15354.7   7583 Play    7576 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15375.9   7625 Play    7628 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15394.7   7625 Play    7628 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15414.9   7625 Play    7628 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15435.4   7666 Play    7681 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15454.5   7666 Play    7681 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15475.4   7708 Play    7733 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15494.4   7708 Play    7733 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15516.4   7708 Play    7733 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15535.4   7791 Play    7759 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15554.7   7791 Play    7759 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15574.4   7833 Play    7811 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15594.7   7833 Play    7811 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15614.7   7833 Play    7811 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15634.8   7875 Play    7863 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15654.7   7875 Play    7863 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15675.3   7916 Play    7916 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15694.5   7916 Play    7916 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15714.8   7916 Play    7916 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15735.3   7958 Play    7968 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15755.3   7958 Play    7968 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15774.7   8041 Play    8020 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15794.7   8041 Play    8020 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15815.4   8041 Play    8020 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15835.4   8083 Play    8072 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15854.6   8083 Play    8072 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15874.7   8125 Play    8125 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15894.7   8125 Play    8125 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15914.7   8125 Play    8125 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15934.9   8166 Play    8177 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15954.6   8166 Play    8177 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15974.6   8208 Play    8229 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      15994.6   8208 Play    8229 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16014.7   8208 Play    8229 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16035.4   8291 Play    8281 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16054.6   8291 Play    8281 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16074.6   8333 Play    8334 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16094.8   8333 Play    8334 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16114.6   8333 Play    8334 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16134.6   8375 Play    8360 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16154.5   8375 Play    8360 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16174.6   8416 Play    8412 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16194.6   8416 Play    8412 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16214.7   8416 Play    8412 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16234.5   8458 Play    8464 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16254.6   8458 Play    8464 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16274.7   8541 Play    8516 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16295.1   8541 Play    8516 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16314.6   8541 Play    8516 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16334.4   8583 Play    8569 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16354.5   8583 Play    8569 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16374.4   8625 Play    8621 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16394.4   8625 Play    8621 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16414.6   8625 Play    8621 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16434.7   8666 Play    8673 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16454.7   8666 Play    8673 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16474.6   8708 Play    8725 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16494.7   8708 Play    8725 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16515.0   8708 Play    8725 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16534.5   8791 Play    8778 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16554.5   8791 Play    8778 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16574.8   8833 Play    8830 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16594.6   8833 Play    8830 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16614.6   8833 Play    8830 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16635.3   8875 Play    8882 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16654.7   8875 Play    8882 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16675.3   8916 Play    8908 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16694.9   8916 Play    8908 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16715.1   8916 Play    8908 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16735.3   8958 Play    8961 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16754.7   8958 Play    8961 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16774.8   9041 Play    9013 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16794.7   9041 Play    9013 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16815.5   9041 Play    9013 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16834.5   9083 Play    9065 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16854.6   9083 Play    9065 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16874.7   9125 Play    9117 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16894.8   9125 Play    9117 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16914.9   9125 Play    9117 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16934.7   9166 Play    9170 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16954.8   9166 Play    9170 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16974.9   9208 Play    9222 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      16994.8   9208 Play    9222 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17015.0   9208 Play    9222 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17034.6   9291 Play    9274 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17054.9   9291 Play    9274 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17074.5   9333 Play    9326 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17094.8   9333 Play    9326 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17114.6   9333 Play    9326 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17134.7   9375 Play    9379 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17154.9   9375 Play    9379 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17174.7   9416 Play    9431 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17195.3   9416 Play    9431 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17214.8   9416 Play    9431 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17234.6   9458 Play    9483 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17254.7   9458 Play    9483 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17274.8   9541 Play    9509 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17294.8   9541 Play    9509 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17315.5   9541 Play    9509 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17335.4   9583 Play    9561 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17355.4   9583 Play    9561 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17374.5   9625 Play    9614 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17394.7   9625 Play    9614 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17414.7   9625 Play    9614 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17434.6   9666 Play    9666 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17454.6   9666 Play    9666 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17475.3   9708 Play    9718 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17494.7   9708 Play    9718 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17515.4   9708 Play    9718 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17534.6   9791 Play    9770 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17554.6   9791 Play    9770 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17574.7   9833 Play    9823 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17594.7   9833 Play    9823 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17615.4   9833 Play    9823 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17634.7   9875 Play    9875 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17654.6   9875 Play    9875 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17674.7   9916 Play    9927 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17694.7   9916 Play    9927 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17714.7   9916 Play    9927 Play   30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17734.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17754.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17774.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17794.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17815.0      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17835.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17854.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17874.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17895.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17914.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17934.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17954.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17974.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      17994.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18014.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18034.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18055.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18074.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18095.0      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18114.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18135.3      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18156.0      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18175.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18194.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18214.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18234.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18254.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18274.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18295.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18314.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18334.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18354.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18375.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18395.3      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18414.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18435.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18454.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18475.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18494.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18515.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18534.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18554.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18575.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18594.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18614.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18634.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18654.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18674.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18694.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18714.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18734.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18754.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18774.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18795.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18814.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18834.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18854.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18874.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18894.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18914.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18935.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18955.3      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18974.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      18994.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19014.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19035.2      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19055.3      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19074.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19095.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19114.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19134.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19154.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19174.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19194.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19214.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19235.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19254.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19275.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19294.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19314.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19334.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19354.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19375.1      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19394.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19414.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19436.2      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19454.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19474.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19494.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19516.1      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19534.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19554.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19574.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19594.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19614.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19634.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19655.0      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19675.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19694.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19714.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19734.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19754.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19775.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19797.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19814.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19834.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19854.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19874.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19894.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19914.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19935.0      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19954.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19974.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      19994.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20014.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20035.0      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20054.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20074.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20094.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20114.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20134.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20154.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20174.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20194.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20215.1      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20234.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20255.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20274.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20294.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20314.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20334.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20354.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20374.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20394.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20414.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20434.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20454.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20475.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20494.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20514.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20534.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20554.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20574.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20594.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20614.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20634.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20654.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20674.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20694.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20714.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20734.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20754.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20774.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20794.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20814.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20834.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20854.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20874.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20894.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20914.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20935.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20954.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20974.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      20994.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21014.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21034.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21054.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21074.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21094.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21114.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21134.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21155.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21174.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21195.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21214.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21234.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21254.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21274.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21294.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21316.0      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21335.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21354.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21374.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21394.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21414.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21434.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21454.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21474.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21494.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21514.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21534.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21554.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21575.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21594.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21614.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21634.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21654.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21675.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21694.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21715.3      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21734.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21754.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21774.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21795.2      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21814.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21835.2      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21854.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21874.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21894.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21914.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21934.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21954.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21974.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      21994.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22015.1      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22034.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22054.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22074.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22094.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22115.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22135.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22155.3      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22175.3      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22194.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22214.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22234.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22254.8      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22274.9      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22295.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22314.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22334.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22354.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22374.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22394.7      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22414.6      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22435.4      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+      22454.5      0 Pause   9979 Pause  30171 zero_cap_long_stego_audio_xx.mp3 0 0 0
+[P] screenshots:
+       3002.8 00_chunk0_playing.png
+       5681.9 01_waiting_chunk1.png
+      22484.6 02_final.png
+[Q] metrics:
+    chunk0 received at 2470.8 ms; first audio Playing at 2480.3 ms (+9.5 ms)
+    video paused waiting for chunk1: 5456.4 → 9495.0 ms (4038.6 ms), at video_pos=2958
+    handoff never happened

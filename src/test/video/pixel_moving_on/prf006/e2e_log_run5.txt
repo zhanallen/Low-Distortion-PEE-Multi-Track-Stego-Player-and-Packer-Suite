@@ -1,0 +1,43 @@
+# script  : src/test/verify/verify_e2e_pack.py  (sha256 f4d36847e30752c9)
+# args    : src/test/video/pixel_moving_on
+# commit  : 52eade37a8d192a9661a3809d549f6702e13d7c1
+# untracked .py in src/ (not part of commit): src/test/verify/run_perf_probe.py, src/test/verify/summarize_probe.py
+# run at  : 2026-12-20 17:35:32 +0800  host=DESKTOP-13ULE11
+# env     : python=3.13.2 numpy=2.4.2 ffmpeg=ffmpeg-win-x86_64-v7.1.exe
+# sha256 cover.webm = 1e4e8e0ead8a73f32fb1a81b8a665879a26c78cb44ebb6f806a1768870a44242
+[L] pipeline log:
+    ⚡ 讀取並以串流切片方式封裝多個音訊 (首塊 3.0s): 21 軌
+      -> 切片串流封裝完畢！Manifest (273 B), Chunk0 (1476307 B), Chunk1 (13205531 B)
+      -> 總長度: 117457176 bits (14682143 bytes)
+    🎉 多檔案編碼寫入無損影片成功！
+    🔓 啟動 PEE 多檔案解碼還原 (支援串流切片): src/test/video/pixel_moving_on\e2e_stego.mp4
+    🔄 偵測到目標容量 117457176 bits，正在動態擴容緩衝區...
+    ⚡ [串流解碼] 偵測到 DE_CHUNK_V1 切片串流隱寫格式！啟動即時串流管線...
+    🎉 [串流解碼] 第 1 幀即時解出語系清冊 Manifest！共 21 軌
+    🎉 [串流解碼] 第 24 幀解出 Chunk 0 (共 21 軌, is_last=False)！
+    🎉 [串流解碼] 第 232 幀解出 Chunk 1 (共 21 軌, is_last=True)！
+    🎉 串流切片音訊完美還原成功！共解出 21 個多語音軌。
+[L] encode 9.2s, decode 1.6s, stego size=280758319 sha256=b0374e3979adb1c10f54ac61134d60e0434fd57af3c7226487d66708785caacb
+[M] lang | original_sha256 | extracted_sha256 | equal
+    ar     | f32bde59a68ec42f… | f32bde59a68ec42f… | True
+    bn     | 5967a9b637a1921b… | 5967a9b637a1921b… | True
+    de-DE  | 0667ab7969aa9204… | 0667ab7969aa9204… | True
+    en     | 09444a1bcb779f6f… | 09444a1bcb779f6f… | True
+    en-US  | 09444a1bcb779f6f… | 09444a1bcb779f6f… | True
+    es-US  | b8c64e6daeb220ca… | b8c64e6daeb220ca… | True
+    fr-FR  | d100dece7be62a5f… | d100dece7be62a5f… | True
+    hi     | fc1921522f1c4da4… | fc1921522f1c4da4… | True
+    id     | 1ce255edb6fa6b24… | 1ce255edb6fa6b24… | True
+    it     | f5ab2bb140e2c10e… | f5ab2bb140e2c10e… | True
+    iw     | 7511c424c19c85f7… | 7511c424c19c85f7… | True
+    ja     | e39bcc0784126288… | e39bcc0784126288… | True
+    ko     | 46de4286f3628989… | 46de4286f3628989… | True
+    ml     | 76a9104a204c74a0… | 76a9104a204c74a0… | True
+    nl-NL  | bf782b85b8022964… | bf782b85b8022964… | True
+    pl     | 690274cb662614bd… | 690274cb662614bd… | True
+    pt-BR  | f754b68f98ebbb4e… | f754b68f98ebbb4e… | True
+    ru     | dfe9b10cf358fc18… | dfe9b10cf358fc18… | True
+    ta     | e3861d075b2125b8… | e3861d075b2125b8… | True
+    te     | 46bc512852d13f4e… | 46bc512852d13f4e… | True
+    uk     | 9705d3a8a98f0ed8… | 9705d3a8a98f0ed8… | True
+[RESULT] PASS

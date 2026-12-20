@@ -1,0 +1,12 @@
+# control: MultiTrackPlayer._warm_up_video_surface disabled (scratch wrapper around gui_handoff_probe.py, --load-delay 1.5)
+# power   : 平衡 (381b4222-f694-41f0-9685-ff5bb260df2e)
+run | chunk0(ms) | PRF-007 首次發聲 | PRF-008 影音差 | PRF-009 阻塞 (at) | PRF-010 跳躍 / Δ(A−V) | 啟動停頓 | 影片等待 chunk1 | log
+  1 |        954 |            1061 |            62 |    269 (2007) |      0 / -43    | startup    1 |        0 | src/test/video/pixel_moving_on/prf009_control_no_warmup/run_1/gui_probe_log.txt
+  2 |        937 |            1038 |            54 |    260 (1960) |      0 / -30    | startup    3 |        0 | src/test/video/pixel_moving_on/prf009_control_no_warmup/run_2/gui_probe_log.txt
+  3 |        986 |            1080 |           103 |    272 (1986) |      0 / -54    | startup    3 |        0 | src/test/video/pixel_moving_on/prf009_control_no_warmup/run_3/gui_probe_log.txt
+
+項目 | 門檻 | 中位數 | 判定（中位數） | 未取得數值的次數
+PRF-007 | ≤ 5000 ms | 1061 ms | PASS | 0
+PRF-008 | ≤ 450 ms | 62 ms | PASS | 0
+PRF-009 | ≤ 200 ms | 269 ms | FAIL | 0
+PRF-010 | ≤ 100 ms | 43 ms | PASS | 0

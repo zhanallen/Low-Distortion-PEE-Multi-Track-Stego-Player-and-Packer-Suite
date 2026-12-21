@@ -6,7 +6,7 @@
   - 影片是否因等待 chunk1 而暫停（is_buffering_chunk1）
   - 影音位置差（audio - video）隨時間變化
 
-用法：python src/test/verify/gui_handoff_probe.py <stego.mp4> <out_dir> [--after-handoff 6] [--timeout 90] > <out_dir>/gui_probe_log.txt
+用法：python src/test/verify/gui_handoff_probe.py <stego.mp4> <out_dir> [--after-handoff 6] [--timeout 90] [--load-delay 1.5] > <out_dir>/gui_probe_log.txt
 """
 import os
 import sys
@@ -30,6 +30,9 @@ def main():
     ap.add_argument("out_dir")
     ap.add_argument("--after-handoff", type=float, default=6.0)
     ap.add_argument("--timeout", type=float, default=90.0)
+    # 依實際使用流程：視窗顯示並閒置一段時間後才載入檔案（使用者從首頁選檔）。
+    # 設為 0 則沿用舊流程（事件迴圈開始前就載入，會把啟動時第一次繪製算進載入後的停頓）。
+    ap.add_argument("--load-delay", type=float, default=1.5)
     a = ap.parse_args()
     print_header(__file__, sys.argv)
     os.makedirs(a.out_dir, exist_ok=True)
@@ -69,7 +72,8 @@ def main():
         orig_handoff()
         if before["new_ready"] and "handoff" not in mark:
             mark["handoff"] = now()
-            ev("handoff", **before, old_src=os.path.basename(old.source().toLocalFile()),
+            # 接力後新播放器實際起播位置（handoff_to_full_track 可能重新定位）
+            ev("handoff", **before, new_audio_after=new.position(), old_src=os.path.basename(old.source().toLocalFile()),
                new_src=os.path.basename(new.source().toLocalFile()))
             QTimer.singleShot(500, lambda: shot("after_handoff_0.5s"))
             QTimer.singleShot(3000, lambda: shot("after_handoff_3s"))
@@ -130,7 +134,8 @@ def main():
         if h:
             kw = h[2]
             print(f"    handoff at {h[0]:.1f} ms: video={kw['video']} old_audio={kw['old_audio']} new_audio={kw['new_audio']} "
-                  f"(new - old = {kw['new_audio'] - kw['old_audio']:+d} ms) {kw['old_src']} -> {kw['new_src']}")
+                  f"-> {kw['new_audio_after']} after handoff "
+                  f"(new - old = {kw['new_audio_after'] - kw['old_audio']:+d} ms) {kw['old_src']} -> {kw['new_src']}")
             win = [s for s in samples if h[0] - 1000 <= s[0] <= h[0] + 2000]
             not_playing = [s for s in win if s[4] != "Play" or s[2] != "Play"]
             print(f"    samples within [-1 s, +2 s] of handoff: {len(win)}, with audio or video not Playing: {len(not_playing)}")
@@ -144,11 +149,17 @@ def main():
     tick = QTimer()
     tick.timeout.connect(sample)
     tick.start(20)
-    QTimer.singleShot(int(a.timeout * 1000), finish)
+    QTimer.singleShot(int((a.timeout + a.load_delay) * 1000), finish)
+
+    def load():
+        ev("load_start")
+        player.load_new_video_file(os.path.abspath(a.stego))
 
     player.show()
-    ev("load_start")
-    player.load_new_video_file(os.path.abspath(a.stego))
+    if a.load_delay > 0:
+        QTimer.singleShot(int(a.load_delay * 1000), load)
+    else:
+        load()
     app.exec()
 
 

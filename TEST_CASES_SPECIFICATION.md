@@ -22,7 +22,7 @@
 | TC | 需求 | 優先 | 方法 | 程序 | 狀態與證據 |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | TC-PCK-001 | 選擇載體影片 | 高 | T | GUI：Browse 選檔，確認輸出路徑為 `<主檔名>_stego.mp4`；取消對話框狀態不變 | ⏳ |
-| TC-PCK-002 | 載體容量預估 | 高 | T | GUI 顯示格式與停用按鈕；API：`estimate_capacity()` 與實際容量比對（`verify_packer_edges.py` PK-04a） | ◐ API 部分：估計值低估 0.1～14.4%（`packer/packer_edges_log.txt`）；GUI ⏳ |
+| TC-PCK-002 | 載體容量預估 | 高 | T | GUI 顯示格式與停用按鈕；API：`estimate_capacity()` 與實際容量比對（`verify_packer_edges.py` PK-04a） | ◐ API 部分：估計值低估 0.1～7.8%（`packer/packer_edges_log.txt`，`d123da9`；10/27 版以 pixel_jimmy 載體為 −14.4%）；GUI ⏳ |
 | TC-PCK-003 | 新增隱藏音軌 | 高 | T | GUI：多選加入，重複路徑被忽略 | ⏳ |
 | TC-PCK-004 | 清除隱藏音軌清單 | 中 | T | GUI：Clear List 後清單為空、使用率歸零 | ⏳ |
 | TC-PCK-005 | 負載使用率顯示 | 高 | T | GUI：≤ 100% 綠字、> 100% 紅色粗體 | ⏳ |
@@ -78,7 +78,7 @@
 | TC-PLY-011 | 載體音訊靜音 | 高 | T | 播放隱藏音軌時 video_audio_output 音量為 0 | ⏳ |
 | TC-PLY-012 | 播放控制 | 高 | T | M-03 | ⏳ |
 | TC-PLY-013 | 音訊輸出裝置跟隨 | 低 | D | 切換預設輸出裝置 | ⏳ |
-| **TC-PLY-014** | 解碼失敗備援 | 高 | T | 探針：有損轉碼 stego、chunk0 後才失敗的 stego（空資料夾） | ◐ 有損轉碼 ✅（`player_fallback/h264_lossy/`）；chunk0 後失敗 ❌ **DEF-009**（`player_fallback/zero_cap_clean/`） |
+| **TC-PLY-014** | 解碼失敗備援 | 高 | T | 探針：有損轉碼 stego、chunk0 後才失敗的 stego（空資料夾） | ✅ DEF-009 修正後通過（`d123da9`）：有損轉碼、chunk0 後失敗（無外部音軌／有外部音軌）三種情境皆播到片尾（`player_fallback/def009_long/probe_after/`）；修正前 chunk0 後失敗卡住（`probe_before/clean/`、`player_fallback/zero_cap_clean/`）。人耳 M-02 另列 |
 | TC-PLY-015 | 暫存檔清理 | 高 | T | 開新檔與關閉後 `%TEMP%\temp_extracted_tracks` 為空 | ⏳ |
 
 ## 5. 效能（PRF）— 正式判定需在參考平台
@@ -102,7 +102,7 @@
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **TC-REL-001** | 載體可逆還原（MD5 一致） | 高 | T | `verify_jimmy.py`；Xiph 載體 `verify_load_sweep.py` 的 restore_fail | ✅ Pixel 179/179；合成控制組全部 0 失敗；Xiph Coltuc 24/24 案例（`xiph/load_sweep/summary.md`） |
 | **TC-REL-002** | 負載正確性（BER = 0） | 高 | T | `verify_jimmy.py`、`verify_e2e_pack.py` | ✅ BER = 0；MP3 SHA-256 相同 |
-| **TC-REL-003** | 異常輸入容錯 | 高 | T | 同 TC-PLY-014；另含 `drive_bw/`（mp4v 有損）樣本 | ◐（DEF-009） |
+| **TC-REL-003** | 異常輸入容錯 | 高 | T | 同 TC-PLY-014；另含 `drive_bw/`（mp4v 有損）樣本 | ◐ TC-PLY-014 部分 ✅（DEF-009 已修）；`drive_bw/` 樣本 ⏳（證據未入庫） |
 | TC-AVL-001 | 離線運作 | 高 | D | 斷網後封裝與播放 | ⏳ |
 | TC-SEC-001 | 暫存資料範圍 | 中 | I | 檢查寫入路徑與刪除時機 | ⏳ |
 | **TC-SEC-002** | 一般播放器之隱蔽性 | 高 | D | ffprobe 串流數；Windows 媒體播放器（M-05） | ◐ 串流 = 1 HEVC + 1 AAC（`pixel_jimmy/gui_probe/gui_probe_log.txt`）；第三方播放器 ⏳ |
@@ -132,13 +132,15 @@ SRS 1.2 將 MultiAudioDownloader 與 i18n／GeoIP 模組列為範圍外；以下
 
 | 狀態 | 數量 |
 | :--- | ---: |
-| ✅ 通過 | 18 |
+| ✅ 通過 | 19 |
 | ❌ 不通過（含參考） | 11 |
-| ◐ 部分／僅參考數據 | 11 |
+| ◐ 部分／僅參考數據 | 10 |
 | ⏳ 未執行 | 25 |
 | **合計** | **65** |
 
-依優先序：高優先 44 項中 ✅ 16、❌ 6、◐ 8、⏳ 14。數量由表格解析計算（取每列最後一欄的第一個狀態符號），更新本文件後須重算。
+依優先序：高優先 44 項中 ✅ 17、❌ 6、◐ 7、⏳ 14。數量由表格解析計算（取每列最後一欄的第一個狀態符號），更新本文件後須重算。
+
+2026-12-21 更新：TC-PLY-014 因 DEF-009 修正改為 ✅。另 DEF-002 修正後，PRF-006～010 與 TC-PLY-002、005、006 已在新參考平台（i7-12700K）以 `3c53661` 重測通過（`pixel_moving_on/perf_probe_prf009/`、`prf006/`）；參考平台變更尚未寫入本文件與 STP，故上表仍以舊判定計算。若納入這 8 項，合計為 ✅ 27、❌ 4、◐ 9、⏳ 25，高優先 ✅ 22、❌ 1、◐ 7、⏳ 14。
 
 ## 附錄：v1.0 → v2.0 編號對照
 

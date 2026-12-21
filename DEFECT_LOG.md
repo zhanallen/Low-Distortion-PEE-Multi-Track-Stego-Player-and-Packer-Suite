@@ -15,8 +15,8 @@
 | DEF-005 | Major | Open（暫緩） | — | — | **外** | OOS-I18N-003 | 不開（範圍外） |
 | DEF-006 | Critical | Open | REQ-ALG-005、REL-002 | TBD-11 | 內 | TC-ALG-005 | [#21](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/21) |
 | DEF-007 | Minor | Fixed（待 PR 合併） | REQ-PCK-006 | TBD-08（SRS 評為 H） | 內 | TC-PCK-006 | [#22](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/22) |
-| DEF-008 | Minor | Open | REQ-PCK-006、011 | — | 內 | TC-PCK-002、006 | [#23](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/23) |
-| DEF-009 | Major | Open | REQ-PLY-014、REL-003 | — | 內 | TC-PLY-014、TC-REL-003 | [#24](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/24) |
+| DEF-008 | Minor | Fixed（待 PR 合併） | REQ-PCK-006、011 | — | 內 | TC-PCK-002、006 | [#23](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/23) |
+| DEF-009 | Major | Fixed（待 PR 合併；人耳 M-02 待確認） | REQ-PLY-014、REL-003 | — | 內 | TC-PLY-014、TC-REL-003 | [#24](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/24) |
 | DEF-010 | Major | Open | — | — | **外** | OOS-I18N-002 | 不開（範圍外） |
 | DEF-011 | Major | Open（暫緩） | — | — | **外** | OOS-DL-001、002 | 不開（範圍外） |
 | DEF-012 | Minor | Open | — | — | **外** | OOS-DL-002 | 不開（範圍外） |
@@ -286,7 +286,7 @@ if self.total_payload_size > self.estimated_capacity:
 | 欄位 | 內容 |
 | :--- | :--- |
 | 嚴重度 | **Minor** |
-| 狀態 | **Open** |
+| 狀態 | **Fixed**（`86e837d`，分支 `bugfix/prf-009-010-player-perf`，待 PR 合併；Issue #23） |
 | 模組 | MOD-PK — `src/pee_stego.py`（`encode_video_multi` 結尾的 `if bit_idx < total_bits: raise ValueError(...)`） |
 | 證據 | `src/test/video/packer/packer_edges_log.txt` — `src/test/verify/verify_packer_edges.py` |
 
@@ -302,6 +302,14 @@ if self.total_payload_size > self.estimated_capacity:
 ### 建議驗收
 容量不足應在寫入前判定（或失敗時刪除輸出檔），且不留下可播放的殘缺檔。
 
+### 修正與驗證（2026-12-21）
+- **修正**（`86e837d`）：`encode_video_multi` 先寫到同資料夾的 `<名稱>.partial<副檔名>`，所有 payload 寫入且 FFmpeg 結束碼為 0 後，才以 `os.replace` 改名為輸出路徑；容量不足、FFmpeg 失敗或任何例外時，結束子行程並刪除暫存檔。輸出路徑原有的同名檔因此不會被覆蓋。
+- **驗證**（`verify_packer_edges.py` 於 `d123da9` 重跑，標頭乾淨；本次新增 PK-04c）：
+  - PK-04b：14 軌（約 9,793,302 B）封裝進 24 幀合成影片 → 拋出 `ValueError`，`output file left behind after failure: False`，無殘留暫存檔（修正前留下 4,613,913 bytes 的殘缺檔，見本檔 `bf05120` 版本的 log）。
+  - PK-04c：輸出路徑已有同名檔時再次容量不足 → 既有檔案逐位元組保留。
+  - 回歸：`verify_e2e_pack.py`（21 軌、pixel_moving_on）PASS，stego SHA-256 與 `3c53661` 的正式 log 相同（`b0374e3…`）。
+- **未處理**：仍須等全片編碼完才知道容量不足。提早判定需多掃一次全片，或採用會低估容量的估計值（PK-04a：−0.1%～−7.8%），可能擋下其實放得下的影片，因此不採用。
+
 ---
 
 ## DEF-009　擷取在 chunk0 之後才失敗時，Player 停止播放、無法完成降級
@@ -309,7 +317,7 @@ if self.total_payload_size > self.estimated_capacity:
 | 欄位 | 內容 |
 | :--- | :--- |
 | 嚴重度 | **Major** |
-| 狀態 | **Open** |
+| 狀態 | **Fixed**（`be3ae0d`，分支 `bugfix/prf-009-010-player-perf`，待 PR 合併；Issue #24）；人耳 M-02 待確認 |
 | 模組 | MOD-PL — `src/player_app.py`（`on_extraction_error` 與分塊播放狀態） |
 | 證據 | `src/test/video/player_fallback/zero_cap_clean/gui_probe_log.txt`、對照組 `src/test/video/player_fallback/h264_lossy/gui_probe_log.txt` — `src/test/verify/gui_handoff_probe.py` |
 
@@ -327,6 +335,20 @@ if self.total_payload_size > self.estimated_capacity:
 - 兩支探針的截圖未成功擷取到畫面（全黑），只能以播放器狀態時間線為證。
 - 載體原音是否真的出聲，探針無法量測，需人耳確認。
 - 早先一次執行時 stego 與原始 mp3 位於同一資料夾，Player 的「本地外部音軌搜尋」直接找到並播放該 mp3，不屬本缺陷情境，該次結果已捨棄。
+
+### 修正與驗證（2026-12-21）
+- **根本原因（已證實）**：`on_extraction_error` 降級時沒有停止 chunk0 音訊播放器，也沒有重設 `is_playing_chunk0`／`is_buffering_chunk1`；`sync_check` 因此持續暫停影片，等待不會出現的 chunk1。
+- **修正**（`be3ae0d`）：新增 `_abort_chunked_playback()`，降級前停止並清空兩個隱寫音訊播放器、重設所有分塊播放狀態，再刪除暫存檔；`_ensure_video_loaded()` 在載體已載入時沿用，不重新載入，降級後從原位置接著播。
+- **驗收素材**：原本的 26 幀載體只有約 1.08 s，擷取失敗前影片已播完，分辨不出「影片卡住」。改以 `gen_zero_cap_long.py` 產生 240 幀（10 s）載體：shapes ×2 → black ×2 → shapes…，分塊封裝，擺成 clean（無外部音軌）、ext（同資料夾有 `*_audio_xx.mp3`）、h264_lossy（有損轉碼，第 0 幀即失敗）三種情境（`src/test/video/player_fallback/def009_long/gen_log.txt`，`d123da9`）。
+- **驗證**（`gui_handoff_probe.py --timeout 20`；修正後於 `d123da9`，修正前於 `2f24c79` 的獨立 worktree，兩者標頭皆乾淨；`def009_long/probe_after/`、`probe_before/`）：
+
+| 情境 | 修正前（`2f24c79`） | 修正後（`d123da9`） |
+| :--- | :--- | :--- |
+| clean | 2,663 ms 收到 chunk0，2,769 ms 擷取失敗；chunk0 繼續播到切點後，影片停在 2,583 ms（Pause），`chunk0=1`、`buffering=1`，到探針結束都沒有恢復 | 2,447 ms 收到 chunk0，播到切點等待 chunk1；10,430 ms 擷取失敗後影片從 2,958 ms 接著播到 9,958 ms（片尾），旗標歸零 |
+| ext | 失敗發生在 chunk0 收到後 0.1 s（尚未進入等待），外部音軌降級正常、播到片尾 | 失敗發生在等待 chunk1 時（9,496 ms），1.2 s 後以外部音軌從 3,000 ms 附近接著播到片尾，影音同步 |
+| h264_lossy | 第 0 幀即失敗，降級正常、播到片尾 | 同左 |
+
+- **限制**：擷取失敗的時間點在各次執行間變動（chunk0 後 0.1～8 s），修正前的 ext 情境恰好未進入等待狀態，因此不構成對照；載體原音是否真的出聲仍需人耳 M-02 確認。
 
 ---
 

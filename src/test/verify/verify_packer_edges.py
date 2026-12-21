@@ -2,7 +2,8 @@
 
 TC-PK-04
   a. estimate_capacity()（GUI 用的估計值，只取中段 15 幀）vs 實際容量（逐幀以 coltuc_embed_frame 飽和嵌入加總）
-  b. 以 API 封裝超過容量的 payload：是否拋出例外、拋出前是否已寫出輸出檔
+  b. 以 API 封裝超過容量的 payload：是否拋出例外、拋出前是否已寫出輸出檔（DEF-008）
+  c. 輸出路徑已有同名檔時再封裝超過容量的 payload：既有檔案是否原封不動（DEF-008）
 TC-PK-05
   以 audio_chunker 分塊下列 MP3，檢查不拋例外、走哪條路徑（位元組切割或 ffmpeg 重新編碼）、輸出可解碼：
   MPEG-2 Layer III（22.05 kHz）、中段插入 100 個隨機位元組、WAV 改副檔名為 .mp3、在 frame 中間截斷、檔尾附 ID3v1
@@ -76,6 +77,24 @@ def pk04(carriers, tracks, work):
         print(f"    exception: {type(e).__name__}: {e}")
     left = os.path.exists(out)
     print(f"    output file left behind after failure: {left}" + (f" ({os.path.getsize(out):,} bytes)" if left else ""))
+    partial = [n for n in os.listdir(work) if ".partial" in n]
+    print(f"    partial/temp files left in work dir: {partial or 'none'}")
+
+    # PK-04c（DEF-008）：輸出路徑已有同名檔時，容量不足不得覆蓋或刪除它
+    marker = b"existing stego placeholder (PK-04c)\n" * 1024
+    with open(out, "wb") as f:
+        f.write(marker)
+    print(f"[PK-04c] overflow onto an existing file at the output path ({len(marker):,} bytes)")
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            pee_stego.encode_video_multi(c, tracks, out, chunked=True, initial_sec=3.0)
+        print("    no exception raised  -> FAIL")
+    except Exception as e:
+        print(f"    exception: {type(e).__name__}: {e}")
+    kept = os.path.exists(out) and open(out, "rb").read() == marker
+    print(f"    existing file preserved byte-for-byte: {kept}")
+    if os.path.exists(out):
+        os.remove(out)
 
 
 def pk05(ref, work):

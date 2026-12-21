@@ -1,0 +1,638 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'D:/Code/python/DE/src/test/video/pixel_moving_on/e2e_stego.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:30.08, start: 0.000000, bitrate: 74669 kb/s
+  Stream #0:0[0x1](und): Video: hevc (Main) (hvc1 / 0x31637668), yuv420p(tv, progressive), 1920x1080, 74525 kb/s, 23.98 fps, 23.98 tbr, 24k tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.100 libx265
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 261 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+[mp3 @ 0000012342C05B00] filesize and duration do not match (growing file?)
+Input #0, mp3, from 'C:/Users/allen/AppData/Local/Temp/temp_extracted_tracks/en-US_chunk0.mp3':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:30.12, start: 0.025057, bitrate: 19 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19
+[mp3float @ 0000012342CF4340] Could not update timestamps for skipped samples.
+Input #0, mp3, from 'C:/Users/allen/AppData/Local/Temp/temp_extracted_tracks/en-US.mp3':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:30.12, start: 0.025057, bitrate: 192 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19
+# script  : src/test/verify/gui_handoff_probe.py  (sha256 73968bab2287c64f)
+# args    : src/test/video/pixel_moving_on/e2e_stego.mp4 src/test/video/pixel_moving_on/perf_probe_prf009\run_5 --timeout 90.0 --after-handoff 6.0 --load-delay 1.5
+# commit  : 3c53661d5fa7fe21d0e6432d2220a01e9fd5919e
+# run at  : 2026-12-20 18:02:13 +0800  host=DESKTOP-13ULE11
+# env     : python=3.13.2 numpy=2.4.2 ffmpeg=ffmpeg-win-x86_64-v7.1.exe
+🚀 [StegoFacade] Starting decoding using method: 'auto'...
+  🔍 Auto-detecting algorithm: Trying Coltuc 2x2 PEE extraction...
+🔓 啟動 PEE 多檔案解碼還原 (支援串流切片): D:\Code\python\DE\src\test\video\pixel_moving_on\e2e_stego.mp4
+🔄 偵測到目標容量 117457176 bits，正在動態擴容緩衝區...
+⚡ [串流解碼] 偵測到 DE_CHUNK_V1 切片串流隱寫格式！啟動即時串流管線...
+🎉 [串流解碼] 第 1 幀即時解出語系清冊 Manifest！共 21 軌
+🎉 [串流解碼] 第 24 幀解出 Chunk 0 (共 21 軌, is_last=False)！
+  -> 已掃描 30 幀, 提取進度 15183647/117457176 bits
+  -> 已掃描 60 幀, 提取進度 30321920/117457176 bits
+  -> 已掃描 90 幀, 提取進度 45420431/117457176 bits
+  -> 已掃描 120 幀, 提取進度 60814371/117457176 bits
+  -> 已掃描 150 幀, 提取進度 75897462/117457176 bits
+  -> 已掃描 180 幀, 提取進度 91099220/117457176 bits
+  -> 已掃描 210 幀, 提取進度 106417799/117457176 bits
+🎉 [串流解碼] 第 232 幀解出 Chunk 1 (共 21 軌, is_last=True)！
+🎉 串流切片音訊完美還原成功！共解出 21 個多語音軌。
+  ✓ Successfully extracted payload via Coltuc 2x2 PEE!
+[N] events (t_ms since launch):
+       1972.2 load_start {}
+       1979.3 log[INFO] 初始化 DE 多軌藏密播放系統...
+       1979.3 log[INFO] 載入載體影片檔: e2e_stego.mp4
+       1979.4 log[PROCESS] 啟動 FFmpeg YUV420p 原生像素讀取管線...
+       2739.2 log[SUCCESS] [串流解碼] 第 0 幀已解析語系清冊 (Manifest)，共 21 國語系 (首塊切片: 3.0s)
+       2753.7 log[METADATA] I18N 決策完成：偵測到歷史選擇偏好：en-US -> 完美匹配音軌 [en-US] | 決策源: P1 EXPLICIT_HISTORY (置信度: 1.00)
+       2824.5 log[SUCCESS] 解析成功，已讀取 PEE 隱寫中繼資料標頭 (Metadata Header)
+       2824.6 log[METADATA] 壓縮載荷大小: 14,682,147 Bytes (14.00 MB) | 117,457,176 bits
+       2930.4 chunk0_received {'n_tracks': 21, 'video_pos': 0}
+       2930.5 log[SUCCESS] [串流解碼] 首塊音訊 (Chunk 0, 前 3.0 秒) 就緒，立即同步開播。
+       2966.9 log[INFO] 已掃描 30/720 幀 (12%) | 15,183,647 bits | 30 FPS
+       3123.5 log[INFO] 已掃描 60/720 幀 (25%) | 30,321,920 bits | 52 FPS
+       3275.0 log[INFO] 已掃描 90/720 幀 (38%) | 45,420,431 bits | 69 FPS
+       3578.3 log[INFO] 已掃描 120/720 幀 (51%) | 60,814,371 bits | 75 FPS
+       3739.1 log[INFO] 已掃描 150/720 幀 (64%) | 75,897,462 bits | 85 FPS
+       3900.5 log[INFO] 已掃描 180/720 幀 (77%) | 91,099,220 bits | 93 FPS
+       4060.0 log[INFO] 已掃描 210/720 幀 (90%) | 106,417,799 bits | 100 FPS
+       4314.2 chunk1_received {'n_tracks': 21, 'video_pos': 1344}
+       4314.2 log[SUCCESS] 完整音訊串流解碼完畢，多語音軌接續完成。
+       4315.2 log[SUCCESS] 解碼完成：全片 21 組多語音軌皆已解密就緒。
+       5876.4 log[SUCCESS] 音訊串流無縫接續完成，零中斷持續播放。
+       5876.5 handoff {'video': 2944, 'old_audio': 2952, 'new_audio': 3000, 'new_ready': True, 'new_audio_after': 2952, 'old_src': 'en-US_chunk0.mp3', 'new_src': 'en-US.mp3'}
+[O] timeline samples every 20 ms: t video_pos video_state audio_pos audio_state audio_dur src chunk0 buffering next_ready
+        469.3      0 Stop       0 Stop       0  0 0 0
+        727.8      0 Stop       0 Stop       0  0 0 0
+        740.3      0 Stop       0 Stop       0  0 0 0
+        760.4      0 Stop       0 Stop       0  0 0 0
+        781.2      0 Stop       0 Stop       0  0 0 0
+        800.3      0 Stop       0 Stop       0  0 0 0
+        820.9      0 Stop       0 Stop       0  0 0 0
+        840.6      0 Stop       0 Stop       0  0 0 0
+        861.0      0 Stop       0 Stop       0  0 0 0
+        880.3      0 Stop       0 Stop       0  0 0 0
+        900.5      0 Stop       0 Stop       0  0 0 0
+        921.0      0 Stop       0 Stop       0  0 0 0
+        941.1      0 Stop       0 Stop       0  0 0 0
+        961.1      0 Stop       0 Stop       0  0 0 0
+        980.3      0 Stop       0 Stop       0  0 0 0
+       1000.3      0 Stop       0 Stop       0  0 0 0
+       1020.3      0 Stop       0 Stop       0  0 0 0
+       1041.2      0 Stop       0 Stop       0  0 0 0
+       1061.1      0 Stop       0 Stop       0  0 0 0
+       1080.3      0 Stop       0 Stop       0  0 0 0
+       1100.4      0 Stop       0 Stop       0  0 0 0
+       1120.4      0 Stop       0 Stop       0  0 0 0
+       1140.9      0 Stop       0 Stop       0  0 0 0
+       1161.1      0 Stop       0 Stop       0  0 0 0
+       1180.6      0 Stop       0 Stop       0  0 0 0
+       1200.7      0 Stop       0 Stop       0  0 0 0
+       1221.2      0 Stop       0 Stop       0  0 0 0
+       1240.5      0 Stop       0 Stop       0  0 0 0
+       1261.2      0 Stop       0 Stop       0  0 0 0
+       1280.6      0 Stop       0 Stop       0  0 0 0
+       1300.4      0 Stop       0 Stop       0  0 0 0
+       1320.9      0 Stop       0 Stop       0  0 0 0
+       1341.2      0 Stop       0 Stop       0  0 0 0
+       1361.1      0 Stop       0 Stop       0  0 0 0
+       1380.5      0 Stop       0 Stop       0  0 0 0
+       1401.2      0 Stop       0 Stop       0  0 0 0
+       1421.4      0 Stop       0 Stop       0  0 0 0
+       1441.2      0 Stop       0 Stop       0  0 0 0
+       1460.9      0 Stop       0 Stop       0  0 0 0
+       1481.0      0 Stop       0 Stop       0  0 0 0
+       1500.5      0 Stop       0 Stop       0  0 0 0
+       1522.0      0 Stop       0 Stop       0  0 0 0
+       1541.1      0 Stop       0 Stop       0  0 0 0
+       1560.9      0 Stop       0 Stop       0  0 0 0
+       1581.6      0 Stop       0 Stop       0  0 0 0
+       1601.2      0 Stop       0 Stop       0  0 0 0
+       1620.5      0 Stop       0 Stop       0  0 0 0
+       1640.8      0 Stop       0 Stop       0  0 0 0
+       1660.6      0 Stop       0 Stop       0  0 0 0
+       1681.3      0 Stop       0 Stop       0  0 0 0
+       1700.6      0 Stop       0 Stop       0  0 0 0
+       1720.8      0 Stop       0 Stop       0  0 0 0
+       1740.8      0 Stop       0 Stop       0  0 0 0
+       1760.6      0 Stop       0 Stop       0  0 0 0
+       1780.8      0 Stop       0 Stop       0  0 0 0
+       1801.3      0 Stop       0 Stop       0  0 0 0
+       1820.7      0 Stop       0 Stop       0  0 0 0
+       1841.0      0 Stop       0 Stop       0  0 0 0
+       1861.0      0 Stop       0 Stop       0  0 0 0
+       1881.1      0 Stop       0 Stop       0  0 0 0
+       1900.7      0 Stop       0 Stop       0  0 0 0
+       1921.1      0 Stop       0 Stop       0  0 0 0
+       1941.1      0 Stop       0 Stop       0  0 0 0
+       1960.7      0 Stop       0 Stop       0  0 0 0
+       1993.2      0 Stop       0 Stop       0  0 0 0
+       2019.2      0 Pause      0 Stop       0  0 0 0
+       2021.8      0 Pause      0 Stop       0  0 0 0
+       2040.3      0 Pause      0 Stop       0  0 0 0
+       2060.6      0 Pause      0 Stop       0  0 0 0
+       2081.3      0 Pause      0 Stop       0  0 0 0
+       2100.9      0 Pause      0 Stop       0  0 0 0
+       2120.9      0 Pause      0 Stop       0  0 0 0
+       2140.6      0 Pause      0 Stop       0  0 0 0
+       2160.6      0 Pause      0 Stop       0  0 0 0
+       2181.1      0 Pause      0 Stop       0  0 0 0
+       2201.2      0 Pause      0 Stop       0  0 0 0
+       2220.5      0 Pause      0 Stop       0  0 0 0
+       2240.7      0 Pause      0 Stop       0  0 0 0
+       2260.9      0 Pause      0 Stop       0  0 0 0
+       2280.4      0 Pause      0 Stop       0  0 0 0
+       2300.9      0 Pause      0 Stop       0  0 0 0
+       2320.9      0 Pause      0 Stop       0  0 0 0
+       2340.4      0 Pause      0 Stop       0  0 0 0
+       2361.0      0 Pause      0 Stop       0  0 0 0
+       2380.7      0 Pause      0 Stop       0  0 0 0
+       2400.6      0 Pause      0 Stop       0  0 0 0
+       2420.4      0 Pause      0 Stop       0  0 0 0
+       2440.6      0 Pause      0 Stop       0  0 0 0
+       2460.5      0 Pause      0 Stop       0  0 0 0
+       2481.0      0 Pause      0 Stop       0  0 0 0
+       2501.4      0 Pause      0 Stop       0  0 0 0
+       2520.9      0 Pause      0 Stop       0  0 0 0
+       2541.1      0 Pause      0 Stop       0  0 0 0
+       2561.1      0 Pause      0 Stop       0  0 0 0
+       2580.9      0 Pause      0 Stop       0  0 0 0
+       2600.8      0 Pause      0 Stop       0  0 0 0
+       2620.7      0 Pause      0 Stop       0  0 0 0
+       2641.0      0 Pause      0 Stop       0  0 0 0
+       2660.8      0 Pause      0 Stop       0  0 0 0
+       2681.1      0 Pause      0 Stop       0  0 0 0
+       2704.1      0 Pause      0 Stop       0  0 0 0
+       2722.4      0 Pause      0 Stop       0  0 0 0
+       2753.3      0 Pause      0 Stop       0  0 0 0
+       2770.6      0 Pause      0 Stop       0  0 0 0
+       2780.9      0 Pause      0 Stop       0  0 0 0
+       2800.9      0 Pause      0 Stop       0  0 0 0
+       2820.6      0 Pause      0 Stop       0  0 0 0
+       2840.4      0 Pause      0 Stop       0  0 0 0
+       2860.6      0 Pause      0 Stop       0  0 0 0
+       2881.2      0 Pause      0 Stop       0  0 0 0
+       2900.8      0 Pause      0 Stop       0  0 0 0
+       2921.0      0 Pause      0 Stop       0  0 0 0
+       2943.4      0 Play       0 Play   30119 en-US_chunk0.mp3 1 0 0
+       2961.4      0 Play       0 Play   30119 en-US_chunk0.mp3 1 0 0
+       2981.0      0 Play       0 Play   30119 en-US_chunk0.mp3 1 0 0
+       3001.6      0 Play       0 Play   30119 en-US_chunk0.mp3 1 0 0
+       3020.8     85 Play      79 Play   30119 en-US_chunk0.mp3 1 0 0
+       3041.2     85 Play      79 Play   30119 en-US_chunk0.mp3 1 0 0
+       3060.3     85 Play      79 Play   30119 en-US_chunk0.mp3 1 0 0
+       3080.9    128 Play     131 Play   30119 en-US_chunk0.mp3 1 0 0
+       3100.4    128 Play     131 Play   30119 en-US_chunk0.mp3 1 0 0
+       3121.5    170 Play     183 Play   30119 en-US_chunk0.mp3 1 0 0
+       3141.0    170 Play     183 Play   30119 en-US_chunk0.mp3 1 0 0
+       3160.6    170 Play     183 Play   30119 en-US_chunk0.mp3 1 0 0
+       3180.7    234 Play     236 Play   30119 en-US_chunk0.mp3 1 0 0
+       3201.0    234 Play     236 Play   30119 en-US_chunk0.mp3 1 0 0
+       3220.3    277 Play     288 Play   30119 en-US_chunk0.mp3 1 0 0
+       3241.0    277 Play     288 Play   30119 en-US_chunk0.mp3 1 0 0
+       3260.9    277 Play     288 Play   30119 en-US_chunk0.mp3 1 0 0
+       3281.8    341 Play     340 Play   30119 en-US_chunk0.mp3 1 0 0
+       3300.3    341 Play     340 Play   30119 en-US_chunk0.mp3 1 0 0
+       3320.4    384 Play     392 Play   30119 en-US_chunk0.mp3 1 0 0
+       3340.3    384 Play     392 Play   30119 en-US_chunk0.mp3 1 0 0
+       3360.6    384 Play     392 Play   30119 en-US_chunk0.mp3 1 0 0
+       3380.5    448 Play     445 Play   30119 en-US_chunk0.mp3 1 0 0
+       3401.1    448 Play     445 Play   30119 en-US_chunk0.mp3 1 0 0
+       3421.1    490 Play     497 Play   30119 en-US_chunk0.mp3 1 0 0
+       3567.2    490 Play     497 Play   30119 en-US_chunk0.mp3 1 0 0
+       3580.5    640 Play     628 Play   30119 en-US_chunk0.mp3 1 0 0
+       3600.6    640 Play     628 Play   30119 en-US_chunk0.mp3 1 0 0
+       3621.0    704 Play     680 Play   30119 en-US_chunk0.mp3 1 0 0
+       3641.1    704 Play     680 Play   30119 en-US_chunk0.mp3 1 0 0
+       3660.6    704 Play     680 Play   30119 en-US_chunk0.mp3 1 0 0
+       3681.1    746 Play     732 Play   30119 en-US_chunk0.mp3 1 0 0
+       3701.5    746 Play     732 Play   30119 en-US_chunk0.mp3 1 0 0
+       3721.0    789 Play     784 Play   30119 en-US_chunk0.mp3 1 0 0
+       3740.3    789 Play     784 Play   30119 en-US_chunk0.mp3 1 0 0
+       3760.4    789 Play     784 Play   30119 en-US_chunk0.mp3 1 0 0
+       3780.9    853 Play     836 Play   30119 en-US_chunk0.mp3 1 0 0
+       3800.5    853 Play     836 Play   30119 en-US_chunk0.mp3 1 0 0
+       3820.6    896 Play     889 Play   30119 en-US_chunk0.mp3 1 0 0
+       3840.7    896 Play     889 Play   30119 en-US_chunk0.mp3 1 0 0
+       3860.3    896 Play     889 Play   30119 en-US_chunk0.mp3 1 0 0
+       3881.0    938 Play     941 Play   30119 en-US_chunk0.mp3 1 0 0
+       3901.4    938 Play     941 Play   30119 en-US_chunk0.mp3 1 0 0
+       3920.6   1002 Play     993 Play   30119 en-US_chunk0.mp3 1 0 0
+       3940.9   1002 Play     993 Play   30119 en-US_chunk0.mp3 1 0 0
+       3960.8   1002 Play     993 Play   30119 en-US_chunk0.mp3 1 0 0
+       3981.0   1045 Play    1045 Play   30119 en-US_chunk0.mp3 1 0 0
+       4000.6   1045 Play    1045 Play   30119 en-US_chunk0.mp3 1 0 0
+       4020.3   1088 Play    1098 Play   30119 en-US_chunk0.mp3 1 0 0
+       4040.7   1088 Play    1098 Play   30119 en-US_chunk0.mp3 1 0 0
+       4061.2   1088 Play    1098 Play   30119 en-US_chunk0.mp3 1 0 0
+       4080.4   1152 Play    1150 Play   30119 en-US_chunk0.mp3 1 0 0
+       4100.6   1152 Play    1150 Play   30119 en-US_chunk0.mp3 1 0 0
+       4121.1   1194 Play    1202 Play   30119 en-US_chunk0.mp3 1 0 0
+       4141.6   1194 Play    1202 Play   30119 en-US_chunk0.mp3 1 0 0
+       4160.8   1194 Play    1202 Play   30119 en-US_chunk0.mp3 1 0 0
+       4180.3   1237 Play    1228 Play   30119 en-US_chunk0.mp3 1 0 0
+       4200.3   1237 Play    1228 Play   30119 en-US_chunk0.mp3 1 0 0
+       4220.3   1301 Play    1281 Play   30119 en-US_chunk0.mp3 1 0 0
+       4244.0   1301 Play    1281 Play   30119 en-US_chunk0.mp3 1 0 0
+       4260.3   1301 Play    1281 Play   30119 en-US_chunk0.mp3 1 0 0
+       4280.9   1344 Play    1333 Play   30119 en-US_chunk0.mp3 1 0 0
+       4300.7   1344 Play    1333 Play   30119 en-US_chunk0.mp3 1 0 0
+       4320.3   1386 Play    1385 Play   30119 en-US_chunk0.mp3 1 0 1
+       4340.4   1386 Play    1385 Play   30119 en-US_chunk0.mp3 1 0 1
+       4361.1   1386 Play    1385 Play   30119 en-US_chunk0.mp3 1 0 1
+       4380.7   1450 Play    1437 Play   30119 en-US_chunk0.mp3 1 0 1
+       4401.6   1450 Play    1437 Play   30119 en-US_chunk0.mp3 1 0 1
+       4420.6   1493 Play    1490 Play   30119 en-US_chunk0.mp3 1 0 1
+       4440.4   1493 Play    1490 Play   30119 en-US_chunk0.mp3 1 0 1
+       4460.5   1493 Play    1490 Play   30119 en-US_chunk0.mp3 1 0 1
+       4480.6   1543 Play    1542 Play   30119 en-US_chunk0.mp3 1 0 1
+       4500.4   1543 Play    1542 Play   30119 en-US_chunk0.mp3 1 0 1
+       4520.7   1600 Play    1594 Play   30119 en-US_chunk0.mp3 1 0 1
+       4541.5   1600 Play    1594 Play   30119 en-US_chunk0.mp3 1 0 1
+       4560.3   1600 Play    1594 Play   30119 en-US_chunk0.mp3 1 0 1
+       4580.2   1642 Play    1646 Play   30119 en-US_chunk0.mp3 1 0 1
+       4601.0   1642 Play    1646 Play   30119 en-US_chunk0.mp3 1 0 1
+       4620.4   1685 Play    1699 Play   30119 en-US_chunk0.mp3 1 0 1
+       4640.4   1685 Play    1699 Play   30119 en-US_chunk0.mp3 1 0 1
+       4661.1   1685 Play    1699 Play   30119 en-US_chunk0.mp3 1 0 1
+       4681.6   1749 Play    1751 Play   30119 en-US_chunk0.mp3 1 0 1
+       4701.1   1749 Play    1751 Play   30119 en-US_chunk0.mp3 1 0 1
+       4721.1   1793 Play    1777 Play   30119 en-US_chunk0.mp3 1 0 1
+       4741.5   1793 Play    1777 Play   30119 en-US_chunk0.mp3 1 0 1
+       4760.4   1793 Play    1777 Play   30119 en-US_chunk0.mp3 1 0 1
+       4781.6   1835 Play    1829 Play   30119 en-US_chunk0.mp3 1 0 1
+       4800.9   1835 Play    1829 Play   30119 en-US_chunk0.mp3 1 0 1
+       4820.7   1898 Play    1881 Play   30119 en-US_chunk0.mp3 1 0 1
+       4840.4   1898 Play    1881 Play   30119 en-US_chunk0.mp3 1 0 1
+       4860.5   1898 Play    1881 Play   30119 en-US_chunk0.mp3 1 0 1
+       4881.0   1941 Play    1934 Play   30119 en-US_chunk0.mp3 1 0 1
+       4900.9   1941 Play    1934 Play   30119 en-US_chunk0.mp3 1 0 1
+       4920.6   2005 Play    1986 Play   30119 en-US_chunk0.mp3 1 0 1
+       4941.2   2005 Play    1986 Play   30119 en-US_chunk0.mp3 1 0 1
+       4961.1   2005 Play    1986 Play   30119 en-US_chunk0.mp3 1 0 1
+       4981.3   2048 Play    2038 Play   30119 en-US_chunk0.mp3 1 0 1
+       5001.1   2048 Play    2038 Play   30119 en-US_chunk0.mp3 1 0 1
+       5020.5   2090 Play    2090 Play   30119 en-US_chunk0.mp3 1 0 1
+       5040.4   2090 Play    2090 Play   30119 en-US_chunk0.mp3 1 0 1
+       5061.4   2090 Play    2090 Play   30119 en-US_chunk0.mp3 1 0 1
+       5080.7   2154 Play    2143 Play   30119 en-US_chunk0.mp3 1 0 1
+       5100.5   2154 Play    2143 Play   30119 en-US_chunk0.mp3 1 0 1
+       5121.2   2197 Play    2195 Play   30119 en-US_chunk0.mp3 1 0 1
+       5140.5   2197 Play    2195 Play   30119 en-US_chunk0.mp3 1 0 1
+       5160.3   2197 Play    2195 Play   30119 en-US_chunk0.mp3 1 0 1
+       5180.9   2240 Play    2247 Play   30119 en-US_chunk0.mp3 1 0 1
+       5200.7   2240 Play    2247 Play   30119 en-US_chunk0.mp3 1 0 1
+       5220.4   2304 Play    2299 Play   30119 en-US_chunk0.mp3 1 0 1
+       5240.5   2304 Play    2299 Play   30119 en-US_chunk0.mp3 1 0 1
+       5261.3   2304 Play    2299 Play   30119 en-US_chunk0.mp3 1 0 1
+       5281.1   2346 Play    2352 Play   30119 en-US_chunk0.mp3 1 0 1
+       5301.1   2346 Play    2352 Play   30119 en-US_chunk0.mp3 1 0 1
+       5321.0   2389 Play    2378 Play   30119 en-US_chunk0.mp3 1 0 1
+       5340.7   2389 Play    2378 Play   30119 en-US_chunk0.mp3 1 0 1
+       5360.8   2389 Play    2378 Play   30119 en-US_chunk0.mp3 1 0 1
+       5381.2   2453 Play    2430 Play   30119 en-US_chunk0.mp3 1 0 1
+       5400.3   2453 Play    2430 Play   30119 en-US_chunk0.mp3 1 0 1
+       5420.5   2496 Play    2482 Play   30119 en-US_chunk0.mp3 1 0 1
+       5440.5   2496 Play    2482 Play   30119 en-US_chunk0.mp3 1 0 1
+       5460.4   2496 Play    2482 Play   30119 en-US_chunk0.mp3 1 0 1
+       5480.4   2544 Play    2534 Play   30119 en-US_chunk0.mp3 1 0 1
+       5500.5   2544 Play    2534 Play   30119 en-US_chunk0.mp3 1 0 1
+       5520.3   2602 Play    2587 Play   30119 en-US_chunk0.mp3 1 0 1
+       5541.7   2602 Play    2587 Play   30119 en-US_chunk0.mp3 1 0 1
+       5561.1   2602 Play    2587 Play   30119 en-US_chunk0.mp3 1 0 1
+       5580.8   2645 Play    2639 Play   30119 en-US_chunk0.mp3 1 0 1
+       5600.6   2645 Play    2639 Play   30119 en-US_chunk0.mp3 1 0 1
+       5621.0   2688 Play    2691 Play   30119 en-US_chunk0.mp3 1 0 1
+       5640.7   2688 Play    2691 Play   30119 en-US_chunk0.mp3 1 0 1
+       5660.8   2688 Play    2691 Play   30119 en-US_chunk0.mp3 1 0 1
+       5680.9   2752 Play    2743 Play   30119 en-US_chunk0.mp3 1 0 1
+       5701.3   2752 Play    2743 Play   30119 en-US_chunk0.mp3 1 0 1
+       5720.9   2794 Play    2796 Play   30119 en-US_chunk0.mp3 1 0 1
+       5741.0   2794 Play    2796 Play   30119 en-US_chunk0.mp3 1 0 1
+       5760.3   2794 Play    2796 Play   30119 en-US_chunk0.mp3 1 0 1
+       5780.9   2837 Play    2848 Play   30119 en-US_chunk0.mp3 1 0 1
+       5801.1   2837 Play    2848 Play   30119 en-US_chunk0.mp3 1 0 1
+       5820.3   2901 Play    2900 Play   30119 en-US_chunk0.mp3 1 0 1
+       5840.5   2901 Play    2900 Play   30119 en-US_chunk0.mp3 1 0 1
+       5861.2   2901 Play    2900 Play   30119 en-US_chunk0.mp3 1 0 1
+       5880.9   2944 Play    2952 Play   30119 en-US.mp3 0 0 0
+       5900.9   2944 Play    2952 Play   30119 en-US.mp3 0 0 0
+       5922.4   2944 Play    2952 Play   30119 en-US.mp3 0 0 0
+       5940.6   3008 Play    3005 Play   30119 en-US.mp3 0 0 0
+       5961.1   3008 Play    3005 Play   30119 en-US.mp3 0 0 0
+       5980.7   3008 Play    3005 Play   30119 en-US.mp3 0 0 0
+       6000.8   3072 Play    3057 Play   30119 en-US.mp3 0 0 0
+       6020.3   3072 Play    3057 Play   30119 en-US.mp3 0 0 0
+       6040.6   3114 Play    3109 Play   30119 en-US.mp3 0 0 0
+       6061.0   3114 Play    3109 Play   30119 en-US.mp3 0 0 0
+       6081.0   3114 Play    3109 Play   30119 en-US.mp3 0 0 0
+       6100.5   3157 Play    3135 Play   30119 en-US.mp3 0 0 0
+       6120.9   3157 Play    3135 Play   30119 en-US.mp3 0 0 0
+       6141.4   3221 Play    3188 Play   30119 en-US.mp3 0 0 0
+       6161.0   3221 Play    3188 Play   30119 en-US.mp3 0 0 0
+       6180.9   3221 Play    3188 Play   30119 en-US.mp3 0 0 0
+       6200.9   3264 Play    3240 Play   30119 en-US.mp3 0 0 0
+       6220.4   3264 Play    3240 Play   30119 en-US.mp3 0 0 0
+       6241.1   3306 Play    3292 Play   30119 en-US.mp3 0 0 0
+       6261.0   3306 Play    3292 Play   30119 en-US.mp3 0 0 0
+       6280.8   3306 Play    3292 Play   30119 en-US.mp3 0 0 0
+       6300.7   3370 Play    3344 Play   30119 en-US.mp3 0 0 0
+       6320.7   3370 Play    3344 Play   30119 en-US.mp3 0 0 0
+       6340.5   3413 Play    3423 Play   30119 en-US.mp3 0 0 0
+       6360.5   3413 Play    3423 Play   30119 en-US.mp3 0 0 0
+       6519.3   3413 Play    3423 Play   30119 en-US.mp3 0 0 0
+       6520.5   3605 Play    3605 Play   30119 en-US.mp3 0 0 0
+       6540.6   3605 Play    3605 Play   30119 en-US.mp3 0 0 0
+       6560.3   3605 Play    3605 Play   30119 en-US.mp3 0 0 0
+       6581.1   3605 Play    3605 Play   30119 en-US.mp3 0 0 0
+       6600.4   3670 Play    3658 Play   30119 en-US.mp3 0 0 0
+       6620.4   3670 Play    3658 Play   30119 en-US.mp3 0 0 0
+       6641.2   3712 Play    3710 Play   30119 en-US.mp3 0 0 0
+       6661.0   3712 Play    3710 Play   30119 en-US.mp3 0 0 0
+       6681.2   3712 Play    3710 Play   30119 en-US.mp3 0 0 0
+       6701.1   3754 Play    3762 Play   30119 en-US.mp3 0 0 0
+       6720.6   3754 Play    3762 Play   30119 en-US.mp3 0 0 0
+       6740.8   3818 Play    3814 Play   30119 en-US.mp3 0 0 0
+       6760.4   3818 Play    3814 Play   30119 en-US.mp3 0 0 0
+       6780.6   3818 Play    3814 Play   30119 en-US.mp3 0 0 0
+       6800.7   3861 Play    3867 Play   30119 en-US.mp3 0 0 0
+       6820.9   3861 Play    3867 Play   30119 en-US.mp3 0 0 0
+       6840.5   3920 Play    3919 Play   30119 en-US.mp3 0 0 0
+       6860.4   3920 Play    3919 Play   30119 en-US.mp3 0 0 0
+       6883.0   3920 Play    3919 Play   30119 en-US.mp3 0 0 0
+       6900.8   3968 Play    3971 Play   30119 en-US.mp3 0 0 0
+       6920.7   3968 Play    3971 Play   30119 en-US.mp3 0 0 0
+       6941.0   4010 Play    4023 Play   30119 en-US.mp3 0 0 0
+       6960.3   4010 Play    4023 Play   30119 en-US.mp3 0 0 0
+       6980.8   4010 Play    4023 Play   30119 en-US.mp3 0 0 0
+       7001.0   4053 Play    4050 Play   30119 en-US.mp3 0 0 0
+       7020.2   4053 Play    4050 Play   30119 en-US.mp3 0 0 0
+       7040.6   4117 Play    4102 Play   30119 en-US.mp3 0 0 0
+       7060.7   4117 Play    4102 Play   30119 en-US.mp3 0 0 0
+       7080.2   4117 Play    4102 Play   30119 en-US.mp3 0 0 0
+       7101.1   4170 Play    4154 Play   30119 en-US.mp3 0 0 0
+       7120.6   4170 Play    4154 Play   30119 en-US.mp3 0 0 0
+       7141.8   4212 Play    4206 Play   30119 en-US.mp3 0 0 0
+       7160.6   4212 Play    4206 Play   30119 en-US.mp3 0 0 0
+       7180.8   4212 Play    4206 Play   30119 en-US.mp3 0 0 0
+       7200.5   4266 Play    4259 Play   30119 en-US.mp3 0 0 0
+       7220.6   4266 Play    4259 Play   30119 en-US.mp3 0 0 0
+       7241.1   4309 Play    4311 Play   30119 en-US.mp3 0 0 0
+       7261.1   4309 Play    4311 Play   30119 en-US.mp3 0 0 0
+       7280.7   4309 Play    4311 Play   30119 en-US.mp3 0 0 0
+       7300.7   4373 Play    4363 Play   30119 en-US.mp3 0 0 0
+       7321.1   4373 Play    4363 Play   30119 en-US.mp3 0 0 0
+       7341.1   4421 Play    4415 Play   30119 en-US.mp3 0 0 0
+       7361.1   4421 Play    4415 Play   30119 en-US.mp3 0 0 0
+       7380.9   4421 Play    4415 Play   30119 en-US.mp3 0 0 0
+       7400.8   4462 Play    4468 Play   30119 en-US.mp3 0 0 0
+       7420.9   4462 Play    4468 Play   30119 en-US.mp3 0 0 0
+       7440.3   4522 Play    4520 Play   30119 en-US.mp3 0 0 0
+       7461.3   4522 Play    4520 Play   30119 en-US.mp3 0 0 0
+       7480.8   4522 Play    4520 Play   30119 en-US.mp3 0 0 0
+       7500.4   4565 Play    4572 Play   30119 en-US.mp3 0 0 0
+       7520.7   4565 Play    4572 Play   30119 en-US.mp3 0 0 0
+       7541.2   4608 Play    4598 Play   30119 en-US.mp3 0 0 0
+       7561.1   4608 Play    4598 Play   30119 en-US.mp3 0 0 0
+       7580.9   4608 Play    4598 Play   30119 en-US.mp3 0 0 0
+       7601.0   4672 Play    4650 Play   30119 en-US.mp3 0 0 0
+       7620.9   4672 Play    4650 Play   30119 en-US.mp3 0 0 0
+       7640.5   4714 Play    4703 Play   30119 en-US.mp3 0 0 0
+       7661.2   4714 Play    4703 Play   30119 en-US.mp3 0 0 0
+       7680.7   4714 Play    4703 Play   30119 en-US.mp3 0 0 0
+       7701.1   4757 Play    4755 Play   30119 en-US.mp3 0 0 0
+       7720.9   4757 Play    4755 Play   30119 en-US.mp3 0 0 0
+       7740.3   4821 Play    4807 Play   30119 en-US.mp3 0 0 0
+       7760.7   4821 Play    4807 Play   30119 en-US.mp3 0 0 0
+       7780.5   4821 Play    4807 Play   30119 en-US.mp3 0 0 0
+       7800.9   4864 Play    4859 Play   30119 en-US.mp3 0 0 0
+       7820.9   4864 Play    4859 Play   30119 en-US.mp3 0 0 0
+       7841.7   4921 Play    4912 Play   30119 en-US.mp3 0 0 0
+       7861.3   4921 Play    4912 Play   30119 en-US.mp3 0 0 0
+       7880.4   4921 Play    4912 Play   30119 en-US.mp3 0 0 0
+       7900.6   4970 Play    4964 Play   30119 en-US.mp3 0 0 0
+       7921.1   4970 Play    4964 Play   30119 en-US.mp3 0 0 0
+       7940.8   5013 Play    5016 Play   30119 en-US.mp3 0 0 0
+       7960.9   5013 Play    5016 Play   30119 en-US.mp3 0 0 0
+       7981.1   5013 Play    5016 Play   30119 en-US.mp3 0 0 0
+       8001.6   5056 Play    5068 Play   30119 en-US.mp3 0 0 0
+       8021.0   5056 Play    5068 Play   30119 en-US.mp3 0 0 0
+       8040.3   5120 Play    5121 Play   30119 en-US.mp3 0 0 0
+       8061.5   5120 Play    5121 Play   30119 en-US.mp3 0 0 0
+       8080.5   5120 Play    5121 Play   30119 en-US.mp3 0 0 0
+       8101.1   5171 Play    5173 Play   30119 en-US.mp3 0 0 0
+       8120.5   5171 Play    5173 Play   30119 en-US.mp3 0 0 0
+       8140.3   5213 Play    5199 Play   30119 en-US.mp3 0 0 0
+       8161.0   5213 Play    5199 Play   30119 en-US.mp3 0 0 0
+       8180.4   5213 Play    5199 Play   30119 en-US.mp3 0 0 0
+       8200.4   5269 Play    5251 Play   30119 en-US.mp3 0 0 0
+       8221.1   5269 Play    5251 Play   30119 en-US.mp3 0 0 0
+       8240.8   5312 Play    5303 Play   30119 en-US.mp3 0 0 0
+       8260.6   5312 Play    5303 Play   30119 en-US.mp3 0 0 0
+       8280.9   5312 Play    5303 Play   30119 en-US.mp3 0 0 0
+       8300.8   5354 Play    5356 Play   30119 en-US.mp3 0 0 0
+       8321.2   5354 Play    5356 Play   30119 en-US.mp3 0 0 0
+       8340.3   5422 Play    5408 Play   30119 en-US.mp3 0 0 0
+       8361.1   5422 Play    5408 Play   30119 en-US.mp3 0 0 0
+       8380.6   5422 Play    5408 Play   30119 en-US.mp3 0 0 0
+       8400.7   5463 Play    5460 Play   30119 en-US.mp3 0 0 0
+       8421.1   5463 Play    5460 Play   30119 en-US.mp3 0 0 0
+       8440.7   5505 Play    5512 Play   30119 en-US.mp3 0 0 0
+       8460.8   5505 Play    5512 Play   30119 en-US.mp3 0 0 0
+       8481.2   5505 Play    5512 Play   30119 en-US.mp3 0 0 0
+       8501.5   5568 Play    5565 Play   30119 en-US.mp3 0 0 0
+       8520.5   5568 Play    5565 Play   30119 en-US.mp3 0 0 0
+       8541.1   5610 Play    5617 Play   30119 en-US.mp3 0 0 0
+       8560.7   5610 Play    5617 Play   30119 en-US.mp3 0 0 0
+       8580.6   5610 Play    5617 Play   30119 en-US.mp3 0 0 0
+       8601.1   5672 Play    5669 Play   30119 en-US.mp3 0 0 0
+       8621.0   5672 Play    5669 Play   30119 en-US.mp3 0 0 0
+       8641.0   5717 Play    5721 Play   30119 en-US.mp3 0 0 0
+       8660.4   5717 Play    5721 Play   30119 en-US.mp3 0 0 0
+       8680.2   5717 Play    5721 Play   30119 en-US.mp3 0 0 0
+       8701.7   5760 Play    5774 Play   30119 en-US.mp3 0 0 0
+       8720.6   5760 Play    5774 Play   30119 en-US.mp3 0 0 0
+       8740.3   5824 Play    5800 Play   30119 en-US.mp3 0 0 0
+       8760.6   5824 Play    5800 Play   30119 en-US.mp3 0 0 0
+       8780.6   5824 Play    5800 Play   30119 en-US.mp3 0 0 0
+       8800.3   5866 Play    5852 Play   30119 en-US.mp3 0 0 0
+       8820.6   5866 Play    5852 Play   30119 en-US.mp3 0 0 0
+       8840.4   5922 Play    5904 Play   30119 en-US.mp3 0 0 0
+       8860.6   5922 Play    5904 Play   30119 en-US.mp3 0 0 0
+       9018.9   5922 Play    5904 Play   30119 en-US.mp3 0 0 0
+       9020.7   6101 Play    6087 Play   30119 en-US.mp3 0 0 0
+       9040.2   6122 Play    6113 Play   30119 en-US.mp3 0 0 0
+       9061.2   6122 Play    6113 Play   30119 en-US.mp3 0 0 0
+       9080.9   6122 Play    6113 Play   30119 en-US.mp3 0 0 0
+       9100.5   6172 Play    6165 Play   30119 en-US.mp3 0 0 0
+       9121.1   6172 Play    6165 Play   30119 en-US.mp3 0 0 0
+       9140.5   6214 Play    6218 Play   30119 en-US.mp3 0 0 0
+       9161.1   6214 Play    6218 Play   30119 en-US.mp3 0 0 0
+       9180.5   6214 Play    6218 Play   30119 en-US.mp3 0 0 0
+       9200.8   6272 Play    6270 Play   30119 en-US.mp3 0 0 0
+       9220.6   6272 Play    6270 Play   30119 en-US.mp3 0 0 0
+       9241.0   6314 Play    6322 Play   30119 en-US.mp3 0 0 0
+       9261.1   6314 Play    6322 Play   30119 en-US.mp3 0 0 0
+       9280.5   6314 Play    6322 Play   30119 en-US.mp3 0 0 0
+       9300.4   6357 Play    6348 Play   30119 en-US.mp3 0 0 0
+       9320.6   6357 Play    6348 Play   30119 en-US.mp3 0 0 0
+       9340.8   6423 Play    6401 Play   30119 en-US.mp3 0 0 0
+       9361.0   6423 Play    6401 Play   30119 en-US.mp3 0 0 0
+       9381.4   6423 Play    6401 Play   30119 en-US.mp3 0 0 0
+       9400.8   6464 Play    6453 Play   30119 en-US.mp3 0 0 0
+       9421.0   6464 Play    6453 Play   30119 en-US.mp3 0 0 0
+       9441.2   6506 Play    6505 Play   30119 en-US.mp3 0 0 0
+       9460.6   6506 Play    6505 Play   30119 en-US.mp3 0 0 0
+       9480.6   6506 Play    6505 Play   30119 en-US.mp3 0 0 0
+       9500.6   6570 Play    6557 Play   30119 en-US.mp3 0 0 0
+       9520.8   6570 Play    6557 Play   30119 en-US.mp3 0 0 0
+       9541.7   6613 Play    6610 Play   30119 en-US.mp3 0 0 0
+       9560.4   6613 Play    6610 Play   30119 en-US.mp3 0 0 0
+       9581.0   6613 Play    6610 Play   30119 en-US.mp3 0 0 0
+       9601.2   6656 Play    6662 Play   30119 en-US.mp3 0 0 0
+       9621.0   6656 Play    6662 Play   30119 en-US.mp3 0 0 0
+       9641.0   6720 Play    6714 Play   30119 en-US.mp3 0 0 0
+       9661.0   6720 Play    6714 Play   30119 en-US.mp3 0 0 0
+       9681.0   6720 Play    6714 Play   30119 en-US.mp3 0 0 0
+       9700.8   6762 Play    6766 Play   30119 en-US.mp3 0 0 0
+       9720.9   6762 Play    6766 Play   30119 en-US.mp3 0 0 0
+       9740.6   6805 Play    6819 Play   30119 en-US.mp3 0 0 0
+       9761.0   6805 Play    6819 Play   30119 en-US.mp3 0 0 0
+       9781.0   6805 Play    6819 Play   30119 en-US.mp3 0 0 0
+       9801.0   6869 Play    6871 Play   30119 en-US.mp3 0 0 0
+       9820.7   6869 Play    6871 Play   30119 en-US.mp3 0 0 0
+       9840.2   6923 Play    6923 Play   30119 en-US.mp3 0 0 0
+       9860.8   6923 Play    6923 Play   30119 en-US.mp3 0 0 0
+       9880.8   6923 Play    6923 Play   30119 en-US.mp3 0 0 0
+       9900.6   6965 Play    6949 Play   30119 en-US.mp3 0 0 0
+       9920.4   6965 Play    6949 Play   30119 en-US.mp3 0 0 0
+       9940.8   7018 Play    7001 Play   30119 en-US.mp3 0 0 0
+       9960.6   7018 Play    7001 Play   30119 en-US.mp3 0 0 0
+       9980.8   7018 Play    7001 Play   30119 en-US.mp3 0 0 0
+      10000.8   7061 Play    7054 Play   30119 en-US.mp3 0 0 0
+      10020.4   7061 Play    7054 Play   30119 en-US.mp3 0 0 0
+      10040.6   7104 Play    7106 Play   30119 en-US.mp3 0 0 0
+      10060.6   7104 Play    7106 Play   30119 en-US.mp3 0 0 0
+      10081.2   7104 Play    7106 Play   30119 en-US.mp3 0 0 0
+      10100.9   7173 Play    7158 Play   30119 en-US.mp3 0 0 0
+      10121.1   7173 Play    7158 Play   30119 en-US.mp3 0 0 0
+      10140.5   7215 Play    7210 Play   30119 en-US.mp3 0 0 0[mp3float @ 0000012342CF4E80] Could not update timestamps for skipped samples.
+[mp3float @ 0000012342CF4E80] Could not update timestamps for skipped samples.
+
+      10160.7   7215 Play    7210 Play   30119 en-US.mp3 0 0 0
+      10180.5   7215 Play    7210 Play   30119 en-US.mp3 0 0 0
+      10201.1   7257 Play    7263 Play   30119 en-US.mp3 0 0 0
+      10221.7   7257 Play    7263 Play   30119 en-US.mp3 0 0 0
+      10240.9   7317 Play    7315 Play   30119 en-US.mp3 0 0 0
+      10260.5   7317 Play    7315 Play   30119 en-US.mp3 0 0 0
+      10281.1   7317 Play    7315 Play   30119 en-US.mp3 0 0 0
+      10300.5   7360 Play    7367 Play   30119 en-US.mp3 0 0 0
+      10320.5   7360 Play    7367 Play   30119 en-US.mp3 0 0 0
+      10341.5   7402 Play    7419 Play   30119 en-US.mp3 0 0 0
+      10360.9   7402 Play    7419 Play   30119 en-US.mp3 0 0 0
+      10380.8   7402 Play    7419 Play   30119 en-US.mp3 0 0 0
+      10400.7   7466 Play    7472 Play   30119 en-US.mp3 0 0 0
+      10420.9   7466 Play    7472 Play   30119 en-US.mp3 0 0 0
+      10440.8   7509 Play    7498 Play   30119 en-US.mp3 0 0 0
+      10461.1   7509 Play    7498 Play   30119 en-US.mp3 0 0 0
+      10481.0   7509 Play    7498 Play   30119 en-US.mp3 0 0 0
+      10500.6   7573 Play    7550 Play   30119 en-US.mp3 0 0 0
+      10520.2   7573 Play    7550 Play   30119 en-US.mp3 0 0 0
+      10540.4   7616 Play    7602 Play   30119 en-US.mp3 0 0 0
+      10560.6   7616 Play    7602 Play   30119 en-US.mp3 0 0 0
+      10580.5   7616 Play    7602 Play   30119 en-US.mp3 0 0 0
+      10601.0   7658 Play    7654 Play   30119 en-US.mp3 0 0 0
+      10621.1   7658 Play    7654 Play   30119 en-US.mp3 0 0 0
+      10640.8   7722 Play    7707 Play   30119 en-US.mp3 0 0 0
+      10660.4   7722 Play    7707 Play   30119 en-US.mp3 0 0 0
+      10680.9   7722 Play    7707 Play   30119 en-US.mp3 0 0 0
+      10700.3   7765 Play    7759 Play   30119 en-US.mp3 0 0 0
+      10720.8   7765 Play    7759 Play   30119 en-US.mp3 0 0 0
+      10741.0   7808 Play    7811 Play   30119 en-US.mp3 0 0 0
+      10760.7   7808 Play    7811 Play   30119 en-US.mp3 0 0 0
+      10781.1   7808 Play    7811 Play   30119 en-US.mp3 0 0 0
+      10800.9   7872 Play    7863 Play   30119 en-US.mp3 0 0 0
+      10821.1   7872 Play    7863 Play   30119 en-US.mp3 0 0 0
+      10841.0   7914 Play    7916 Play   30119 en-US.mp3 0 0 0
+      10860.3   7914 Play    7916 Play   30119 en-US.mp3 0 0 0
+      10880.8   7914 Play    7916 Play   30119 en-US.mp3 0 0 0
+      10901.2   7966 Play    7968 Play   30119 en-US.mp3 0 0 0
+      10921.7   7966 Play    7968 Play   30119 en-US.mp3 0 0 0
+      10940.5   8021 Play    8020 Play   30119 en-US.mp3 0 0 0
+      10961.2   8021 Play    8020 Play   30119 en-US.mp3 0 0 0
+      10980.2   8021 Play    8020 Play   30119 en-US.mp3 0 0 0
+      11001.0   8064 Play    8072 Play   30119 en-US.mp3 0 0 0
+      11020.8   8064 Play    8072 Play   30119 en-US.mp3 0 0 0
+      11041.2   8106 Play    8099 Play   30119 en-US.mp3 0 0 0
+      11061.1   8106 Play    8099 Play   30119 en-US.mp3 0 0 0
+      11081.0   8106 Play    8099 Play   30119 en-US.mp3 0 0 0
+      11100.5   8170 Play    8151 Play   30119 en-US.mp3 0 0 0
+      11121.5   8170 Play    8151 Play   30119 en-US.mp3 0 0 0
+      11140.5   8216 Play    8203 Play   30119 en-US.mp3 0 0 0
+      11160.8   8216 Play    8203 Play   30119 en-US.mp3 0 0 0
+      11180.2   8216 Play    8203 Play   30119 en-US.mp3 0 0 0
+      11200.4   8258 Play    8255 Play   30119 en-US.mp3 0 0 0
+      11220.6   8258 Play    8255 Play   30119 en-US.mp3 0 0 0
+      11240.3   8320 Play    8308 Play   30119 en-US.mp3 0 0 0
+      11260.5   8320 Play    8308 Play   30119 en-US.mp3 0 0 0
+      11281.1   8320 Play    8308 Play   30119 en-US.mp3 0 0 0
+      11300.7   8362 Play    8360 Play   30119 en-US.mp3 0 0 0
+      11321.2   8362 Play    8360 Play   30119 en-US.mp3 0 0 0
+      11340.7   8405 Play    8412 Play   30119 en-US.mp3 0 0 0
+      11360.7   8405 Play    8412 Play   30119 en-US.mp3 0 0 0
+      11381.1   8405 Play    8412 Play   30119 en-US.mp3 0 0 0
+      11400.6   8469 Play    8464 Play   30119 en-US.mp3 0 0 0
+      11420.4   8469 Play    8464 Play   30119 en-US.mp3 0 0 0
+      11440.4   8512 Play    8516 Play   30119 en-US.mp3 0 0 0
+      11461.1   8512 Play    8516 Play   30119 en-US.mp3 0 0 0
+      11481.3   8512 Play    8516 Play   30119 en-US.mp3 0 0 0
+      11500.9   8554 Play    8569 Play   30119 en-US.mp3 0 0 0
+      11520.2   8554 Play    8569 Play   30119 en-US.mp3 0 0 0
+      11540.8   8618 Play    8621 Play   30119 en-US.mp3 0 0 0
+      11561.0   8618 Play    8621 Play   30119 en-US.mp3 0 0 0
+      11581.0   8618 Play    8621 Play   30119 en-US.mp3 0 0 0
+      11601.6   8661 Play    8673 Play   30119 en-US.mp3 0 0 0
+      11621.1   8661 Play    8673 Play   30119 en-US.mp3 0 0 0
+      11641.3   8717 Play    8699 Play   30119 en-US.mp3 0 0 0
+      11661.1   8717 Play    8699 Play   30119 en-US.mp3 0 0 0
+      11681.2   8717 Play    8699 Play   30119 en-US.mp3 0 0 0
+      11701.1   8768 Play    8752 Play   30119 en-US.mp3 0 0 0
+      11721.0   8768 Play    8752 Play   30119 en-US.mp3 0 0 0
+      11740.9   8810 Play    8804 Play   30119 en-US.mp3 0 0 0
+      11760.5   8810 Play    8804 Play   30119 en-US.mp3 0 0 0
+      11780.6   8810 Play    8804 Play   30119 en-US.mp3 0 0 0
+      11800.2   8853 Play    8856 Play   30119 en-US.mp3 0 0 0
+      11821.1   8853 Play    8856 Play   30119 en-US.mp3 0 0 0
+      11840.6   8917 Play    8908 Play   30119 en-US.mp3 0 0 0
+      11860.6   8917 Play    8908 Play   30119 en-US.mp3 0 0 0
+[P] screenshots:
+       3567.1 00_chunk0_playing.png
+       6519.2 01_after_handoff_0.5s.png
+       9018.8 02_after_handoff_3s.png
+      12028.0 03_final.png
+[Q] metrics:
+    chunk0 received at 2931.2 ms; first audio Playing at 2943.4 ms (+12.3 ms)
+    video never paused waiting for chunk1
+    handoff at 5876.5 ms: video=2944 old_audio=2952 new_audio=3000 -> 2952 after handoff (new - old = +0 ms) en-US_chunk0.mp3 -> en-US.mp3
+    samples within [-1 s, +2 s] of handoff: 144, with audio or video not Playing: 0
+    audio - video after handoff: min=-33 max=17 mean=-4.2 ms (n=273)

@@ -1,0 +1,20 @@
+# script  : src/test/verify/run_perf_probe.py  (sha256 d116148ff0c317fe)
+# args    : src/test/video/pixel_moving_on/e2e_stego.mp4 src/test/video/pixel_moving_on/perf_probe_fix --runs 5
+# commit  : 52eade37a8d192a9661a3809d549f6702e13d7c1  (src/ has uncommitted changes)
+# untracked .py in src/ (not part of commit): src/test/verify/run_perf_probe.py, src/test/verify/summarize_probe.py
+# run at  : 2026-12-20 17:39:54 +0800  host=DESKTOP-13ULE11
+# env     : python=3.13.2 numpy=2.4.2 ffmpeg=ffmpeg-win-x86_64-v7.1.exe
+# power   : 電源配置 GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (平衡)
+# stego   : src/test/video/pixel_moving_on/e2e_stego.mp4
+run | chunk0(ms) | PRF-007 首次發聲 | PRF-008 影音差 | PRF-009 阻塞 (at) | PRF-010 跳躍 / Δ(A−V) | 啟動停頓 | 影片等待 chunk1 | log
+  1 |       1117 |            1218 |            45 |    290 (522) |      0 / -20    | startup    — |        0 | src/test/video/pixel_moving_on/perf_probe_fix/run_1/gui_probe_log.txt
+  2 |       1023 |            1118 |            34 |    259 (524) |      0 / -10    | startup    — |        0 | src/test/video/pixel_moving_on/perf_probe_fix/run_2/gui_probe_log.txt
+  3 |       1031 |            1136 |            82 |    262 (495) |      0 / -32    | startup    — |        0 | src/test/video/pixel_moving_on/perf_probe_fix/run_3/gui_probe_log.txt
+  4 |       1092 |            1196 |            26 |    269 (507) |      0 / 14     | startup    — |        0 | src/test/video/pixel_moving_on/perf_probe_fix/run_4/gui_probe_log.txt
+  5 |        997 |            1096 |            63 |    261 (504) |      0 / -31    | startup    — |        0 | src/test/video/pixel_moving_on/perf_probe_fix/run_5/gui_probe_log.txt
+
+項目 | 門檻 | 中位數 | 判定（中位數） | 未取得數值的次數
+PRF-007 | ≤ 5000 ms | 1136 ms | PASS | 0
+PRF-008 | ≤ 450 ms | 45 ms | PASS | 0
+PRF-009 | ≤ 200 ms | 262 ms | FAIL | 0
+PRF-010 | ≤ 100 ms | 20 ms | PASS | 0

@@ -618,7 +618,11 @@ def encode_video_multi(video_path, file_paths, output_path, chunked=True, initia
     ]
     if os.path.exists(temp_audio) and os.path.getsize(temp_audio) > 1024:
         ffmpeg_cmd.extend(['-i', temp_audio, '-c:a', 'copy'])
-    ffmpeg_cmd.extend(['-c:v', 'libx265', '-preset', 'ultrafast', '-x265-params', 'lossless=1', '-pix_fmt', 'yuv420p', '-tag:v', 'hvc1', output_path])
+    # DEF-008：先寫到同資料夾的暫存檔，全部 payload 寫入且 ffmpeg 正常結束後才改名為 output_path；
+    # 容量不足或中途失敗時刪除暫存檔，不留下看似正常、實際殘缺的 stego，也不覆蓋既有的同名檔。
+    out_root, out_ext = os.path.splitext(os.path.abspath(output_path))
+    partial_path = f"{out_root}.partial{out_ext or '.mp4'}"
+    ffmpeg_cmd.extend(['-c:v', 'libx265', '-preset', 'ultrafast', '-x265-params', 'lossless=1', '-pix_fmt', 'yuv420p', '-tag:v', 'hvc1', partial_path])
 
     process = subprocess.Popen(
         ffmpeg_cmd,
@@ -662,30 +666,57 @@ def encode_video_multi(video_path, file_paths, output_path, chunked=True, initia
     bit_idx = 0
     frame_count = 0
 
-    while True:
-        frame = read_queue.get()
-        if frame is None:
-            write_queue.put(None)
-            break
-        frame_count += 1
+    def remove_partial():
+        for _ in range(5):
+            try:
+                if os.path.exists(partial_path):
+                    os.remove(partial_path)
+                return
+            except OSError:
+                time.sleep(0.1)
 
-        if bit_idx < total_bits:
-            # Coltuc (TIP 2012) 低失真可逆變換：JPEG4 預測 + 2x2 脈絡分散 + skip-map
-            bit_idx, _used = coltuc_embed_frame(frame, Y_size, height, width, bits_array, bit_idx)
+    try:
+        while True:
+            frame = read_queue.get()
+            if frame is None:
+                write_queue.put(None)
+                break
+            frame_count += 1
 
-        write_queue.put(frame)
+            if bit_idx < total_bits:
+                # Coltuc (TIP 2012) 低失真可逆變換：JPEG4 預測 + 2x2 脈絡分散 + skip-map
+                bit_idx, _used = coltuc_embed_frame(frame, Y_size, height, width, bits_array, bit_idx)
 
-        if progress_callback and frame_count % 10 == 0:
-            progress_callback(frame_count, total_frames, bit_idx, total_bits)
+            write_queue.put(frame)
 
-        if frame_count % 30 == 0: 
-            print(f"  -> 已寫入 {frame_count} 幀, 進度 {bit_idx}/{total_bits} bits")
+            if progress_callback and frame_count % 10 == 0:
+                progress_callback(frame_count, total_frames, bit_idx, total_bits)
 
-    process.wait()
+            if frame_count % 30 == 0:
+                print(f"  -> 已寫入 {frame_count} 幀, 進度 {bit_idx}/{total_bits} bits")
 
-    if os.path.exists(temp_audio): os.remove(temp_audio)
+        process.wait()
+    except BaseException:
+        for p in (p_read, process):
+            try:
+                p.kill()
+            except Exception:
+                pass
+        write_queue.put(None)
+        process.wait()
+        remove_partial()
+        raise
+    finally:
+        if os.path.exists(temp_audio):
+            os.remove(temp_audio)
+
     if bit_idx < total_bits:
-        raise ValueError(f"💥 容量嚴重不足！還有 {total_bits - bit_idx} bits 未寫入。")
+        remove_partial()
+        raise ValueError(f"💥 容量嚴重不足！還有 {total_bits - bit_idx} bits 未寫入（未輸出檔案）。")
+    if process.returncode != 0:
+        remove_partial()
+        raise RuntimeError(f"💥 FFmpeg 無損編碼失敗（exit code {process.returncode}），未輸出檔案。")
+    os.replace(partial_path, output_path)
     print("🎉 多檔案編碼寫入無損影片成功！")
 
 # ==========================================

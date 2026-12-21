@@ -1,0 +1,12 @@
+# script  : src/test/verify/gen_zero_cap_long.py  (sha256 0cefbb8995cdac7f)
+# args    : src/test/video/synthetic src/test/video/pixel_moving_on/audio_de-DE.mp3 src/test/video/player_fallback/def009_long
+# commit  : d123da9b19d763059bb1a3f1b428e3bfeb0ec45e
+# run at  : 2026-12-21 00:49:41 +0800  host=DESKTOP-13ULE11
+# env     : python=3.13.2 numpy=2.4.2 ffmpeg=ffmpeg-win-x86_64-v7.1.exe
+# carrier: 240 frames; 0-1 shapes, 2-3 black, 4-239 shapes; sha256=422248f812520eeb907251d1442695a4bd0eba25b005aa53ae4eb07ee6f0a6c7
+# audio  : src/test/video/pixel_moving_on/audio_de-DE.mp3 sha256=0667ab7969aa92043fbbd5e329f7e1f29329c52dc8bf8ab03e65c2b766a7c872 size=724887
+[encode] 🎉 多檔案編碼寫入無損影片成功！
+[out] clean\zero_cap_long_stego.mp4  size=4465234  sha256=e8fc4b17225f449b600851144eb793ca8bcb387e5f0609e570e6ee0c0aa2791a
+[out] ext\zero_cap_long_stego.mp4  size=4465234  sha256=e8fc4b17225f449b600851144eb793ca8bcb387e5f0609e570e6ee0c0aa2791a
+[out] ext\zero_cap_long_stego_audio_xx.mp3  size=724887  sha256=0667ab7969aa92043fbbd5e329f7e1f29329c52dc8bf8ab03e65c2b766a7c872
+[out] h264_lossy\h264_lossy.mp4  size=311856  sha256=7efa8a8ced0d7e9e23fefe0ca07b1b3ae05256624da8fc15adbc19df747fc030

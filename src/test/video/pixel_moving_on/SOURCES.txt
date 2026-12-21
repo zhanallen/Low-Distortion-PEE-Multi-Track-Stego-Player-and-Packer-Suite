@@ -1,0 +1,12 @@
+Stand-in carrier for REQ-PRF-006~010 while the pixel_jimmy originals (cover.webm + 14 mp3, Google Drive) are not on this machine.
+Source: local copy produced earlier by MultiAudioDownloader, dist/downloads/Google Pixel 10 Moving on/ (files dated 2026-06-30).
+Local name            <- original file
+cover.webm            <- "Google Pixel 10 Moving on.webm" (AV1 1920x1080 23.98 fps, 30.07 s; sha256 in e2e_log.txt)
+audio_<lang>.mp3      <- "Google Pixel 10 Moving on_audio_<lang>.mp3" (21 tracks, MP3 44.1 kHz stereo 192 kb/s, 30.12 s)
+e2e_stego.mp4         <- produced by verify_e2e_pack.py (initial_sec=3.0, 117,457,176 bits payload)
+Content: Google advertisement (YouTube). Internal testing only; do not redistribute or publish frames/audio.
+Differs from pixel_jimmy: 21 tracks instead of 14; numbers are not directly comparable with pixel_jimmy logs.
+Logs: e2e_log.txt (pack + extract, SHA-256 per track), perf_probe/run_<k>/gui_probe_log.txt, perf_probe/summary.txt.
+Reproduce (from repo root, with .venv):
+  .venv\Scripts\python.exe src/test/verify/verify_e2e_pack.py src/test/video/pixel_moving_on > src/test/video/pixel_moving_on/e2e_log.txt
+  .venv\Scripts\python.exe src/test/verify/run_perf_probe.py src/test/video/pixel_moving_on/e2e_stego.mp4 src/test/video/pixel_moving_on/perf_probe --runs 5

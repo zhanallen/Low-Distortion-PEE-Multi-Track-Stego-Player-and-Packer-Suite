@@ -1,0 +1,66 @@
+# 手動 GUI 測試紀錄（桌面操作代測）
+# 執行者 : Claude（Claude Code 桌面操作，受 zhanallen 委託；人耳項目未執行）
+# 日期   : 2026-12-21
+# commit : de811a468c285b59b7d713a757a5d2762788caa5（main ef0bc70 + DEFECT_LOG 文件修改；src/ 與 main 相同）
+# 平台   : Windows 11 Pro 26300、i7-12700K、Python 3.13.2（.venv）、PySide6 6.11.1
+# 素材   : src/test/video/pixel_moving_on/（cover.webm、21 支 audio_*.mp3、e2e_stego.mp4）
+#          e2e_stego.mp4 由 verify_e2e_pack.py 於 de811a4 重新產生：[RESULT] PASS，
+#          sha256 d0404f585076d5c3de9411bdaee11e438d98378706c1871f0bc13ac90758db07（LDPEE_CHUNK_V1）
+# 證據   : 以螢幕截圖目視判讀（截圖未入庫）；可自動化的部分另見同資料夾的 *_log.txt
+#
+# 符號：PASS／FAIL／PARTIAL／N/A
+
+== StegoPacker（python src/embed_app.py，console 重導至檔案）==
+[PCK-007] 未選載體按 START PACKING → Warning「請先選擇載體影片。Please select a carrier video first!」 PASS
+[PCK-001] 載體點擊區 → 檔案對話框輸入 cover.webm → 顯示 cover.webm、CAPACITY 40.89 MB；
+          輸出位置自動帶入 ...\pixel_moving_on\cover_stego.mp4                                  PASS
+[PCK-001] 再開載體對話框後按 Esc 取消 → 載體、音軌、輸出路徑皆不變                              PASS
+[PCK-002] GUI 容量 40.89 MB ＝ estimate_capacity() 42,880,912 B（MiB 顯示）                        PASS
+[PCK-007] 有載體、無音軌按 START → Warning「請至少加入一條要藏入的音軌。Please add at least one audio track to hide!」 PASS
+[PCK-007] 缺輸出路徑：輸出路徑隨載體自動產生，GUI 上無法清空 → 無法觸發                             N/A
+[PCK-003] 多選加入 audio_de-DE、audio_en → 2 TRACKS，1.34 / 40.89 MB · 3.3%                         PASS
+[PCK-003] 再次多選 audio_de-DE（重複）＋ audio_it → 只新增 it，3 TRACKS                              PASS
+[PCK-004] 選第 3 軌按「移除」→ 2 TRACKS；按「清空」→ 0 TRACKS、0.00 MB · 0.0%（無確認對話框）       PASS
+[PCK-012] 「另存新檔」改為 src\test\video\packer\gui_out\gui_pack_stego.mp4 → 輸出欄更新            PASS
+[PCK-010] START（2 軌、cover.webm 721 幀）→ 進度「封裝影格中… 150 / 721 (20%)」，按鈕變 PACKING… 並停用；
+          封裝中拖動視窗可正常移動                                                                 PASS
+[PCK-011] 完成 → Success「無損隱寫影片已成功產生！Lossless stego video successfully generated!」並列儲存位置；
+          狀態列「封裝完成 → gui_pack_stego.mp4」                                                   PASS（成功路徑）
+          產出檔以 decode_video_multi 擷取：audio_de-DE、audio_en 的 SHA-256 皆與原檔相同
+          封裝中失敗的對話框未觸發                                                                 （失敗路徑未測）
+[PCK-005] 載體改 synthetic_shapes_1920x1080_24f.y4m（CAPACITY 1.36 MB）、2 軌 1.34 MB → 98.7% 綠色      PASS
+[PCK-005] 加入 14 軌（de-DE、en 重複被忽略）→「9.34 / 1.36 MB · 685.9% 超出！」紅字、紅色進度條       PASS
+[PCK-002] 超量時 START PACKING 仍為可按狀態（未停用），按下後才以對話框阻擋                         觀察
+[PCK-006／M-04] 超量按 START → Error「Audio payload (9.34 MB) exceeds video carrier capacity (1.36 MB)!」；
+          按確定後狀態「就緒」、可繼續操作；console 無 traceback（stderr 為空，exit 0）；
+          synthetic 資料夾未產生 *_stego.mp4 或 .partial 檔                                          PASS
+[PCK-008] 新版 UI（8a12ba3 起）沒有演算法下拉選單；embed_app.py 以 STEGO_METHOD 固定 coltuc_pee     FAIL（GUI 無此功能）
+[OTH-002] 超量 Error 對話框只有英文；其他警告／成功對話框為中英並列                                  觀察
+[觀察]    載入新載體後，先前以「另存新檔」指定的輸出路徑被自動路徑覆蓋
+
+== StegoPlayer（python src/player_app.py）==
+[PLY-001] 命令列給不存在的檔案 D:\Code\python\DE\no_such_video.mp4 → 停在首頁，無錯誤、無崩潰       PASS
+[PLY-001] 首頁點擊區 → 對話框輸入 e2e_stego.mp4 → 進入播放頁                                       PASS
+[PLY-003] 開檔後 0.3 s 截圖可見底部緩衝列；標題列徽章「解碼中」→ 約 2 s 內「解碼完成」             PASS（另見 hud_mute_log.txt）
+[PLY-004] 右側「AUDIO TRACKS · 21」，名稱以原文顯示（العربية、বাংলা、Deutsch、English…）            PASS
+[觀察]    en 顯示為「English (UK)」、en-US 為「English」（LANGUAGE_MAP 的既定對應）
+[PLY-009] 播放中點 Français → 清單標示切換、影片持續（00:20）；再點 Deutsch → 標示切換                PARTIAL（畫面 PASS；語言與同步需人耳）
+[PLY-012] 播放中：拖到 25 s → 2 s 後 00:27；拖回 2 s → 00:04 → 00:06；暫停 3 s 停在 00:10；繼續 3 s 後 00:13  PASS
+[PLY-012] 播完（00:30）後拖回 10 s 並按播放 → 按鈕顯示暫停圖示，但 7 s 內時間停在 00:10、畫面不動；
+          再拖一次進度條才恢復                                                                     FAIL → DEF-013（end_seek_log.txt）
+[PLY-001] 播放中按標題列「開啟檔案」→ 開 gui_pack_stego.mp4 → 換檔成功                              PASS
+[CNT-008] gui_pack_stego.mp4 的音軌顯示為「audio_de-DE」「audio_en」，未對應語言名稱、未自動選英文     FAIL → DEF-014（track_lang_parse_log.txt）
+[PLY-015] 換檔前 %TEMP%\temp_extracted_tracks 有 63 檔（21 軌 × 完整／chunk0／chunk1）；
+          換檔後只剩新檔 6 檔；關閉播放器後資料夾已刪除；console 無錯誤                             PASS
+[PLY-012] 靜音鍵可點擊；圖示變化在截圖解析度下無法確認                                            未判定
+[PLY-010] 本機載入後約 0.3 s 即收到 chunk0，人工來不及在 chunk0 前點選                              N/A（需改以探針測）
+[副作用]  手動切軌時播放器把 preferred_language 存為 de-DE（HKCU\Software\GradProject\StegoPlayer）
+
+== M-05 一般播放器（Windows 媒體播放器）==
+[SEC-002] 開啟 e2e_stego.mp4 → 正常播放，畫面無花屏、無色偏                                         PASS（畫面）
+[SEC-002] 拖到 00:21、再拖回 00:01 → 順暢、無錯誤訊息                                               PASS
+[SEC-002] 是否聽到載體原音                                                                         未執行（需人耳）
+
+== 未執行（需真人或特殊環境）==
+M-01、M-02 人耳；M-03 切軌後語言正確性與同步（人耳）；TC-PLY-013（切換系統輸出裝置）；
+TC-AVL-001（斷網）；TC-POR-001／M-07（乾淨 VM）；M-06、M-08（SRS 範圍外）

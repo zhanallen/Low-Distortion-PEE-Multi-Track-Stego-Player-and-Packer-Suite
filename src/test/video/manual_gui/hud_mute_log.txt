@@ -1,0 +1,72 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'D:/Code/python/DE/src/test/video/pixel_moving_on/e2e_stego.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:30.08, start: 0.000000, bitrate: 74658 kb/s
+  Stream #0:0[0x1](und): Video: hevc (Main) (hvc1 / 0x31637668), yuv420p(tv, progressive), 1920x1080, 74513 kb/s, 23.98 fps, 23.98 tbr, 24k tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.100 libx265
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 261 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+# script  : src/test/verify/gui_hud_mute_probe.py  (sha256 41e2077eb67508ec)
+# args    : src/test/video/pixel_moving_on/e2e_stego.mp4 src/test/video/manual_gui/hud
+# commit  : 2cade6f89d32139008f776e515619b1947bd1851
+# run at  : 2026-12-21 22:08:28 +0800  host=DESKTOP-13ULE11
+# env     : python=3.13.2 numpy=2.4.2 ffmpeg=ffmpeg-win-x86_64-v7.1.exe
+[HUD] +  30 ms visible=True title='首塊音訊解碼中' status='正在啟動解密管線...' png=hud_0030ms.png
+[HUD] + 100 ms visible=True title='首塊音訊解碼中' status='正在啟動解密管線...' png=hud_0100ms.png
+[HUD] + 200 ms visible=True title='首塊音訊解碼中' status='正在啟動解密管線...' png=hud_0200ms.png
+[HUD] + 350 ms visible=True title='首塊音訊解碼中' status='正在啟動解密管線...' png=hud_0350ms.png
+🚀 [StegoFacade] Starting decoding using method: 'auto'...
+  🔍 Auto-detecting algorithm: Trying Coltuc 2x2 PEE extraction...
+🔓 啟動 PEE 多檔案解碼還原 (支援串流切片): D:\Code\python\DE\src\test\video\pixel_moving_on\e2e_stego.mp4
+[HUD] + 600 ms visible=True title='首塊音訊解碼中' status='正在啟動解密管線...' png=hud_0600ms.png
+🔄 偵測到目標容量 117457192 bits，正在動態擴容緩衝區...
+⚡ [串流解碼] 偵測到 LDPEE_CHUNK_V1 切片串流隱寫格式！啟動即時串流管線...
+🎉 [串流解碼] 第 1 幀即時解出語系清冊 Manifest！共 21 軌
+[HUD] +1000 ms visible=True title='首塊音訊解碼中' status='20 / 720 幀 (8%)' png=hud_1000ms.png
+[mp3 @ 00000212637ADE80] filesize and duration do not match (growing file?)
+Input #0, mp3, from 'C:/Users/allen/AppData/Local/Temp/temp_extracted_tracks/de-DE_chunk0.mp3':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:30.17, start: 0.025057, bitrate: 19 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19
+[mp3float @ 00000212637AC240] Could not update timestamps for skipped samples.
+Input #0, mp3, from 'C:/Users/allen/AppData/Local/Temp/temp_extracted_tracks/de-DE.mp3':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:00:30.17, start: 0.025057, bitrate: 192 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19
+🎉 [串流解碼] 第 24 幀解出 Chunk 0 (共 21 軌, is_last=False)！
+  -> 已掃描 30 幀, 提取進度 15183647/117457192 bits
+  -> 已掃描 60 幀, 提取進度 30321920/117457192 bits
+  -> 已掃描 90 幀, 提取進度 45420431/117457192 bits
+  -> 已掃描 120 幀, 提取進度 60814371/117457192 bits
+  -> 已掃描 150 幀, 提取進度 75897462/117457192 bits
+  -> 已掃描 180 幀, 提取進度 91099220/117457192 bits
+  -> 已掃描 210 幀, 提取進度 106417799/117457192 bits
+🎉 [串流解碼] 第 232 幀解出 Chunk 1 (共 21 軌, is_last=True)！
+🎉 串流切片音訊完美還原成功！共解出 21 個多語音軌。
+  ✓ Successfully extracted payload via Coltuc 2x2 PEE!
+[MUTE] t=4.0s track=de-DE source=de-DE_chunk0.mp3 PlayingState carrier_volume=0.00 stego_volume=0.80
+[MUTE] t=8.0s track=de-DE source=de-DE.mp3 PlayingState carrier_volume=0.00 stego_volume=0.80
+[mp3float @ 00000212637AAC40] Could not update timestamps for skipped samples.
+[mp3float @ 00000212637AAC40] Could not update timestamps for skipped samples.
+[RESULT] PLY-003 PASS  (buffer strip shown while decoding)
+[RESULT] PLY-011 PASS  (carrier muted while a hidden track plays)

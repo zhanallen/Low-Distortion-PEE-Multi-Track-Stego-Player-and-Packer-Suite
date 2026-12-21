@@ -1,0 +1,14 @@
+# script  : src/test/verify/verify_track_lang_parse.py  (sha256 7afc89ceed9f3ad1)
+# args    : 
+# commit  : 2cade6f89d32139008f776e515619b1947bd1851
+# run at  : 2026-12-21 22:08:08 +0800  host=DESKTOP-13ULE11
+# env     : python=3.13.2 numpy=2.4.2 ffmpeg=ffmpeg-win-x86_64-v7.1.exe
+PASS  'Google Pixel 10 Moving on_audio_de-DE.mp3'      -> 'de-DE'                  expected 'de-DE'
+PASS  'track_audio_en-US.mp3'                          -> 'en-US'                  expected 'en-US'
+PASS  'clip_audio_xx.mp3'                              -> 'xx'                     expected 'xx'
+PASS  'video_audio_pt-BR.m4a'                          -> 'pt-BR'                  expected 'pt-BR'
+PASS  'Title_With_Underscores_audio_ja.webm'           -> 'ja'                     expected 'ja'
+FAIL  'audio_de-DE.mp3'                                -> 'audio_de-DE'            expected 'de-DE'
+FAIL  'AUDIO_ko.MP3'                                   -> 'AUDIO_ko'               expected 'ko'
+PASS  'de-DE.mp3'                                      -> 'de-DE'                  expected 'de-DE'
+[RESULT] FAIL  6/8 cases

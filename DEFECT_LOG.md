@@ -20,6 +20,8 @@
 | DEF-010 | Major | Open | — | — | **外** | OOS-I18N-002 | 不開（範圍外） |
 | DEF-011 | Major | Open（暫緩） | — | — | **外** | OOS-DL-001、002 | 不開（範圍外） |
 | DEF-012 | Minor | Open | — | — | **外** | OOS-DL-002 | 不開（範圍外） |
+| DEF-013 | Major | Open | REQ-PLY-012 | — | 內 | TC-PLY-012 | 未開（待建立） |
+| DEF-014 | Minor | Open | REQ-CNT-008 | — | 內 | TC-CNT-008 | 未開（待建立） |
 
 註：DEF-007 依本計畫嚴重度定義為 Minor（結果上未封裝），SRS 附錄 C 將 TBD-08 評為 H；PEP 6.2.4 要求 H 的 TBD 必須關閉，因此仍須在 11/04 前修正。
 
@@ -427,3 +429,61 @@ GUI 只會列出清單中存在的語系，一般操作不易觸發；但在 DEF
 
 ### 建議驗收
 任何要求的語系下載失敗時，應回報哪些語系失敗（例如在完成訊息中列出），且不以「完全成功」結束。
+
+---
+
+## DEF-013　影片播完後拖回並按播放，影片停在 BufferingMedia 不前進，音訊單獨播放
+
+| 欄位 | 內容 |
+| :--- | :--- |
+| 嚴重度 | **Major**（影音脫節；需再拖一次進度條才恢復） |
+| 狀態 | **Open** |
+| 模組 | MOD-PL — `src/player_app.py`（`on_slider_seek_requested`、`check_and_resume_playback`、`on_media_status_changed` 的緩衝處理） |
+| 發現日期 | 2026-12-21（手動 GUI 代測） |
+| 發現版本 | `de811a4`（= main `ef0bc70`）；合併前的 main `c855f47` 以同一探針重現，非 PR #36 引入 |
+| 證據 | `src/test/video/manual_gui/end_seek_log.txt` — `src/test/verify/gui_end_seek_probe.py`（`2cade6f`）；手動紀錄 `manual_gui/gui_manual_log_1221.txt` |
+
+### 現象
+1. 播放 `e2e_stego.mp4` 至片尾（影片進入 EndOfMedia，`is_user_playing` 被設為 False）。
+2. 拖曳進度條到 10 s（`on_slider_seek_requested(10000)`），影片狀態為 LoadedMedia。
+3. 按播放（`toggle_play`）：
+   - 影片停在 10,000 ms，`PausedState`／`BufferingMedia`，4 s 內前進 0 ms；
+   - 音訊 `PlayingState`，同期間前進 4,002 ms；
+   - 播放鍵顯示為「暫停」圖示（`is_user_playing` = 1）。
+4. 再拖一次進度條，影片才恢復播放。
+
+播放中的拖曳（25 s、2 s）、暫停與繼續皆正常，只有「播完 → 拖回 → 播放」會卡住。
+
+### 初步分析（推測，未經除錯確認）
+按播放後 `check_and_resume_playback` 呼叫 `video_player.play()`，影片狀態轉為 BufferingMedia；`on_media_status_changed` 在影片緩衝時會主動 `pause()` 影片與音訊，等待 BufferedMedia。FFmpeg 後端的暫停影片不會離開 BufferingMedia，因此影片一直停住；音訊則在其狀態不屬於緩衝時被重新 `play()`，造成只有聲音前進。
+
+### 影響
+使用者看完一次後想回頭重看某段，按播放後只有聲音、畫面停住，與 REQ-PLY-012（播放控制）不符。
+
+### 建議驗收
+`gui_end_seek_probe.py`：按播放後 4 s 內影片前進 ≥ 1,500 ms（`[RESULT] PASS`），且影音差維持在 REQ-PLY-008 範圍內。
+
+---
+
+## DEF-014　檔名以 `audio_` 開頭（無前綴）時無法解析語系 ID
+
+| 欄位 | 內容 |
+| :--- | :--- |
+| 嚴重度 | **Minor** |
+| 狀態 | **Open** |
+| 模組 | MOD-PK／MOD-PL — `src/audio_chunker.py`（`parse_track_lang` 的 `_audio_(.+)\.(mp3\|m4a\|webm\|wav\|aac)$`） |
+| 發現日期 | 2026-12-21（手動 GUI 代測） |
+| 證據 | `src/test/video/manual_gui/track_lang_parse_log.txt` — `src/test/verify/verify_track_lang_parse.py`（`2cade6f`）；手動紀錄 `manual_gui/gui_manual_log_1221.txt` |
+
+### 現象
+- 以 StegoPacker GUI 封裝 `audio_de-DE.mp3`、`audio_en.mp3` 後，播放器音軌清單顯示「audio_de-DE」「audio_en」，不對應語言名稱，也不會自動以英文起播。
+- `parse_track_lang`：`audio_de-DE.mp3` → `audio_de-DE`、`AUDIO_ko.MP3` → `AUDIO_ko`；有前綴的 `<標題>_audio_<語系>` 樣式皆正確（8 例中 6 例 PASS）。
+
+### 根本原因
+規則要求 `_audio_` 前面至少有一個字元；`audio_` 位於檔名開頭時比對失敗，退回以主檔名作為語系 ID。
+
+### 影響
+下載器產生的檔名（`<標題>_audio_<語系>.mp3`）不受影響；使用者手動命名或另行取得的 `audio_<語系>.mp3` 會被封裝成錯誤的語系 ID，寫入 stego 後無法更正。`verify_e2e_pack.py` 先改名為 `track_audio_<語系>.mp3` 再封裝，因此自動測試未曾觸發。
+
+### 建議驗收
+`verify_track_lang_parse.py` 全部 PASS；`audio_de-DE.mp3` 封裝後播放器顯示「Deutsch」。

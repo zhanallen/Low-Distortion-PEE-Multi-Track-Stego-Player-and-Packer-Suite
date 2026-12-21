@@ -14,9 +14,9 @@
 | DEF-004 | Minor | Open | REQ-PLY-006（間接） | — | 內 | TC-PLY-006 | [#20](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/20) |
 | DEF-005 | Major | Open（暫緩） | — | — | **外** | OOS-I18N-003 | 不開（範圍外） |
 | DEF-006 | Critical | Open | REQ-ALG-005、REL-002 | TBD-11 | 內 | TC-ALG-005 | [#21](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/21) |
-| DEF-007 | Minor | Fixed（待 PR 合併） | REQ-PCK-006 | TBD-08（SRS 評為 H） | 內 | TC-PCK-006 | [#22](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/22) |
-| DEF-008 | Minor | Fixed（待 PR 合併） | REQ-PCK-006、011 | — | 內 | TC-PCK-002、006 | [#23](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/23) |
-| DEF-009 | Major | Fixed（待 PR 合併；人耳 M-02 待確認） | REQ-PLY-014、REL-003 | — | 內 | TC-PLY-014、TC-REL-003 | [#24](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/24) |
+| DEF-007 | Minor | Fixed（PR #25 併入 main） | REQ-PCK-006 | TBD-08（SRS 評為 H） | 內 | TC-PCK-006 | [#22](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/22) |
+| DEF-008 | Minor | Fixed（PR #36 併入 main） | REQ-PCK-006、011 | — | 內 | TC-PCK-002、006 | [#23](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/23) |
+| DEF-009 | Major | Fixed（PR #36 併入 main；人耳 M-02 待確認） | REQ-PLY-014、REL-003 | — | 內 | TC-PLY-014、TC-REL-003 | [#24](https://github.com/zhanallen/DE-Multi-Track-Stego-Player-and-Packer-Suite/issues/24) |
 | DEF-010 | Major | Open | — | — | **外** | OOS-I18N-002 | 不開（範圍外） |
 | DEF-011 | Major | Open（暫緩） | — | — | **外** | OOS-DL-001、002 | 不開（範圍外） |
 | DEF-012 | Minor | Open | — | — | **外** | OOS-DL-002 | 不開（範圍外） |
@@ -254,7 +254,7 @@ python src/test/verify/verify_zero_capacity_frames.py src/test/video/synthetic s
 | 欄位 | 內容 |
 | :--- | :--- |
 | 嚴重度 | **Minor** |
-| 狀態 | **Fixed**（分支 `bugfix/def-001-007-qa-suite`，待 PR 合併；Issue #22） |
+| 狀態 | **Fixed**（分支 `bugfix/def-001-007-qa-suite`，PR #25 併入 main；Issue #22） |
 | 模組 | MOD-PK — `src/embed_app.py:415-421` |
 | 引入版本 | `8b3e64d`（2026-06-16）或 `135d0af`（2026-08-07）（`git log -L` 顯示兩者皆改過此段） |
 | 證據 | 程式碼審查；`src/test/video/packer/pck006_log.txt` — `src/test/verify/verify_pck006.py`（offscreen 執行 `start_embedding()`） |
@@ -286,7 +286,7 @@ if self.total_payload_size > self.estimated_capacity:
 | 欄位 | 內容 |
 | :--- | :--- |
 | 嚴重度 | **Minor** |
-| 狀態 | **Fixed**（`86e837d`，分支 `bugfix/prf-009-010-player-perf`，待 PR 合併；Issue #23） |
+| 狀態 | **Fixed**（`86e837d`，PR #36 併入 main，`ef0bc70`；Issue #23） |
 | 模組 | MOD-PK — `src/pee_stego.py`（`encode_video_multi` 結尾的 `if bit_idx < total_bits: raise ValueError(...)`） |
 | 證據 | `src/test/video/packer/packer_edges_log.txt` — `src/test/verify/verify_packer_edges.py` |
 
@@ -317,7 +317,7 @@ if self.total_payload_size > self.estimated_capacity:
 | 欄位 | 內容 |
 | :--- | :--- |
 | 嚴重度 | **Major** |
-| 狀態 | **Fixed**（`be3ae0d`，分支 `bugfix/prf-009-010-player-perf`，待 PR 合併；Issue #24）；人耳 M-02 待確認 |
+| 狀態 | **Fixed**（`be3ae0d`，PR #36 併入 main，`ef0bc70`；Issue #24）；人耳 M-02 待確認 |
 | 模組 | MOD-PL — `src/player_app.py`（`on_extraction_error` 與分塊播放狀態） |
 | 證據 | `src/test/video/player_fallback/zero_cap_clean/gui_probe_log.txt`、對照組 `src/test/video/player_fallback/h264_lossy/gui_probe_log.txt` — `src/test/verify/gui_handoff_probe.py` |
 

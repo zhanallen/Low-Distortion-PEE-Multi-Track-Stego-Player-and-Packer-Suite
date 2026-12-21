@@ -21,18 +21,18 @@
 
 | TC | 需求 | 優先 | 方法 | 程序 | 狀態與證據 |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| TC-PCK-001 | 選擇載體影片 | 高 | T | GUI：Browse 選檔，確認輸出路徑為 `<主檔名>_stego.mp4`；取消對話框狀態不變 | ⏳ |
-| TC-PCK-002 | 載體容量預估 | 高 | T | GUI 顯示格式與停用按鈕；API：`estimate_capacity()` 與實際容量比對（`verify_packer_edges.py` PK-04a） | ◐ API 部分：估計值低估 0.1～7.8%（`packer/packer_edges_log.txt`，`d123da9`；10/27 版以 pixel_jimmy 載體為 −14.4%）；GUI ⏳ |
-| TC-PCK-003 | 新增隱藏音軌 | 高 | T | GUI：多選加入，重複路徑被忽略 | ⏳ |
-| TC-PCK-004 | 清除隱藏音軌清單 | 中 | T | GUI：Clear List 後清單為空、使用率歸零 | ⏳ |
-| TC-PCK-005 | 負載使用率顯示 | 高 | T | GUI：≤ 100% 綠字、> 100% 紅色粗體 | ⏳ |
-| **TC-PCK-006** | 容量超限阻擋 | 高 | T | 自動：`verify_pck006.py`（offscreen，攔截對話框與封裝執行緒）；GUI 目視：M-04 | ✅ DEF-007 修正後通過（`packer/pck006_log.txt`）；修正前重現 NameError |
-| TC-PCK-007 | 封裝輸入驗證 | 高 | T | GUI：依序缺載體／音軌／輸出時的警告文字 | ⏳ |
-| TC-PCK-008 | 演算法選擇 | 中 | D | GUI：下拉選單含 coltuc_pee、選取後說明更新；不可用演算法須明示（TBD-02） | ⏳（已觀察到 `hevc_rdh_core` 載入警告，見 TBD-02） |
+| TC-PCK-001 | 選擇載體影片 | 高 | T | GUI：Browse 選檔，確認輸出路徑為 `<主檔名>_stego.mp4`；取消對話框狀態不變 | ✅ 手動代測（`manual_gui/gui_manual_log_1221.txt`）：自動帶入 `<主檔名>_stego.mp4`；取消對話框後狀態不變 |
+| TC-PCK-002 | 載體容量預估 | 高 | T | GUI 顯示格式與停用按鈕；API：`estimate_capacity()` 與實際容量比對（`verify_packer_edges.py` PK-04a） | ◐ API：估計值低估 0.1～7.8%（`packer/packer_edges_log.txt`，`d123da9`；10/27 版以 pixel_jimmy 載體為 −14.4%）；GUI：容量顯示與 API 一致 ✅；超量時開始鍵未停用，改於按下後以對話框阻擋（`manual_gui/gui_manual_log_1221.txt`） |
+| TC-PCK-003 | 新增隱藏音軌 | 高 | T | GUI：多選加入，重複路徑被忽略 | ✅ 多選加入；重複路徑被忽略（`manual_gui/gui_manual_log_1221.txt`） |
+| TC-PCK-004 | 清除隱藏音軌清單 | 中 | T | GUI：Clear List 後清單為空、使用率歸零 | ✅ 移除單軌、清空後使用率歸零（`manual_gui/gui_manual_log_1221.txt`） |
+| TC-PCK-005 | 負載使用率顯示 | 高 | T | GUI：≤ 100% 綠字、> 100% 紅色粗體 | ✅ 98.7% 綠字；685.9% 紅字並標「超出！」（`manual_gui/gui_manual_log_1221.txt`） |
+| **TC-PCK-006** | 容量超限阻擋 | 高 | T | 自動：`verify_pck006.py`（offscreen，攔截對話框與封裝執行緒）；GUI 目視：M-04 | ✅ DEF-007 修正後通過（`packer/pck006_log.txt`）；修正前重現 NameError；GUI 目視 M-04 ✅（`manual_gui/gui_manual_log_1221.txt`）|
+| TC-PCK-007 | 封裝輸入驗證 | 高 | T | GUI：依序缺載體／音軌／輸出時的警告文字 | ◐ 缺載體、缺音軌的警告 ✅；缺輸出路徑無法觸發（輸出路徑隨載體自動產生）（`manual_gui/gui_manual_log_1221.txt`） |
+| TC-PCK-008 | 演算法選擇 | 中 | D | GUI：下拉選單含 coltuc_pee、選取後說明更新；不可用演算法須明示（TBD-02） | ❌ 新版 UI（`8a12ba3` 起）沒有演算法選單，固定使用 coltuc_pee；需確認是否為設計變更，若是應修訂 SRS（`manual_gui/gui_manual_log_1221.txt`） |
 | TC-PCK-009 | 串流切片模式選項 | 高 | T | API：`encode_video_multi(chunked=True/False)` 分別產生 LDPEE_CHUNK_V1 與 Legacy | ✅ `synthetic/zero_cap_log.txt`（兩種格式皆封裝成功並由解碼端正確辨識）、`pixel_jimmy/e2e_log.txt`（LDPEE_CHUNK_V1，log 中為舊稱 DE_CHUNK_V1） |
-| TC-PCK-010 | 背景封裝與進度回報 | 高 | D | GUI：封裝中拖曳視窗、進度文字格式 | ⏳ |
-| TC-PCK-011 | 封裝結果通知 | 高 | T | GUI：成功與失敗對話框文字 | ⏳ |
-| TC-PCK-012 | 自訂輸出路徑 | 低 | T | GUI：Save As | ⏳ |
+| TC-PCK-010 | 背景封裝與進度回報 | 高 | D | GUI：封裝中拖曳視窗、進度文字格式 | ✅ 封裝中可拖動視窗；進度「封裝影格中… 150 / 721 (20%)」（`manual_gui/gui_manual_log_1221.txt`） |
+| TC-PCK-011 | 封裝結果通知 | 高 | T | GUI：成功與失敗對話框文字 | ◐ 成功對話框附儲存位置 ✅，產出檔擷取 SHA-256 相同；封裝中失敗的對話框未觸發（`manual_gui/gui_manual_log_1221.txt`） |
+| TC-PCK-012 | 自訂輸出路徑 | 低 | T | GUI：Save As | ✅ 另存新檔（`manual_gui/gui_manual_log_1221.txt`） |
 
 ## 2. 可逆隱寫演算法（ALG）
 
@@ -59,27 +59,27 @@
 | TC-CNT-005 | 串流解碼狀態機 | 高 | T | 回呼次數與順序 | ✅ 同上；`pixel_jimmy/gui_probe/gui_probe_log.txt` |
 | TC-CNT-006 | 音訊切片 | 高 | T | `verify_mp3_split.py`（initial_sec 3.0／6.0）；`verify_packer_edges.py` PK-05 | ✅ 位元組切割（DEF-001 修正後）；**與 SRS 現行描述（libmp3lame 重新編碼）不同，SRS v1.1 需改寫** |
 | TC-CNT-007 | 音訊片段合併 | 高 | T | 合併檔 SHA-256 與原檔相同；舊格式走 ffmpeg concat | ✅ `pixel_jimmy/mp3_split_log.txt`、`e2e_log.txt`（同上，需改寫 SRS） |
-| TC-CNT-008 | 音軌語系 ID 解析 | 中 | T | 各種檔名樣式 | ◐ 間接驗證（14/14 正確）；專門案例 ⏳ |
+| TC-CNT-008 | 音軌語系 ID 解析 | 中 | T | 各種檔名樣式 | ❌ **DEF-014**：`audio_<語系>.mp3`（無前綴）解析失敗，8 例中 6 例 PASS（`manual_gui/track_lang_parse_log.txt`） |
 
 ## 4. StegoPlayer（PLY）
 
 | TC | 需求 | 優先 | 方法 | 程序 | 狀態與證據 |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| TC-PLY-001 | 開啟藏密影片 | 高 | T | 命令列參數、首頁按鈕、播放列按鈕；不存在檔案停留首頁 | ◐ API 載入 ✅（探針）；其餘 ⏳ |
+| TC-PLY-001 | 開啟藏密影片 | 高 | T | 命令列參數、首頁按鈕、播放列按鈕；不存在檔案停留首頁 | ✅ 命令列給不存在的檔案時停留首頁；首頁點擊、標題列「開啟檔案」皆可開檔（`manual_gui/gui_manual_log_1221.txt`）；API 載入 ✅（探針） |
 | **TC-PLY-002** | 背景串流解碼（GUI 阻塞 ≤ 200 ms） | 高 | T | `gui_handoff_probe.py` 量測 20 ms 取樣間隔中的停滯 | ❌（參考）**DEF-002**：停滯 0.45～6.5 s |
-| TC-PLY-003 | 緩衝 HUD | 中 | D | 目視 | ⏳ |
-| TC-PLY-004 | 音軌清單呈現 | 高 | T | 收到 Manifest 後側邊欄項目數與名稱 | ⏳ |
+| TC-PLY-003 | 緩衝 HUD | 中 | D | 目視 | ✅ 解碼中顯示緩衝列「首塊音訊解碼中」（`manual_gui/hud_mute_log.txt`） |
+| TC-PLY-004 | 音軌清單呈現 | 高 | T | 收到 Manifest 後側邊欄項目數與名稱 | ✅ 21 軌，以原文名稱顯示（`manual_gui/gui_manual_log_1221.txt`） |
 | **TC-PLY-005** | 首塊自動開播 | 高 | T | 探針：Chunk 0 後音訊位置開始前進 | ❌ **DEF-002**（收到後 1.5～9.9 s 才前進） |
 | **TC-PLY-006** | 無縫接力 | 高 | T | 探針：接力時新舊位置差 | ❌ **DEF-002**（跳過 0.65～1.07 s） |
 | TC-PLY-007 | 緩衝不足等待 | 中 | T | 探針：暫停並於 Chunk 1 後恢復 | ✅ 依規格暫停與恢復（`pixel_jimmy/gui_probe/gui_probe_log.txt`） |
 | **TC-PLY-008** | 影音同步校正 | 高 | T | 探針：音訊－影片差 > 450 ms 時是否校正 | ❌ **DEF-002**（chunk0 期間不校正，落後最多 4.0 s） |
-| TC-PLY-009 | 隱藏音軌熱切換 | 高 | T | M-03 | ⏳ |
-| TC-PLY-010 | 開播前待播選擇 | 中 | T | 解碼中點選音軌，確認 Chunk 0 後優先播放 | ⏳ |
-| TC-PLY-011 | 載體音訊靜音 | 高 | T | 播放隱藏音軌時 video_audio_output 音量為 0 | ⏳ |
-| TC-PLY-012 | 播放控制 | 高 | T | M-03 | ⏳ |
+| TC-PLY-009 | 隱藏音軌熱切換 | 高 | T | M-03 | ◐ 畫面：播放中切軌即時、影片不中斷 ✅（`manual_gui/gui_manual_log_1221.txt`）；語言與同步需人耳（M-03）⏳ |
+| TC-PLY-010 | 開播前待播選擇 | 中 | T | 解碼中點選音軌，確認 Chunk 0 後優先播放 | ⏳ 本機 chunk0 約 0.3 s 即到，人工來不及在此之前預選；需改以探針測 |
+| TC-PLY-011 | 載體音訊靜音 | 高 | T | 播放隱藏音軌時 video_audio_output 音量為 0 | ✅ 播放隱藏音軌時載體音量為 0（`manual_gui/hud_mute_log.txt`） |
+| TC-PLY-012 | 播放控制 | 高 | T | M-03 | ❌ **DEF-013**：播完後拖回並按播放，影片卡住、音訊單獨前進（`manual_gui/end_seek_log.txt`）；播放中的 seek、暫停、繼續正常（`manual_gui/gui_manual_log_1221.txt`） |
 | TC-PLY-013 | 音訊輸出裝置跟隨 | 低 | D | 切換預設輸出裝置 | ⏳ |
 | **TC-PLY-014** | 解碼失敗備援 | 高 | T | 探針：有損轉碼 stego、chunk0 後才失敗的 stego（空資料夾） | ✅ DEF-009 修正後通過（`d123da9`）：有損轉碼、chunk0 後失敗（無外部音軌／有外部音軌）三種情境皆播到片尾（`player_fallback/def009_long/probe_after/`）；修正前 chunk0 後失敗卡住（`probe_before/clean/`、`player_fallback/zero_cap_clean/`）。人耳 M-02 另列 |
-| TC-PLY-015 | 暫存檔清理 | 高 | T | 開新檔與關閉後 `%TEMP%\temp_extracted_tracks` 為空 | ⏳ |
+| TC-PLY-015 | 暫存檔清理 | 高 | T | 開新檔與關閉後 `%TEMP%\temp_extracted_tracks` 為空 | ✅ 換檔時清除舊暫存（63 → 6 檔）；關閉後資料夾刪除（`manual_gui/gui_manual_log_1221.txt`） |
 
 ## 5. 效能（PRF）— 正式判定需在參考平台
 
@@ -105,12 +105,12 @@
 | **TC-REL-003** | 異常輸入容錯 | 高 | T | 同 TC-PLY-014；另含 `drive_bw/`（mp4v 有損）樣本 | ◐ TC-PLY-014 部分 ✅（DEF-009 已修）；`drive_bw/` 樣本 ⏳（證據未入庫） |
 | TC-AVL-001 | 離線運作 | 高 | D | 斷網後封裝與播放 | ⏳ |
 | TC-SEC-001 | 暫存資料範圍 | 中 | I | 檢查寫入路徑與刪除時機 | ⏳ |
-| **TC-SEC-002** | 一般播放器之隱蔽性 | 高 | D | ffprobe 串流數；Windows 媒體播放器（M-05） | ◐ 串流 = 1 HEVC + 1 AAC（`pixel_jimmy/gui_probe/gui_probe_log.txt`）；第三方播放器 ⏳ |
+| **TC-SEC-002** | 一般播放器之隱蔽性 | 高 | D | ffprobe 串流數；Windows 媒體播放器（M-05） | ◐ 串流 = 1 HEVC + 1 AAC（`pixel_jimmy/gui_probe/gui_probe_log.txt`）；Windows 媒體播放器畫面正常、拖曳順暢 ✅（`manual_gui/gui_manual_log_1221.txt`）；載體原音需人耳 ⏳ |
 | TC-MNT-001 | 演算法外觀介面 | 中 | I | 檢查 GUI 只經 stego_facade 呼叫 | ⏳ |
 | TC-POR-001 | 免安裝執行檔 | 高 | D | 乾淨 VM（M-07） | ⏳ |
 | TC-REU-001 | 無介面函式庫 | 低 | I | 驗證腳本皆以無 GUI 方式呼叫核心函式 | ✅ `src/test/verify/` 全部腳本 |
 | TC-OTH-001 | 奇數寬高 | 中 | T | 以奇數寬高合成影片封裝 | ⏳ |
-| TC-OTH-002 | 介面語言 | 低 | I | 檢查 GUI 文字 | ⏳ |
+| TC-OTH-002 | 介面語言 | 低 | I | 檢查 GUI 文字 | ◐ 介面為繁中與英文並列；容量超出的錯誤對話框只有英文（`manual_gui/gui_manual_log_1221.txt`） |
 
 ---
 
@@ -132,15 +132,18 @@ SRS 1.2 將 MultiAudioDownloader 與 i18n／GeoIP 模組列為範圍外；以下
 
 | 狀態 | 數量 |
 | :--- | ---: |
-| ✅ 通過 | 19 |
-| ❌ 不通過（含參考） | 11 |
-| ◐ 部分／僅參考數據 | 10 |
-| ⏳ 未執行 | 25 |
+| ✅ 通過 | 30 |
+| ❌ 不通過（含參考） | 14 |
+| ◐ 部分／僅參考數據 | 12 |
+| ⏳ 未執行 | 9 |
 | **合計** | **65** |
 
-依優先序：高優先 44 項中 ✅ 17、❌ 6、◐ 7、⏳ 14。數量由表格解析計算（取每列最後一欄的第一個狀態符號），更新本文件後須重算。
+依優先序：高優先 44 項中 ✅ 25、❌ 7、◐ 9、⏳ 3。數量由表格解析計算（取每列最後一欄的第一個狀態符號），更新本文件後須重算。
 
-2026-12-21 更新：TC-PLY-014 因 DEF-009 修正改為 ✅。另 DEF-002 修正後，PRF-006～010 與 TC-PLY-002、005、006 已在新參考平台（i7-12700K）以 `3c53661` 重測通過（`pixel_moving_on/perf_probe_prf009/`、`prf006/`）；參考平台變更尚未寫入本文件與 STP，故上表仍以舊判定計算。若納入這 8 項，合計為 ✅ 27、❌ 4、◐ 9、⏳ 25，高優先 ✅ 22、❌ 1、◐ 7、⏳ 14。
+2026-12-21 更新：
+- TC-PLY-014 因 DEF-009 修正改為 ✅。
+- 手動 GUI 代測（`manual_gui/gui_manual_log_1221.txt`，`de811a4`）：PCK-001、003、004、005、010、012 與 PLY-001、003、004、011、015 改為 ✅；PCK-007、011、PLY-009、OTH-002 改為 ◐；PCK-008、PLY-012（DEF-013）、CNT-008（DEF-014）改為 ❌。人耳項目（M-01、M-02、M-03 語言與同步、M-05 原音）與 PLY-013、AVL-001、POR-001 尚未執行。
+- DEF-002 修正後，PRF-006～010 與 TC-PLY-002、005、006 已在新參考平台（i7-12700K）以 `3c53661` 重測通過（`pixel_moving_on/perf_probe_prf009/`、`prf006/`）；參考平台變更尚未寫入本文件與 STP，故上表仍以舊判定計算。若納入這 8 項，合計為 ✅ 38、❌ 7、◐ 11、⏳ 9，高優先 ✅ 30、❌ 2、◐ 9、⏳ 3。
 
 ## 附錄：v1.0 → v2.0 編號對照
 
